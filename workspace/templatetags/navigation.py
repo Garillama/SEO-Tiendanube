@@ -23,6 +23,7 @@ def app_navigation(context):
         args = (project.pk,)
         groups.append({'label': 'Tu proyecto', 'items': [
             item('Vista general', 'project', 'overview', args=args, active=('project_edit',)),
+            item('Rendimiento y calidad', 'quality', 'bars', args=args, active=('quality_report',)),
             item('Auditorías del sitio', 'audit_jobs', 'scan', args=args,
                  active=('audit_job','audit_diagnostics','audit_diagnose_saved')),
             item('Search Console', 'search_console', 'chart', args=args,

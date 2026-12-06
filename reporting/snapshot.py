@@ -139,6 +139,16 @@ def build(job, baseline=None):
                 data['tables'].append({'label':label,'received':len(dataset['rows']), 'shown':min(MAX_ROWS,len(dataset['rows'])), 'rows':dataset['rows'][:MAX_ROWS]})
                 data['sources'].append({'label':'Google Search Console API · '+label,'url':snapshot.property_url,'href':link(snapshot.property_url),'date':dataset.get('collected_at',job.finished_at.isoformat() if job.finished_at else ''),'hash':'','version':f'{snapshot.search_type} / {snapshot.data_state} / {dataset.get("aggregation", "sin declarar")}'})
         data['limits'].append('Cada tabla del reporte muestra hasta 30 filas de las recibidas; la importación original permite consultar y exportar el resto. El resumen se obtuvo por separado de las dimensiones.')
+    elif job.kind == AuditJob.Kind.QUALITY:
+        snapshot = job.web_quality
+        result = snapshot.result
+        data['summary'] = 'Auditoría de calidad de una URL: ' + snapshot.requested_url
+        data['limits'].append('Una URL y un dispositivo; las puntuaciones de Lighthouse no representan todo el sitio ni confirman indexación, accesibilidad completa o posiciones. TBT no equivale a INP.')
+        if snapshot.source == 'import':
+            data['limits'].append('Reporte aportado por el usuario: no se ejecutó una medición nueva ni se verificó su autenticidad.')
+        data['quality'] = result
+        data['cards'] = [{'label': row['label'] + ' / 100', 'value': row['score'] if row['score'] is not None else 'No evaluado'} for row in result.get('categories', [])]
+        data['sources'].append({'label': snapshot.get_source_display(), 'url': snapshot.requested_url, 'href': link(snapshot.requested_url), 'date': result.get('fetch_time', ''), 'hash': result.get('input_sha256', ''), 'version': result.get('lighthouse_version', '')})
     elif job.kind == AuditJob.Kind.ANALYTICS:
         from analytics.providers import METRIC_LABELS
         snapshot=job.analytics_import

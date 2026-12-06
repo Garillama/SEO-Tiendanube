@@ -9,9 +9,12 @@ from reporting import views as reports
 from workbench import views as advanced
 from analytics import views as analytics
 
+from quality import views as quality
 from dashboard import views
 
 urlpatterns = [
+    path('projects/<uuid:project_id>/quality/', quality.index, name='quality'),
+    path('projects/<uuid:project_id>/quality/<uuid:job_id>/', quality.report, name='quality_report'),
     path("shared/<str:token>/", advanced.shared, name="shared_report"),
     path("integrations/analytics/callback/", analytics.callback, name="analytics_callback"),
     path("projects/<uuid:project_id>/advanced/", advanced.index, name="advanced"),

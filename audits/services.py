@@ -44,8 +44,9 @@ def enqueue(actor, project_id, max_pages, kind=AuditJob.Kind.CATALOG):
                 raise UnsafeURL()
         except UnsafeURL:
             raise ValidationError("Configura un dominio público válido antes de rastrear el proyecto.") from None
-    connection = get_object_or_404(StoreConnection, project=project,
+    connections = StoreConnection.objects.filter(project=project,
         grant__organization=project.organization, checked_domain=project.domain)
+    connection = get_object_or_404(connections) if kind == AuditJob.Kind.CATALOG else connections.first()
     existing = AuditJob.objects.filter(project=project, status__in=ACTIVE).first()
     if existing:
         return existing, False
@@ -53,7 +54,7 @@ def enqueue(actor, project_id, max_pages, kind=AuditJob.Kind.CATALOG):
     if active.count() >= 100 or active.filter(project__organization=project.organization).count() >= 20:
         raise ValidationError("La cola está llena. Espera a que termine o cancela otro trabajo.")
     job = AuditJob.objects.create(project=project, created_by=current, source_connection=connection,
-        source_connected_at=connection.connected_at, domain=project.domain, max_pages=max_pages, kind=kind)
+        source_connected_at=connection.connected_at if connection else timezone.now(), domain=project.domain, max_pages=max_pages, kind=kind)
     Activity.objects.create(organization=project.organization, actor=current, action="audit.queued")
     return job, True
 

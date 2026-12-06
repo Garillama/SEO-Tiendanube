@@ -3,7 +3,7 @@ from .models import AuditJob, Finding
 
 
 class AuditForm(forms.Form):
-    kind = forms.ChoiceField(label="Tipo de trabajo", choices=[(AuditJob.Kind.CATALOG, "Lectura del catálogo"), (AuditJob.Kind.CRAWL, "Rastreo del sitio")], initial="catalog", required=False)
+    kind = forms.ChoiceField(label="Tipo de trabajo", choices=[(AuditJob.Kind.CATALOG, "Catálogo Tiendanube (requiere conexión)"), (AuditJob.Kind.CRAWL, "Rastreo y diagnóstico público")], initial="crawl", required=False)
     max_pages = forms.IntegerField(
         label="Presupuesto de consultas", min_value=2, max_value=20, initial=4,
         help_text="Catálogo: páginas de hasta 30 elementos. Rastreo: hasta 20 recursos, incluidos robots.txt, sitemaps y redirecciones.",

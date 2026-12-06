@@ -13,7 +13,7 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
 - PostgreSQL 16.15 privado en `127.0.0.1:5433`, con usuario y base de pruebas exclusivos.
-- Migraciones y 246 pruebas aprobadas sobre PostgreSQL, más una medición opcional ejecutada por separado; copia y restauración temporal comprobadas.
+- Migraciones y 262 pruebas aprobadas sobre PostgreSQL, más una medición opcional ejecutada por separado; copia y restauración temporal comprobadas.
 - Cuentas, organizaciones, proyectos, invitaciones y permisos aislados.
 - Panel Codefy con filtros progresivos y comprobaciones en escritorio y móvil.
 - Conexión cifrada con Tiendanube mediante Clustok y asignación de tiendas por organización.
@@ -121,3 +121,7 @@ Usar el nombre real de la copia. El paquete contiene la configuración privada y
 ## Interfaz de trabajo
 
 Navegación lateral por proyecto, paneles y tablas con la identidad de Codefy, inspirados en la organización visual de OpenSEO. Incluye tema oscuro y claro, menú adaptable a móvil y navegación sin JavaScript. Ver [diseño y comprobaciones](docs/INTERFAZ.md).
+
+## Auditar sitios sin Clustok
+
+Crear un proyecto con el dominio público y abrir **Auditorías del sitio → Rastreo y diagnóstico público**. El catálogo privado conserva su conexión Tiendanube. **Rendimiento y calidad** admite PageSpeed (cuota de Google y clave opcional del servidor) e importación de JSON Lighthouse. Ver [alcance, uso y pruebas](docs/auditorias-publicas/README.md).

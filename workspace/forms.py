@@ -16,6 +16,8 @@ class ProjectForm(forms.ModelForm):
     class Meta:
         model = Project
         fields = ["name", "domain"]
+        labels = {"domain": "Dominio del sitio"}
+        help_texts = {"domain": "Puedes auditar un sitio público sin conectar Tiendanube. Indica solo el dominio."}
 
     def clean_domain(self):
         value = self.cleaned_data["domain"].strip()
@@ -27,7 +29,7 @@ class ProjectForm(forms.ModelForm):
         except ValueError:
             raise forms.ValidationError("El dominio no es válido.") from None
         if url.scheme not in {"http", "https"} or url.username or url.password or port or url.query or url.fragment or url.path not in {"", "/"}:
-            raise forms.ValidationError("Indica solo el dominio de la tienda, sin rutas ni parámetros.")
+            raise forms.ValidationError("Indica solo el dominio del sitio, sin rutas ni parámetros.")
         try:
             host = (url.hostname or "").encode("idna").decode().lower()
         except UnicodeError:

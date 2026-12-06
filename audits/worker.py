@@ -90,6 +90,10 @@ def check_job(job, deadline, stop):
         raise PermissionDenied
     actor = get_user_model().objects.get(pk=job.created_by_id)
     _, project = writable_project(actor, job.project_id)
+    if job.kind in {AuditJob.Kind.CRAWL, AuditJob.Kind.QUALITY}:
+        if project.domain != job.domain:
+            raise PermissionDenied
+        return actor
     if job.kind == AuditJob.Kind.ANALYTICS:
         from analytics.services import check
         check(job)
@@ -110,7 +114,7 @@ def check_job(job, deadline, stop):
         check_connection(job)
         return actor
     if job.kind == AuditJob.Kind.DIAGNOSIS:
-        if not job.source_job_id or not AuditJob.objects.filter(pk=job.source_job_id, project=project,
+        if project.domain != job.domain or not job.source_job_id or not AuditJob.objects.filter(pk=job.source_job_id, project=project,
                 kind=AuditJob.Kind.CRAWL, domain=job.domain).exclude(status__in=("queued", "running")).exists():
             raise PermissionDenied
         return actor
@@ -140,6 +144,14 @@ def run_job(guard, job, *, stop=lambda: False):
     deadline = time.monotonic() + MAX_SECONDS
     positions = {"products": 1, "categories": 1}
     try:
+        if job.kind == AuditJob.Kind.QUALITY:
+            from quality.services import run
+            from quality.results import QualityError
+            try:
+                run(guard, job, deadline, stop)
+            except QualityError as problem:
+                finish(guard, job.pk, AuditJob.Status.FAILED, str(problem))
+            return
         if job.kind == AuditJob.Kind.ANALYTICS:
             from analytics.services import run
             from searchconsole.providers import SearchError

@@ -21,6 +21,7 @@ class AuditJob(models.Model):
         INSPECT = "inspect", "Inspección de URL en Google"
         REPORT = "report", "Reporte HTML y PDF"
         ANALYTICS = "analytics", "Importación de Analytics 4"
+        QUALITY = "quality", "Rendimiento y calidad web"
 
     class Status(models.TextChoices):
         QUEUED = "queued", "En cola"
@@ -71,6 +72,8 @@ class AuditJob(models.Model):
 
     @property
     def status_label(self):
+        if self.kind == self.Kind.QUALITY and self.status == self.Status.SUCCEEDED:
+            return "Auditoría de calidad guardada"
         if self.kind == self.Kind.ANALYTICS and self.status == self.Status.SUCCEEDED:
             return "Analytics guardado"
         if self.kind == self.Kind.REPORT and self.status == self.Status.SUCCEEDED:
@@ -200,3 +203,12 @@ class Finding(models.Model):
     class Meta:
         ordering = ["priority", "diagnostic__record__url", "code", "id"]
         constraints = [models.UniqueConstraint(fields=["diagnostic", "code"], name="unique_diagnostic_rule")]
+
+
+class WebQuality(models.Model):
+    job = models.OneToOneField(AuditJob, on_delete=models.CASCADE, related_name='web_quality')
+    requested_url = models.URLField(max_length=2048)
+    strategy = models.CharField(max_length=7, choices=[('mobile', 'Móvil'), ('desktop', 'Computadora')])
+    source = models.CharField(max_length=12, choices=[('pagespeed', 'PageSpeed Insights'), ('import', 'Lighthouse importado')])
+    result = models.JSONField(default=dict)
+    collected_at = models.DateTimeField(null=True)

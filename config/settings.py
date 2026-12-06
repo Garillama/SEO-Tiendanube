@@ -108,3 +108,6 @@ LOGGING = {
         "django.request": {"handlers": ["private_console"], "level": "WARNING", "propagate": False},
     },
 }
+
+# Solo en el servidor; Google admite llamadas sin clave con cuota limitada.
+PAGESPEED_API_KEY = os.environ.get("PAGESPEED_API_KEY", "")

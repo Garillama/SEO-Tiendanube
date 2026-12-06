@@ -1,0 +1,80 @@
+{
+  "live": true,
+  "success": true,
+  "key_configured": true,
+  "categories": [
+    {
+      "id": "performance",
+      "label": "Rendimiento",
+      "score": 100,
+      "tone": "good"
+    },
+    {
+      "id": "accessibility",
+      "label": "Accesibilidad",
+      "score": 96,
+      "tone": "good"
+    },
+    {
+      "id": "best-practices",
+      "label": "Buenas prácticas",
+      "score": 100,
+      "tone": "good"
+    },
+    {
+      "id": "seo",
+      "label": "SEO",
+      "score": 80,
+      "tone": "average"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "largest-contentful-paint",
+      "label": "LCP",
+      "value": 763,
+      "unit": "ms",
+      "display": "0.76 s"
+    },
+    {
+      "id": "first-contentful-paint",
+      "label": "FCP",
+      "value": 754,
+      "unit": "ms",
+      "display": "0.75 s"
+    },
+    {
+      "id": "cumulative-layout-shift",
+      "label": "CLS",
+      "value": 0,
+      "unit": "unitless",
+      "display": "0.000"
+    },
+    {
+      "id": "total-blocking-time",
+      "label": "TBT",
+      "value": 0,
+      "unit": "ms",
+      "display": "0 ms"
+    },
+    {
+      "id": "speed-index",
+      "label": "Speed Index",
+      "value": 754,
+      "unit": "ms",
+      "display": "0.75 s"
+    },
+    {
+      "id": "server-response-time",
+      "label": "Respuesta del servidor",
+      "value": 1,
+      "unit": "ms",
+      "display": "1 ms"
+    }
+  ],
+  "lighthouse_version": "13.6.0",
+  "seconds": 7.02,
+  "url": "https://example.com/",
+  "strategy": "mobile",
+  "verified_at": "2026-12-06T11:24:07.263227+00:00"
+}
