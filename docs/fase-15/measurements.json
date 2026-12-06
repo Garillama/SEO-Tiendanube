@@ -1,0 +1,156 @@
+{
+  "scope": "Fase 15 local. Datos sintéticos en base de pruebas; sin despliegue ni consultas de proveedores.",
+  "before": {
+    "version": 1,
+    "measured_at": "2026-12-06T10:34:49.026435+00:00",
+    "scope": "Synthetic isolated PostgreSQL database; local Django test HTTP server; no external providers or browser CWV",
+    "fixture": {
+      "projects": 60,
+      "jobs": 80,
+      "pages": 20,
+      "findings": 500
+    },
+    "routes": {
+      "workspace": {
+        "samples": 8,
+        "median_ms": 26.018,
+        "p95_ms": 28.429,
+        "max_ms": 28.429,
+        "sql_queries_max": 6,
+        "response_bytes_max": 10713
+      },
+      "project": {
+        "samples": 8,
+        "median_ms": 24.414,
+        "p95_ms": 33.134,
+        "max_ms": 33.134,
+        "sql_queries_max": 9,
+        "response_bytes_max": 3630
+      },
+      "jobs": {
+        "samples": 8,
+        "median_ms": 19.405,
+        "p95_ms": 26.364,
+        "max_ms": 26.364,
+        "sql_queries_max": 6,
+        "response_bytes_max": 8266
+      },
+      "diagnostics": {
+        "samples": 8,
+        "median_ms": 64.723,
+        "p95_ms": 99.23,
+        "max_ms": 99.23,
+        "sql_queries_max": 12,
+        "response_bytes_max": 34250
+      }
+    },
+    "concurrency": {
+      "samples": 40,
+      "median_ms": 124.402,
+      "p95_ms": 216.343,
+      "max_ms": 232.13,
+      "clients": 4,
+      "requests": 40,
+      "seconds": 1.609,
+      "requests_per_second": 24.86,
+      "errors": 0
+    },
+    "pdf": {
+      "name": "WeasyPrint",
+      "version": "70.0",
+      "pages": 65,
+      "seconds": 3.988,
+      "peak_rss_kib": 126956,
+      "bytes": 242587,
+      "html_bytes": 223229
+    },
+    "process_peak_rss_kib": 104740,
+    "limits": [
+      "Small local workload; not a production capacity estimate.",
+      "Process RSS includes fixtures, test runner and threaded HTTP server; PDF RSS is a separate child.",
+      "Latency has no pass/fail threshold: depends on host load. PDF RSS budget is 512 MiB for this fixture."
+    ]
+  },
+  "after": {
+    "version": 1,
+    "measured_at": "2026-12-06T10:41:30.864880+00:00",
+    "scope": "Synthetic isolated PostgreSQL database; local Django test HTTP server; no external providers or browser CWV",
+    "fixture": {
+      "projects": 60,
+      "jobs": 80,
+      "pages": 20,
+      "findings": 500
+    },
+    "routes": {
+      "workspace": {
+        "samples": 8,
+        "median_ms": 21.618,
+        "p95_ms": 26.72,
+        "max_ms": 26.72,
+        "sql_queries_max": 6,
+        "response_bytes_max": 10713
+      },
+      "project": {
+        "samples": 8,
+        "median_ms": 27.288,
+        "p95_ms": 37.769,
+        "max_ms": 37.769,
+        "sql_queries_max": 8,
+        "response_bytes_max": 3630
+      },
+      "jobs": {
+        "samples": 8,
+        "median_ms": 20.243,
+        "p95_ms": 32.492,
+        "max_ms": 32.492,
+        "sql_queries_max": 6,
+        "response_bytes_max": 8266
+      },
+      "diagnostics": {
+        "samples": 8,
+        "median_ms": 41.335,
+        "p95_ms": 74.132,
+        "max_ms": 74.132,
+        "sql_queries_max": 9,
+        "response_bytes_max": 34250
+      }
+    },
+    "concurrency": {
+      "samples": 40,
+      "median_ms": 149.296,
+      "p95_ms": 218.822,
+      "max_ms": 231.184,
+      "clients": 4,
+      "requests": 40,
+      "seconds": 1.722,
+      "requests_per_second": 23.23,
+      "errors": 0
+    },
+    "pdf": {
+      "name": "WeasyPrint",
+      "version": "70.0",
+      "pages": 65,
+      "seconds": 4.02,
+      "peak_rss_kib": 127460,
+      "bytes": 242616,
+      "html_bytes": 223229
+    },
+    "process_peak_rss_kib": 102596,
+    "limits": [
+      "Small local workload; not a production capacity estimate.",
+      "Process RSS includes fixtures, test runner and threaded HTTP server; PDF RSS is a separate child.",
+      "Latency has no pass/fail threshold: depends on host load. PDF RSS budget is 512 MiB for this fixture."
+    ]
+  },
+  "verification": {
+    "suite_discovered": 246,
+    "suite_passed": 245,
+    "suite_optional_skipped": 1,
+    "optional_benchmark_passed_separately": true,
+    "local_backup_tables": 40,
+    "local_backup_rows": 224,
+    "local_backup_connections": 0,
+    "synthetic_restored_encrypted_connections": 3,
+    "database_overwritten": false
+  }
+}

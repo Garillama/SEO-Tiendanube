@@ -31,7 +31,7 @@
 - [x] Fase 13: reportes privados Codefy HTML/PDF, comparación de evidencia compatible e historial; PDF medido y verificado.
 - [x] Fase 14, alcance sin gasto: datos propios, palabras/GSC, muestras, asistente local, MCP de lectura, vistas compartidas y GA4 preparado y probado sin cuenta real.
 - [ ] Consultas externas de pago, presupuestos contratados y programaciones: fuera del alcance sin gasto acordado.
-- [ ] Fase 15: rendimiento, recuperación y publicación.
+- [x] Fase 15, alcance local: rendimiento, pruebas de estabilidad y respaldos con recuperación comprobada. Despliegue excluido del alcance actual.
 
 ## Etapas
 
@@ -49,7 +49,7 @@
 12. **Search Console.** Implementados OAuth de solo lectura por proyecto, selección de propiedades, rendimiento e historial, comparación de períodos, CSV e inspección de la versión conocida por Google. Ver [fase 12](fase-12/README.md); las pruebas simuladas no acreditan una cuenta real, que exige configuración OAuth y consentimiento.
 13. **Reportes.** Implementados HTML Codefy autocontenido y PDF con WeasyPrint 70.0, cola, historial, comparación de muestras compatibles y trazabilidad. La desaparición de una observación no se declara corrección verificada; la aplicación no registra intervenciones sobre tiendas. Ver alcance, mediciones y límites en [fase 13](fase-13/README.md).
 14. **Funciones ampliadas y agentes.** Implementado el [alcance sin gasto](fase-14/README.md): contexto, palabras y observaciones GSC, muestras propias de backlinks/local/IA, asistente por reglas, MCP stdio de lectura, publicación de selecciones e IndexNow limitado a preparación. GA4 cuenta con OAuth/lectura implementados y probados con proveedor simulado. Las consultas de investigación, SERP, backlinks externos, modelos y mapas de pago no están implementadas/activadas; se requiere una decisión posterior de proveedor y presupuesto.
-15. **Rendimiento y publicación.** Medir memoria, tiempos y carga; probar copias de seguridad, recuperación, configuración de producción y despliegue revisable.
+15. **Rendimiento y recuperación local.** Completados medición acotada de memoria, tiempos, consultas y HTTP concurrente; optimización de consultas; respaldo con snapshot consistente y configuración privada; recuperación temporal de datos y claves; reinicio del trabajador comprobado. Ver [fase 15](fase-15/README.md). No se prepara ni ejecuta despliegue en el alcance actual.
 
 ## Dependencias por incorporar
 

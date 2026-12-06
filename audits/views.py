@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
+from django.db.models import Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.cache import patch_vary_headers
 from urllib.parse import urlencode
@@ -63,7 +64,7 @@ def diagnostics(request, project_id, job_id):
     job = get_object_or_404(AuditJob, pk=job_id, project=project, kind__in=[AuditJob.Kind.CRAWL, AuditJob.Kind.DIAGNOSIS])
     form = DiagnosticFilterForm(request.GET)
     all_findings = Finding.objects.filter(diagnostic__job=job, diagnostic__record__job__project=project)
-    findings = all_findings.select_related("diagnostic__record").defer("diagnostic__record__body")
+    findings = all_findings.select_related("diagnostic__record").defer("diagnostic__record__body", "diagnostic__facts")
     filters = {}
     if form.is_valid():
         filters = {key: value for key, value in form.cleaned_data.items() if value}
@@ -73,7 +74,8 @@ def diagnostics(request, project_id, job_id):
     return render(request, "audits/diagnostics.html", {
         "project": project, "job": job, "form": form, "can_run": can_run(request.user, project),
         "findings": Paginator(findings, 25).get_page(request.GET.get("page")), "search_query": urlencode(filters),
-        "totals": {"total": all_findings.count(), **{value: all_findings.filter(priority=value).count() for value in Finding.Priority.values}},
+        "totals": all_findings.aggregate(total=Count("pk"), **{
+            value: Count("pk", filter=Q(priority=value)) for value in Finding.Priority.values}),
         "diagnostics": job.diagnostics.filter(record__job__project=project).select_related("record").defer("record__body"),
         "report": job.summary.get("diagnostic", {}),
     })

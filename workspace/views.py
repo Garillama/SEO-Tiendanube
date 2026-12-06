@@ -98,12 +98,13 @@ def project_edit(request, organization_id, project_id=None):
 @login_required
 def project_detail(request, project_id):
     project = project_for(request.user, project_id)
+    manage = can_manage(request.user, project.organization)
     return render(request, "workspace/project.html", {
-        "connection": StoreConnection.objects.filter(project=project, grant__organization=project.organization, checked_domain=project.domain).first(),
+        "connection": StoreConnection.objects.select_related("grant").filter(project=project, grant__organization=project.organization, checked_domain=project.domain).first(),
         "connect_form": ConnectForm(organization=project.organization, app_slug=settings.CLUSTOK_APP_SLUG),
-        "project": project, "manage": can_manage(request.user, project.organization),
+        "project": project, "manage": manage,
         "access_form": ProjectAccessForm(organization=project.organization),
-        "accesses": project.accesses.select_related("membership__user") if can_manage(request.user, project.organization) else [],
+        "accesses": project.accesses.select_related("membership__user") if manage else [],
     })
 
 

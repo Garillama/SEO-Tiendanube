@@ -13,7 +13,7 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
 - PostgreSQL 16.15 privado en `127.0.0.1:5433`, con usuario y base de pruebas exclusivos.
-- Migraciones y 238 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
+- Migraciones y 245 pruebas aprobadas sobre PostgreSQL, más una medición opcional ejecutada por separado; copia y restauración temporal comprobadas.
 - Cuentas, organizaciones, proyectos, invitaciones y permisos aislados.
 - Panel Codefy con filtros progresivos y comprobaciones en escritorio y móvil.
 - Conexión cifrada con Tiendanube mediante Clustok y asignación de tiendas por organización.
@@ -105,3 +105,15 @@ La [fase 14](docs/fase-14/README.md) añade contexto, palabras con etiquetas y s
 GA4 tiene una conexión OAuth independiente y lecturas orgánicas preparadas; necesita configurar Google y autorizar una cuenta real. IndexNow solo prepara el archivo, sin verificarlo en la tienda ni enviar URLs. Las consultas de proveedores de pago permanecen bloqueadas y no se presentan como implementadas.
 
 Abrir **Proyecto → Funciones ampliadas sin gasto**. Para MCP, crear una conexión desde el panel y configurar `SEO_MCP_TOKEN` en el entorno privado del proceso que ejecuta `bash scripts/mcp.sh`. No se inicia ningún servidor MCP al abrir el panel.
+
+## Rendimiento y recuperación local
+
+La [fase 15](docs/fase-15/README.md) incorpora mediciones repetibles, consultas optimizadas y respaldos locales con prueba de datos y claves de cifrado. No incorpora despliegue.
+
+```bash
+bash scripts/benchmark.sh mi-medicion
+uv run --locked --no-sync python scripts/local_recovery.py create
+uv run --locked --no-sync python scripts/local_recovery.py verify --bundle var/backups/recovery-FECHA
+```
+
+Usar el nombre real de la copia. El paquete contiene la configuración privada y nunca debe publicarse. La comprobación restaura en una base temporal; conserva la base activa.
