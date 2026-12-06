@@ -1,5 +1,7 @@
 # Límite HTML y diagnóstico de muestras parciales
 
+Actualización posterior: el sitemap admite ahora 8 MiB y ciertos excesos de tamaño se omiten sin detener el resto del recorrido. La tabla y resultados de esta página documentan el ajuste anterior. Ver [límites vigentes](limite-sitemap.md).
+
 El 6 de diciembre de 2026 se confirmó un fallo de captura en la home de Rhino. La página respondía HTTP 200, pero superaba el límite original de 1 MiB al descomprimirse. Scrapy descartaba la respuesta; el trabajador conservaba un registro genérico de descarga fallida. Reanalizar esos registros no descargaba la página otra vez y mostraba un estado de límite de páginas que no distinguía la muestra incompleta.
 
 ## Ajuste

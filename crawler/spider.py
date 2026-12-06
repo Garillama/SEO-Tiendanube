@@ -1,6 +1,7 @@
 from collections import deque
 import hashlib
 import math
+import re
 import time
 
 import scrapy
@@ -111,7 +112,7 @@ class StoreSpider(scrapy.Spider):
         elif len(response.body) > response_limit(kind):
             event['outcome'] = 'body_too_large'
             event['size_limit_bytes'] = response_limit(kind)
-            self.failure_reason = 'body_too_large'
+            self.limited = True
         elif response.status in {301, 302, 303, 307, 308}:
             try:
                 target = normalize(response.headers.get("Location", b"").decode("utf-8"), response.url, self.domain)
@@ -167,8 +168,11 @@ class StoreSpider(scrapy.Spider):
         elif kind == "page" and 200 <= response.status < 300 and isinstance(response, HtmlResponse):
             if len(response.text.encode('utf-8')) > response_limit(kind):
                 event.update(outcome='body_too_large', size_limit_bytes=response_limit(kind))
-                self.failure_reason = 'body_too_large'
+                self.limited = True
                 self.emit(event)
+                request = self.next_request()
+                if request:
+                    yield request
                 return
             event["body"] = response.text
             event["x_robots_tag"] = [value.decode("latin1")[:1000] for value in response.headers.getlist("X-Robots-Tag")[:10]]
@@ -198,18 +202,29 @@ class StoreSpider(scrapy.Spider):
     def request_failed(self, failure):
         request = failure.request
         reason = "blocked_destination" if self.domain in BLOCKED_HOSTS else "download_failed"
+        observed_status = None
         # Scrapy 2.20 raises IgnoreRequest on decompression limits and
         # DownloadCancelledError for advertised download size. Do not persist its message.
         if reason != 'blocked_destination':
             message = str(failure.value)
+            if failure.check(IgnoreRequest):
+                match = re.match(r'Ignored response <([1-5][0-9]{2}) ', message)
+                if match:
+                    observed_status = int(match[1])
             if (failure.check(IgnoreRequest) and 'exceeded DOWNLOAD_MAXSIZE' in message) or (
                 failure.check(DownloadCancelledError) and 'larger than download max size' in message
             ):
                 reason = 'body_too_large'
+            if observed_status in {403, 429}:
+                reason = 'http_blocked'
         self.emit({"event": "page", "url": request.url, "kind": request.meta["kind"], "source": request.meta["source"],
-            "status": None, "outcome": reason,
+            "status": observed_status, "outcome": reason,
             **({'size_limit_bytes': response_limit(request.meta['kind'])} if reason == 'body_too_large' else {})})
-        # A network or destination failure ends this run; no retries or fallback resolver.
+        if reason == 'body_too_large' and observed_status is not None and 200 <= observed_status < 300:
+            # Keep the per-resource limit and its finding, without retrying that URL.
+            self.limited = True
+            return self.next_request()
+        # Unknown status, blocks and network/destination failures remain fail-closed.
         self.failure_reason = reason
 
     def closed(self, reason):

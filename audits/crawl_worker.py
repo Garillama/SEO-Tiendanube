@@ -72,8 +72,6 @@ def run_crawl(guard, job, deadline, stop):
                 current.save(update_fields=["pages_processed", "items_processed", "heartbeat_at"])
             if event.get("status") in {403, 429}:
                 raise CrawlError("http_blocked")
-            if event.get('outcome') == 'body_too_large':
-                raise CrawlError('body_too_large')
     if final is None:
         raise CrawlError()
     checkpoint()
@@ -84,5 +82,5 @@ def run_crawl(guard, job, deadline, stop):
         finalize(current)
         check_job(current, deadline, stop)
     finish(guard, job.pk, AuditJob.Status.LIMITED if final.get("limited") else AuditJob.Status.SUCCEEDED,
-        "Recorrido limitado por el presupuesto o la cobertura de enlaces." if final.get("limited") else
+        "Recorrido parcial por el presupuesto, la cobertura de enlaces o el tamaño de algunos recursos." if final.get("limited") else
         "Se terminó el recorrido de las URLs descubiertas dentro del alcance permitido. Esto no confirma la indexación en Google.")

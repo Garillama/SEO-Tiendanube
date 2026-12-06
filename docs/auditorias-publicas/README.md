@@ -75,3 +75,5 @@ Para revertir, detener web/trabajador, respaldar base y configuración y revisar
 La comprobación posterior a la integración real volvió a aprobar los 16 casos de calidad con la unidad canónica `millisecond`. El cliente real confirmó la lectura de esos campos con Lighthouse 13.6.0. No se publicó la clave ni el JSON original completo.
 
 El límite actual de HTML es 2 MiB; sitemaps y robots mantienen sus límites anteriores. Ver [ajuste y comprobación real en Rhino](limite-html.md).
+
+El límite vigente de sitemaps es 8 MiB. Los recursos demasiado grandes con respuesta exitosa confirmada se registran y el rastreo continúa, manteniendo la muestra parcial. Ver [comprobación y límites actuales](limite-sitemap.md).

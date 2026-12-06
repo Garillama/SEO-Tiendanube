@@ -28,14 +28,24 @@ class FixtureHandler:
             body = b'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://shop.example.com/final/</loc></url></urlset>'
             if SCENARIO == "invalid_sitemap":
                 body = b"<urlset><broken>"
+            if SCENARIO in {'large_sitemap', 'oversized_sitemap'}:
+                import gzip
+                size = 5 * 1024 * 1024 if SCENARIO == 'large_sitemap' else 8 * 1024 * 1024 + 1
+                body = b'<urlset><!--' + b'x' * size + b'--><url><loc>https://shop.example.com/final/</loc></url></urlset>'
+                headers['Content-Encoding'] = 'gzip'
+                body = gzip.compress(body)
         elif path == "/":
             body = b'<html><head><title>Tienda</title></head><body><a href="/viejo/">Viejo</a><a href="/privado/">Privado</a><a href="/privado/permitido/">Permitido</a><a href="/checkout/">Comprar</a><a href="https://other.example.com/">Externo</a><a href="/?token=secret">Token</a></body></html>'
-            if SCENARIO in {'large_html', 'oversized_html'}:
+            if SCENARIO in {'large_html', 'oversized_html', 'oversized_forbidden', 'oversized_rate_limit'}:
                 import gzip
                 size = 1536 * 1024 if SCENARIO == 'large_html' else 2 * 1024 * 1024 + 1
                 body = b'<html><title>Large page</title><h1>Large</h1><!--' + b'x' * size + b'--></html>'
                 headers['Content-Encoding'] = 'gzip'
                 body = gzip.compress(body)
+                if SCENARIO == 'oversized_forbidden':
+                    status = 403
+                elif SCENARIO == 'oversized_rate_limit':
+                    status = 429
             if SCENARIO == "rate_limit":
                 status = 429
             if SCENARIO == "forbidden":

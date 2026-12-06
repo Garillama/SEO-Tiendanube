@@ -1,6 +1,6 @@
 """Shared download and capture limits in bytes; compressed bodies are bounded too."""
 MAX_HTML_BYTES = 2 * 1024 * 1024
-MAX_SITEMAP_BYTES = 1024 * 1024
+MAX_SITEMAP_BYTES = 8 * 1024 * 1024
 MAX_ROBOTS_BYTES = 512 * 1024
 
 

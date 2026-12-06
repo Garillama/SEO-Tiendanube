@@ -65,9 +65,21 @@ class CrawlPolicyTests(SimpleTestCase):
         self.assertEqual(kind, "sitemapindex")
         self.assertEqual(len(urls), 1)
         self.assertFalse(partial)
-        for body in [b'<!DOCTYPE foo [<!ENTITY x "expanded">]><urlset>&x;</urlset>', b'<html/>', b'<urlset><broken>', gzip.compress(b'x' * (1024 * 1024 + 1))]:
+        for body in [b'<!DOCTYPE foo [<!ENTITY x "expanded">]><urlset>&x;</urlset>', b'<html/>', b'<urlset><broken>', gzip.compress(b'x' * (8 * 1024 * 1024 + 1))]:
             with self.assertRaises((ValueError, OSError)):
                 sitemap_document(body)
+
+    def test_large_sitemap_reads_bounded_locations_and_rejects_over_eight_mib(self):
+        xml = b'<urlset><!--' + b'x' * (5 * 1024 * 1024) + b'--><url><loc>https://shop.example.com/producto/</loc></url></urlset>'
+        kind, urls, partial = sitemap_document(gzip.compress(xml))
+        self.assertEqual(kind, 'urlset')
+        self.assertEqual(urls, ['https://shop.example.com/producto/'])
+        self.assertFalse(partial)
+        with self.assertRaisesRegex(ValueError, 'sitemap too large'):
+            sitemap_document(gzip.compress(b'<urlset><!--' + b'x' * (8 * 1024 * 1024) + b'--></urlset>'))
+        many = b'<urlset>' + b''.join(b'<url><loc>https://shop.example.com/' + str(i).encode() + b'/</loc></url>' for i in range(2100)) + b'</urlset>'
+        self.assertEqual(len(sitemap_document(many)[1]), 2000)
+        self.assertTrue(sitemap_document(many)[2])
 
 
 class ScrapyProcessTests(SimpleTestCase):
@@ -91,7 +103,7 @@ class ScrapyProcessTests(SimpleTestCase):
         self.assertFalse(events[-1]["limited"])
 
     def test_403_and_429_stop_before_more_requests(self):
-        for scenario, code in [("forbidden", 403), ("rate_limit", 429)]:
+        for scenario, code in [("forbidden", 403), ("rate_limit", 429), ('oversized_forbidden', 403), ('oversized_rate_limit', 429)]:
             events = self.run_spider(scenario)
             self.assertEqual(len(events), 3)
             self.assertEqual(events[-2]["status"], code)
@@ -105,14 +117,35 @@ class ScrapyProcessTests(SimpleTestCase):
         self.assertLess(len(page['body'].encode('utf-8')), 2 * 1024 * 1024)
         self.assertFalse(events[-1]['failure'])
 
-    def test_decompression_over_two_mib_stops_with_explicit_size_error(self):
+    def test_decompression_over_two_mib_keeps_size_error_and_continues_other_urls(self):
         events = self.run_spider('oversized_html')
         page = events[1]
         self.assertEqual(page['outcome'], 'body_too_large')
         self.assertEqual(page['size_limit_bytes'], 2 * 1024 * 1024)
         self.assertNotIn('body', page)
-        self.assertEqual(events[-1]['failure'], 'body_too_large')
-        self.assertEqual(len(events), 3)
+        self.assertFalse(events[-1]['failure'])
+        self.assertTrue(events[-1]['limited'])
+        self.assertTrue(any(event.get('kind') == 'sitemap' and event.get('outcome') == 'received' for event in events))
+        self.assertEqual(sum(event.get('url') == 'https://shop.example.com/' for event in events), 1)
+
+    def test_real_compression_pipeline_accepts_five_mib_sitemap(self):
+        events = self.run_spider('large_sitemap', budget=3)
+        sitemap = next(event for event in events if event.get('kind') == 'sitemap')
+        self.assertEqual(sitemap['outcome'], 'received')
+        self.assertEqual(sitemap['sitemap_kind'], 'urlset')
+        self.assertEqual(sitemap['entries'], 1)
+        self.assertNotIn('body', sitemap)
+        self.assertFalse(events[-1]['failure'])
+
+    def test_real_compression_pipeline_skips_sitemap_over_eight_mib_without_retry(self):
+        events = self.run_spider('oversized_sitemap')
+        sitemap = next(event for event in events if event.get('kind') == 'sitemap')
+        self.assertEqual(sitemap['outcome'], 'body_too_large')
+        self.assertEqual(sitemap['size_limit_bytes'], 8 * 1024 * 1024)
+        self.assertFalse(events[-1]['failure'])
+        self.assertTrue(events[-1]['limited'])
+        self.assertTrue(any(event.get('url') == 'https://shop.example.com/final/' and event.get('status') == 200 for event in events))
+        self.assertEqual(sum(event.get('url') == 'https://shop.example.com/sitemap.xml' for event in events), 1)
 
     def test_unavailable_robots_fails_closed_and_budget_is_explicitly_partial(self):
         events = self.run_spider("robots_error")
@@ -268,10 +301,11 @@ class CrawlIntegrationTests(AuditFixture):
         def events(domain, budget, checkpoint):
             yield {'event': 'page', 'url': 'https://shop.example.com/', 'kind': 'page', 'outcome': 'body_too_large',
                    'status': None, 'size_limit_bytes': 2 * 1024 * 1024}
+            yield {'event': 'done', 'limited': True, 'discovered': 1}
         with worker_lock() as guard, patch('audits.crawl_worker.crawl_events', side_effect=events):
             run_job(guard, claim_next(guard))
         job.refresh_from_db()
-        self.assertEqual(job.status, 'failed')
-        self.assertIn('2 MiB', job.message)
+        self.assertEqual(job.status, 'limited')
+        self.assertIn('tamaño', job.message)
         self.assertEqual(job.crawl_records.get().metadata['size_limit_bytes'], 2 * 1024 * 1024)
         self.assertEqual(job.diagnostics.get().findings.get().code, 'capture_size_limit')
