@@ -1,15 +1,26 @@
 {% extends 'base.html' %}
-{% block title %}Lectura del catálogo · {{ project.name }} · Codefy{% endblock %}
+{% block title %}{{ job.get_kind_display }} · {{ project.name }} · Codefy{% endblock %}
 {% block content %}
 <p><a href="{% url 'audit_jobs' project.pk %}">{{ project.name }} / Trabajos</a></p>
-<h1>Lectura del <em>catálogo.</em></h1>
+<h1>{% if job.kind == 'crawl' %}Rastreo de <em>tu sitio.</em>{% else %}Lectura del <em>catálogo.</em>{% endif %}</h1>
 <p>Dominio de referencia: {{ job.domain }} · Creada {{ job.created_at }}.</p>
 {% include 'audits/status.html' %}
 {% if can_run and job.active %}<form class="job-cancel" method="post" action="{% url 'audit_cancel' project.pk job.pk %}">{% csrf_token %}<button>Cancelar trabajo</button></form>{% endif %}
 <section class="section"><h2>Resultados guardados</h2>
-<p>Datos observados en la API durante esta ejecución. Una lectura limitada, fallida o cancelada puede contener resultados parciales. No confirma cómo se publican los metadatos ni el estado de indexación de las páginas.</p>
+{% if job.kind == 'crawl' %}
+<p>Respuestas observadas durante esta ejecución, con fecha y procedencia. El recorrido puede ser parcial y no ejecuta JavaScript. Un bloqueo de robots no equivale a una desindexación.</p>
+{% for record in crawl_records %}<details class="card section crawl-record"><summary>{{ record.url }} · {% if record.status_code %}HTTP {{ record.status_code }}{% else %}Sin respuesta HTTP{% endif %}</summary>
+<p>Tipo: {{ record.resource_label }} · Resultado: {{ record.outcome_label }} · {{ record.collected_at }}</p>
+{% if record.source %}<p>Descubierta desde: {{ record.source }}</p>{% endif %}
+{% if record.redirect_to %}<p>Destino de redirección: {{ record.redirect_to }}</p>{% endif %}
+{% if record.body_hash %}<p>Huella SHA-256 de la respuesta: {{ record.body_hash }}</p>{% endif %}
+{% if record.metadata.sitemap_kind %}<p>Sitemap {{ record.metadata.sitemap_kind }}: {{ record.metadata.entries }} entradas observadas.</p>{% endif %}
+{% if record.metadata.truncated %}<p>La extracción de enlaces o entradas alcanzó su límite; la cobertura es parcial.</p>{% endif %}
+{% if record.links %}<h3>Enlaces internos observados</h3><ul>{% for link in record.links %}<li>{{ link.url }}{% if not link.robots_allowed %} · No permitido por robots.txt{% endif %}</li>{% endfor %}</ul>{% endif %}</details>
+{% empty %}<p>No hay recursos guardados todavía.</p>{% endfor %}
+{% else %}<p>Datos observados en la API durante esta ejecución. Una lectura limitada, fallida o cancelada puede contener resultados parciales. No confirma cómo se publican los metadatos ni el estado de indexación de las páginas.</p>
 {% for page in pages %}<details class="card section"><summary>{{ page.get_resource_display }} · Página {{ page.number }} · {{ page.items|length }} elemento{{ page.items|length|pluralize:'s' }}</summary>
 <p>Consultada {{ page.collected_at }} · Idioma {{ page.language }}.{% if page.total_reported != None %} Total informado por el proveedor: {{ page.total_reported }}.{% endif %}</p>
 {% if page.items %}<div class="table-wrap"><table><caption>{{ page.get_resource_display }} · Página {{ page.number }}</caption><thead><tr><th scope="col">Nombre y slug</th><th scope="col">Metatítulo guardado</th><th scope="col">Metadescripción guardada</th></tr></thead><tbody>{% for item in page.items %}<tr><th scope="row">{{ item.name }}<p>{{ item.handle }}</p></th><td>{% if item.seo_title == None %}La API no devolvió este dato{% elif item.seo_title == '' %}Sin valor guardado{% else %}{{ item.seo_title }}{% endif %}</td><td>{% if item.seo_description == None %}La API no devolvió este dato{% elif item.seo_description == '' %}Sin valor guardado{% else %}{{ item.seo_description }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>El proveedor devolvió esta página vacía.</p>{% endif %}</details>
-{% empty %}<p>No hay páginas guardadas todavía.</p>{% endfor %}</section>
+{% empty %}<p>No hay páginas guardadas todavía.</p>{% endfor %}{% endif %}</section>
 {% endblock %}

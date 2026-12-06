@@ -23,7 +23,7 @@ def jobs(request, project_id):
         writable_project(request.user, project.pk)
         if form.is_valid():
             try:
-                job, created = enqueue(request.user, project.pk, form.cleaned_data["max_pages"])
+                job, created = enqueue(request.user, project.pk, form.cleaned_data["max_pages"], kind=form.cleaned_data["kind"])
                 messages.success(request, "Trabajo añadido a la cola." if created else "El proyecto ya tiene un trabajo activo. Abre su estado para consultarlo.")
                 return redirect("audit_job", project_id=project.pk, job_id=job.pk)
             except ValidationError as problem:
@@ -41,6 +41,7 @@ def detail(request, project_id, job_id):
     response = render(request, "audits/status.html" if partial else "audits/job.html", {
         "project": project, "job": job, "can_run": can_run(request.user, project),
         "pages": [] if partial else job.pages.all(),
+        "crawl_records": [] if partial else job.crawl_records.all(),
     })
     patch_vary_headers(response, ["HX-Request", "HX-History-Restore-Request"])
     return response

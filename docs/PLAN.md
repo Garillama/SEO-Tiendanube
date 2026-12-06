@@ -24,7 +24,8 @@
 - [x] Fase 6: conexión segura y asignaciones de tiendas autorizadas.
 - [x] Fase 7: catálogo paginado de productos y categorías con campos SEO.
 - [x] Fase 8: cola PostgreSQL, trabajador separado, límites, cancelación e historial verificados.
-- [ ] Rastreador, diagnóstico, comparación con HTML publicado y reportes.
+- [x] Fase 9: rastreo acotado, robots, sitemaps, HTTP, redirecciones y protección de destinos.
+- [ ] Diagnóstico SEO, comparación con catálogo y reportes.
 
 ## Etapas
 
@@ -36,7 +37,7 @@
 6. **Clustok y Tiendanube.** Implementada: asignación exclusiva por organización, verificación, cifrado y desconexión; contratos probados y lectura real acotada. La configuración de la credencial y la asignación de tiendas se hacen explícitamente. Ver [fase 6](fase-6/README.md).
 7. **Catálogo SEO.** Implementada la consulta de productos y categorías paginados y sus campos SEO localizados, de solo lectura. Ver [fase 7](fase-7/README.md). La comparación con el HTML publicado requiere el rastreador y el diagnóstico de las fases 9 y 10; no se incluye en esta entrega.
 8. **Trabajos de auditoría.** Implementados: cola persistente en PostgreSQL, un trabajador separado, límites, progreso, cancelación, historial y prevención de duplicados. Primer trabajo: lectura acotada del catálogo, sin rastreo ni diagnóstico HTML todavía. Ver [fase 8](fase-8/README.md).
-9. **Rastreador.** URLs, robots.txt, sitemaps, HTTP, redirecciones y enlaces internos. Validar destinos y redirecciones para evitar acceso a redes privadas. Detener bloqueos y límites sin intentar evadirlos.
+9. **Rastreador.** Implementado como segundo tipo de trabajo: Scrapy en subproceso, recorrido HTTPS acotado al hostname del proyecto, robots, sitemaps, HTTP, redirecciones y referencias internas, con validación de destinos y detención ante 403/429. Ver alcance y pruebas en [fase 9](fase-9/README.md).
 10. **Diagnóstico SEO.** Metatítulos, descripciones, encabezados, canonicals, imágenes, enlaces, paginación y duplicados. Cada hallazgo debe guardar su evidencia, alcance y prioridad.
 11. **Datos estructurados.** Extraer JSON-LD y microdatos; separar sintaxis, semántica Schema.org, requisitos de Google y resultados observados en sus herramientas. No inventar información comercial.
 12. **Search Console.** OAuth, propiedades autorizadas, rendimiento e historial. Conservar límites y permisos de cada cuenta.
@@ -48,7 +49,7 @@
 
 - Base: Django 5.2 LTS, Psycopg 3, HTTPX y Cryptography.
 - Panel: copia local y versionada de HTMX, con su licencia.
-- Rastreo: Scrapy y sus dependencias al implementar esa etapa.
+- Rastreo: Scrapy 2.20.0 y sus dependencias incorporados y fijados en fase 9.
 - Navegador: Playwright para Python únicamente cuando se necesite render o QA visual.
 - Cola: tablas Django y bloqueo de sesión PostgreSQL; implementada en fase 8 sin servicios ni paquetes adicionales.
 - Reportes PDF: seleccionar la herramienta al implementar su contrato; evitar servicios que todavía no utiliza la aplicación.

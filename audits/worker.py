@@ -116,6 +116,14 @@ def run_job(guard, job, *, stop=lambda: False):
     deadline = time.monotonic() + MAX_SECONDS
     positions = {"products": 1, "categories": 1}
     try:
+        if job.kind == AuditJob.Kind.CRAWL:
+            from .crawl_worker import run_crawl
+            from crawler.process import CrawlError
+            try:
+                run_crawl(guard, job, deadline, stop)
+            except CrawlError as problem:
+                finish(guard, job.pk, AuditJob.Status.FAILED, str(problem))
+            return
         while any(positions.values()):
             for resource in positions:
                 if positions[resource] is None:
