@@ -1,20 +1,10 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="page-head">
-<div>
-<p class="eyebrow">Tu espacio de trabajo</p>
-<h1>Mis <em>proyectos.</em>
-</h1>
-<p>Encuentra la tienda y el proyecto en los que quieres trabajar.</p>
-</div>
-</div>
+<div class="page-head"><div><p class="eyebrow">Tu espacio de trabajo</p><h1>Mis proyectos</h1><p class="subtitle">Una vista de tus tiendas. Todo listo para empezar a trabajar.</p></div>{% if user.is_superuser %}<a class="button" href="{% url 'organization_create' %}">{% include 'layout/icon.html' with name='plus' %}Crear organización</a>{% endif %}</div>
+<div class="stats-grid"><section class="stat-card"><div class="stat-label">Proyectos disponibles {% include 'layout/icon.html' with name='grid' %}</div><strong class="stat-value" id="project-total">{{ projects.paginator.count }}</strong><p class="stat-note">Según los filtros seleccionados</p></section><section class="stat-card"><div class="stat-label">Organizaciones {% include 'layout/icon.html' with name='layers' %}</div><strong class="stat-value">{{ organizations|length }}</strong><p class="stat-note">Espacios a los que tienes acceso</p></section><section class="stat-card"><div class="stat-label">Tu catálogo {% include 'layout/icon.html' with name='store' %}</div><strong class="stat-value text-value">Conecta Tiendanube</strong><p class="stat-note">Cada tienda, en su propio proyecto</p></section></div>
 <form class="filters" method="get" action="{% url 'workspace' %}" hx-get="{% url 'workspace' %}" hx-target="#project-results" hx-push-url="true" hx-indicator="#filter-progress">
-  {{ filter_form.as_p }}<button>Filtrar proyectos</button>
-<span id="filter-progress" class="htmx-indicator" role="status">Filtrando…</span>
+  {{ filter_form.as_p }}<button>Filtrar proyectos</button><span id="filter-progress" class="htmx-indicator" role="status">Filtrando…</span>
 </form>
 <div id="project-results" aria-live="polite">{% include 'workspace/project_results.html' %}</div>
-<section class="section">
-<h2>Organizaciones</h2>
-<div class="organization-links">{% for organization in organizations %}<a href="{% url 'organization' organization.pk %}">{{ organization.name }}</a>{% empty %}<p>No tienes organizaciones asignadas. Solicita acceso al operador.</p>{% endfor %}</div>
-</section>
+<section class="section"><div class="section-heading"><h2>Tus organizaciones</h2><p>Equipo y acceso a proyectos</p></div><div class="organization-links">{% for organization in organizations %}<a href="{% url 'organization' organization.pk %}">{% include 'layout/icon.html' with name='layers' %}{{ organization.name }}</a>{% empty %}<p>No tienes organizaciones asignadas. Solicita acceso al operador.</p>{% endfor %}</div></section>
 {% endblock %}

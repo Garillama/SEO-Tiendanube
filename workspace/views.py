@@ -43,7 +43,7 @@ def index(request):
     partial = request.headers.get("HX-Request") == "true" and request.headers.get("HX-History-Restore-Request") != "true"
     response = render(request, "workspace/project_results.html" if partial else "workspace/index.html", {
         "organizations": organizations, "projects": page, "filter_form": form,
-        "search_query": urlencode(filters),
+        "search_query": urlencode(filters), "is_partial": partial,
     })
     patch_vary_headers(response, ["HX-Request", "HX-History-Restore-Request"])
     return response

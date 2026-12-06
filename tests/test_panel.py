@@ -31,6 +31,7 @@ class PanelFilterTests(TestCase):
         self.assertNotContains(response, "<!doctype html>")
         self.assertContains(response, "Perfumes")
         self.assertIn("HX-Request", response["Vary"])
+        self.assertContains(response, 'id="project-total" hx-swap-oob="true"')
         restored = self.client.get(reverse("workspace"), HTTP_HX_REQUEST="true", HTTP_HX_HISTORY_RESTORE_REQUEST="true")
         self.assertContains(restored, "<!doctype html>")
 
@@ -45,3 +46,14 @@ class PanelFilterTests(TestCase):
         response = self.client.get(reverse("workspace"), HTTP_HX_REQUEST="true")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["HX-Redirect"], "/login/?next=/app/")
+
+    def test_sidebar_links_stay_in_current_project_and_keep_operator_tools_private(self):
+        self.client.force_login(self.user)
+        project = Project.objects.get(name="Perfumes")
+        response = self.client.get(reverse("audit_jobs", args=[project.pk]))
+        self.assertContains(response, 'aria-current="page"', count=1)
+        self.assertContains(response, reverse("keywords", args=[project.pk]))
+        self.assertContains(response, reverse("reports", args=[project.pk]))
+        self.assertNotContains(response, reverse("store_grants"))
+        self.assertNotContains(response, reverse("organization_create"))
+        self.assertContains(response, 'aria-label="Principal"')

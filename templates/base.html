@@ -1,30 +1,38 @@
-{% load static %}
+{% load static navigation %}
 <!doctype html>
-<html lang="es-MX">
+<html lang="es-MX" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
+  <meta name="color-scheme" content="dark light">
   <title>{% block title %}Codefy · SEO Tiendanube{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'app.css' %}">
+  <script defer src="{% static 'app.js' %}"></script>
   <script defer src="{% static 'vendor/htmx/htmx.min.js' %}"></script>
 </head>
-<body>
+<body class="{% if user.is_authenticated %}app-layout{% else %}public-layout{% endif %}">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  {% if user.is_authenticated %}
+  <aside class="sidebar" aria-label="Navegación del espacio">
+    <a class="brand" href="{% url 'workspace' %}" aria-label="Codefy · Mis proyectos"><img src="{% static 'brand/codefy-logo.svg' %}" width="105" height="32" alt="Codefy"><span class="brand-caption">SEO Tiendanube</span></a>
+    <a class="workspace-switch" href="{% if project %}{% url 'project' project.pk %}{% else %}{% url 'workspace' %}{% endif %}"><span class="workspace-symbol">{% if project %}{{ project.name|first|upper }}{% else %}C{% endif %}</span><span class="workspace-name"><strong>{% if project %}{{ project.name }}{% else %}Mi espacio{% endif %}</strong><small>{% if project %}{{ project.domain|default:'Dominio por configurar' }}{% else %}Tus tiendas y proyectos{% endif %}</small></span>{% include 'layout/icon.html' with name='chevron' %}</a>
+    <details class="navigation-disclosure" open><summary>Menú de navegación {% include 'layout/icon.html' with name='chevron' %}</summary>{% app_navigation %}</details>
+    <div class="sidebar-bottom"><span class="connection-dot"></span><span>Tu espacio privado</span></div>
+  </aside>
+  {% endif %}
+  <div class="app-body">
   <header class="topbar">
-    <a class="brand" href="{% url 'home' %}" aria-label="Codefy · Inicio"><img src="{% static 'brand/codefy-logo.svg' %}" width="120" height="36" alt="Codefy"><span>SEO Tiendanube</span></a>
-    <nav aria-label="Principal">
-      {% if user.is_authenticated %}
-        <a href="{% url 'workspace' %}" {% if request.resolver_match.url_name == 'workspace' %}aria-current="page"{% endif %}>Mis proyectos</a>
-        {% if user.is_superuser %}<a href="{% url 'organization_create' %}">Crear organización</a><a href="{% url 'store_grants' %}">Tiendas autorizadas</a><a href="{% url 'admin:index' %}">Administración</a>{% endif %}
-        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">Salir</button></form>
-      {% else %}<a href="{% url 'login' %}">Entrar</a>{% endif %}
-    </nav>
+    {% if user.is_authenticated %}<div class="breadcrumbs"><a href="{% url 'workspace' %}">Espacio de trabajo</a>{% if project %}<span aria-hidden="true">/</span><span>{{ project.name }}</span>{% elif organization %}<span aria-hidden="true">/</span><span>{{ organization.name }}</span>{% endif %}</div>
+    {% else %}<a class="brand" href="{% url 'home' %}" aria-label="Codefy · Inicio"><img src="{% static 'brand/codefy-logo.svg' %}" width="105" height="32" alt="Codefy"><span class="brand-caption">SEO Tiendanube</span></a>{% endif %}
+    <div class="topbar-actions"><button type="button" class="theme-toggle quiet" hidden aria-label="Cambiar a tema claro" title="Cambiar tema">{% include 'layout/icon.html' with name='sun' %}<span class="theme-label">Tema claro</span></button>
+    {% if user.is_authenticated %}<span class="user-avatar" title="{{ user.username }}">{{ user.username|first|upper }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet logout-button">{% include 'layout/icon.html' with name='logout' %}<span>Salir</span></button></form>{% else %}<a class="button button-small" href="{% url 'login' %}">Entrar</a>{% endif %}</div>
   </header>
   <main id="contenido" tabindex="-1">
     <div id="messages" aria-live="polite">{% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}</div>
     {% block content %}{% endblock %}
   </main>
-  <footer>Codefy · Un espacio para trabajar el SEO de tus tiendas.</footer>
+  <footer><span>Codefy <span class="footer-divider">/</span> SEO Tiendanube</span><span>Tu espacio para crecer.</span></footer>
+  </div>
 </body>
 </html>
