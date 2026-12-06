@@ -90,6 +90,14 @@ def check_job(job, deadline, stop):
         raise PermissionDenied
     actor = get_user_model().objects.get(pk=job.created_by_id)
     _, project = writable_project(actor, job.project_id)
+    if job.kind == AuditJob.Kind.REPORT:
+        from reporting.services import SOURCE_KINDS
+        if not AuditJob.objects.filter(pk=job.source_job_id, project=project, kind__in=SOURCE_KINDS).exclude(status__in=("queued", "running")).exists():
+            raise PermissionDenied
+        baseline = job.report.baseline
+        if baseline and (baseline.project_id != project.pk or baseline.active):
+            raise PermissionDenied
+        return actor
     if job.kind in {AuditJob.Kind.SEARCH, AuditJob.Kind.INSPECT}:
         from searchconsole.services import property_matches
         from searchconsole.worker import check_connection
@@ -128,6 +136,14 @@ def run_job(guard, job, *, stop=lambda: False):
     deadline = time.monotonic() + MAX_SECONDS
     positions = {"products": 1, "categories": 1}
     try:
+        if job.kind == AuditJob.Kind.REPORT:
+            from reporting.services import run_report
+            from reporting.pdf import ReportError
+            try:
+                run_report(guard, job, deadline, stop)
+            except ReportError as problem:
+                finish(guard, job.pk, AuditJob.Status.FAILED, str(problem))
+            return
         if job.kind in {AuditJob.Kind.SEARCH, AuditJob.Kind.INSPECT}:
             from searchconsole.worker import run_import
             from searchconsole.providers import SearchError

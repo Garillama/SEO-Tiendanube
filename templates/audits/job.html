@@ -2,9 +2,10 @@
 {% block title %}{{ job.get_kind_display }} · {{ project.name }} · Codefy{% endblock %}
 {% block content %}
 <p><a href="{% url 'audit_jobs' project.pk %}">{{ project.name }} / Trabajos</a></p>
-<h1>{% if job.kind == 'inspect' %}Inspección de <em>tu URL.</em>{% elif job.kind == 'search' %}Importación de <em>Search Console.</em>{% elif job.kind == 'crawl' %}Rastreo de <em>tu sitio.</em>{% elif job.kind == 'diagnosis' %}Diagnóstico de <em>tu evidencia.</em>{% else %}Lectura del <em>catálogo.</em>{% endif %}</h1>
+<h1>{% if job.kind == 'report' %}Reporte de <em>tus resultados.</em>{% elif job.kind == 'inspect' %}Inspección de <em>tu URL.</em>{% elif job.kind == 'search' %}Importación de <em>Search Console.</em>{% elif job.kind == 'crawl' %}Rastreo de <em>tu sitio.</em>{% elif job.kind == 'diagnosis' %}Diagnóstico de <em>tu evidencia.</em>{% else %}Lectura del <em>catálogo.</em>{% endif %}</h1>
 <p>Dominio de referencia: {{ job.domain }} · Creada {{ job.created_at }}.</p>
 {% include 'audits/status.html' %}
+{% if job.kind == 'report' %}<p><a class="button" href="{% url 'report_detail' project.pk job.pk %}">Abrir reporte y descargas</a></p>{% endif %}
 {% if can_run and job.active %}<form class="job-cancel" method="post" action="{% url 'audit_cancel' project.pk job.pk %}">{% csrf_token %}<button>Cancelar trabajo</button></form>{% endif %}
 {% if job.kind == 'crawl' or job.kind == 'diagnosis' %}<p><a class="button" href="{% url 'audit_diagnostics' project.pk job.pk %}">Ver diagnóstico SEO</a></p>{% endif %}
 {% if job.kind == 'inspect' %}<p><a class="button" href="{% url 'search_inspection_report' project.pk job.pk %}">Ver inspección guardada de Google</a></p>{% endif %}

@@ -5,10 +5,14 @@ from workspace import views as workspace
 from tiendanube import views as stores
 from audits import views as audits
 from searchconsole import views as search
+from reporting import views as reports
 
 from dashboard import views
 
 urlpatterns = [
+    path("projects/<uuid:project_id>/reports/", reports.index, name="reports"),
+    path("projects/<uuid:project_id>/reports/<uuid:job_id>/", reports.detail, name="report_detail"),
+    path("projects/<uuid:project_id>/reports/<uuid:job_id>/<str:format>/", reports.artifact, name="report_artifact"),
     path("integrations/google/callback/", search.callback, name="search_callback"),
     path("projects/<uuid:project_id>/search-console/inspect/", search.inspect, name="search_inspect"),
     path("projects/<uuid:project_id>/search-console/inspections/<uuid:job_id>/", search.inspection_report, name="search_inspection_report"),

@@ -13,7 +13,7 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
 - PostgreSQL 16.15 privado en `127.0.0.1:5433`, con usuario y base de pruebas exclusivos.
-- Migraciones y 184 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
+- Migraciones y 204 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
 - Cuentas, organizaciones, proyectos, invitaciones y permisos aislados.
 - Panel Codefy con filtros progresivos y comprobaciones en escritorio y móvil.
 - Conexión cifrada con Tiendanube mediante Clustok y asignación de tiendas por organización.
@@ -24,7 +24,7 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Inventario JSON-LD y microdata, entidades y relaciones, con comprobaciones locales separadas de validaciones externas de Google.
 - El prototipo SQLite se conserva como perfil de desarrollo alternativo.
 
-La [fase 4](docs/fase-4/README.md) incorpora cuentas, organizaciones y permisos por proyecto. El primer operador se prepara con `manage.py createsuperuser`; no hay contraseña predeterminada ni registro público. El panel, la conexión y el catálogo se documentan en las [fases 5](docs/fase-5/README.md), [6](docs/fase-6/README.md) y [7](docs/fase-7/README.md). La [fase 8](docs/fase-8/README.md) añade los trabajos persistentes. La [fase 9](docs/fase-9/README.md) añade el rastreador. La [fase 10](docs/fase-10/README.md) añade el diagnóstico SEO, una comparación acotada con catálogo y el reanálisis sin red. La [fase 11](docs/fase-11/README.md) añade el análisis local de datos estructurados. La [fase 12](docs/fase-12/README.md) incorpora conexión OAuth con Search Console, rendimiento e historial, comparación, CSV e inspección de URLs. Para conectar una cuenta real hay que configurar el cliente OAuth y autorizarla; las pruebas de desarrollo usaron Google simulado. Los reportes HTML/PDF corresponden a la fase 13.
+La [fase 4](docs/fase-4/README.md) incorpora cuentas, organizaciones y permisos por proyecto. El primer operador se prepara con `manage.py createsuperuser`; no hay contraseña predeterminada ni registro público. El panel, la conexión y el catálogo se documentan en las [fases 5](docs/fase-5/README.md), [6](docs/fase-6/README.md) y [7](docs/fase-7/README.md). La [fase 8](docs/fase-8/README.md) añade los trabajos persistentes. La [fase 9](docs/fase-9/README.md) añade el rastreador. La [fase 10](docs/fase-10/README.md) añade el diagnóstico SEO, una comparación acotada con catálogo y el reanálisis sin red. La [fase 11](docs/fase-11/README.md) añade el análisis local de datos estructurados. La [fase 12](docs/fase-12/README.md) incorpora conexión OAuth con Search Console, rendimiento e historial, comparación, CSV e inspección de URLs. Para conectar una cuenta real hay que configurar el cliente OAuth y autorizarla; las pruebas de desarrollo usaron Google simulado. La [fase 13](docs/fase-13/README.md) incorpora reportes privados Codefy en HTML autocontenido y PDF, historial y comparación de evidencia compatible.
 
 ## Preparar el entorno
 
@@ -91,3 +91,9 @@ Desde el panel, crear la organización y el proyecto con el dominio de la tienda
 Configurar el cliente OAuth de Google en el archivo privado `.env`, registrar la URI de retorno y habilitar Search Console API según la [guía de fase 12](docs/fase-12/README.md). La preparación genera una clave de cifrado independiente sin imprimirla. Desde el proyecto, abrir **Search Console y rendimiento**, conectar la cuenta y seleccionar una propiedad autorizada. Las importaciones e inspecciones usan el trabajador existente; la conexión es de solo lectura y no requiere conectar Tiendanube.
 
 Se conservan fechas, alcance, estado y resultados de cada lectura. Las tablas de rendimiento pueden ser parciales por los límites de Google. La inspección consulta la versión conocida por su índice: no prueba una URL en vivo ni solicita su indexación.
+
+## Preparar reportes
+
+Desde el proyecto, abrir **Reportes HTML y PDF**, seleccionar una lectura terminada y programar la generación. El trabajador guarda el HTML y genera el PDF en un proceso acotado; no consulta de nuevo la tienda ni Google. El historial permite abrir y descargar ambos formatos. El HTML también funciona sin conexión.
+
+WeasyPrint está fijado en el lockfile; comprobar los requisitos nativos del sistema al instalar en otro equipo. La [guía de fase 13](docs/fase-13/README.md) describe plantillas, mediciones, comparaciones, límites y tratamiento de un PDF fallido. Las diferencias entre muestras no se presentan automáticamente como soluciones verificadas.

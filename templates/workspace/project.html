@@ -3,6 +3,7 @@
 <a href="{% url 'organization' project.organization_id %}">{{ project.organization.name }}</a>
 </p>
 <h1>{{ project.name }}</h1>
+<p><a class="button" href="{% url 'reports' project.pk %}">Reportes HTML y PDF</a></p>
 <p>{{ project.domain|default:'Dominio pendiente' }}</p>
 <p><a class="button" href="{% url 'search_console' project.pk %}">Search Console y rendimiento</a></p>
 <p><a class="button" href="{% url 'audit_jobs' project.pk %}">Trabajos y resultados guardados</a></p>

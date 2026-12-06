@@ -17,6 +17,7 @@ INSTALLED_APPS = [
     "dashboard.apps.DashboardConfig", "workspace.apps.WorkspaceConfig", "tiendanube.apps.TiendanubeConfig",
     "audits.apps.AuditsConfig",
     "searchconsole",
+    "reporting",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
