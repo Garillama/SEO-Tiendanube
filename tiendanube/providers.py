@@ -1,6 +1,7 @@
 """Read-only fixed-origin clients; upstream bodies and credentials stay private."""
 import json
 import re
+from urllib.parse import parse_qs, urlsplit
 
 import httpx
 from django.conf import settings
@@ -118,7 +119,72 @@ class TiendanubeClient:
             raise ProviderError("unavailable")
         return {key: data[key] for key in ["id", "name", "domains", "original_domain", "main_language"]}
 
+    def catalog(self, resource, page, language):
+        if resource not in {"products", "categories"} or type(page) is not int or not 1 <= page <= 100000:
+            raise ProviderError("unavailable")
+        params = {"page": page, "per_page": 30}
+        if resource == "products":
+            params["fields"] = "id,name,handle,description,seo_title,seo_description,published,visibility"
+        data, headers = self.read(resource, params=params)
+        if not isinstance(data, list) or len(data) > 200:
+            raise ProviderError("unavailable")
+        header_language = headers.get("x-main-language")
+        if header_language and len(header_language) <= 20:
+            language = header_language
+        items = []
+        for row in data:
+            if not isinstance(row, dict) or type(row.get("id")) is not int or row["id"] <= 0:
+                raise ProviderError("unavailable")
+            name = localized(row.get("name"), language)
+            handle = localized(row.get("handle"), language)
+            if name is None or handle is None:
+                raise ProviderError("unavailable")
+            visibility = row.get("visibility")
+            if visibility is not None and not isinstance(visibility, str):
+                raise ProviderError("unavailable")
+            if visibility is None and type(row.get("published")) is bool:
+                visibility = "visible" if row["published"] else "not_listed"
+            labels = {"visible": "Visible", "unlisted": "Sin listado público", "hidden": "Oculto", "soft-hidden": "Oculto por categoría superior", "not_listed": "No aparece en listados"}
+            items.append({
+                "id": row["id"], "name": name, "handle": handle,
+                "seo_title": localized(row.get("seo_title"), language),
+                "seo_description": localized(row.get("seo_description"), language),
+                "description": localized(row.get("description"), language),
+                "visibility": labels.get(visibility, visibility or "Sin información"),
+            })
+        links = {"next": None, "prev": None}
+        for url, relation in re.findall(r'<([^>]+)>;\s*rel="(next|prev)"', headers.get("link", "")):
+            try:
+                parsed = urlsplit(url)
+                values = parse_qs(parsed.query, keep_blank_values=True).get("page", [])
+                if parsed.scheme != "https" or parsed.hostname != "api.tiendanube.com" or parsed.port not in {None, 443} or parsed.username or parsed.password:
+                    raise ValueError
+                if parsed.path != f"/2025-03/{self.store_id}/{resource}" or len(values) != 1 or not re.fullmatch(r"[1-9][0-9]{0,5}", values[0]):
+                    raise ValueError
+                number = int(values[0])
+                if number > 100000 or (relation == "next" and number <= page) or (relation == "prev" and number >= page):
+                    raise ValueError
+                if links[relation] is not None and links[relation] != number:
+                    raise ValueError
+                links[relation] = number
+            except (ValueError, TypeError):
+                raise ProviderError("unavailable") from None
+        total = headers.get("x-total-count")
+        return {"items": items, "page": page, "next_page": links["next"], "previous_page": links["prev"],
+                "total": int(total) if total and re.fullmatch(r"[0-9]{1,15}", total) else None,
+                "language": language}
+
     def check_catalog(self):
         data, _ = self.read("products", params={"fields": "id", "page": 1, "per_page": 1})
         if not isinstance(data, list) or len(data) > 200:
             raise ProviderError("unavailable")
+
+
+def localized(value, language):
+    if value is None:
+        return None
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict) and all(isinstance(key, str) and isinstance(text, str) for key, text in value.items()):
+        return value.get(language, next(iter(value.values()), None))
+    raise ProviderError("unavailable")

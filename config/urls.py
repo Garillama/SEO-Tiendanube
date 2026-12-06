@@ -14,6 +14,7 @@ urlpatterns = [
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("stores/assignments/", stores.grants, name="store_grants"),
     path("stores/assignments/<int:grant_id>/revoke/", stores.revoke, name="store_revoke"),
+    path("projects/<uuid:project_id>/catalog/<str:resource>/", stores.catalog, name="catalog"),
     path("projects/<uuid:project_id>/connect/", stores.connect, name="store_connect"),
     path("projects/<uuid:project_id>/disconnect/", stores.disconnect, name="store_disconnect"),
     path("app/", workspace.index, name="workspace"),

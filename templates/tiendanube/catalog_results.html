@@ -1,0 +1,12 @@
+<form class="filters section" method="get" hx-get="{% url 'catalog' project.pk resource %}" hx-target="#catalog-results" hx-push-url="true">{{ form.as_p }}<button>Consultar página</button></form>
+{% if form.errors %}<div class="notice" role="alert">Revisa los filtros. {{ form.errors }}</div>{% endif %}
+{% if error %}<div class="notice" role="alert">{{ error }}</div>{% endif %}
+{% if result %}
+<p class="result-count">Página {{ result.page }} · Idioma {{ result.language }} · {{ items|length }} coincidencia{{ items|length|pluralize:'s' }} de {{ result.items|length }} elemento{{ result.items|length|pluralize:'s' }} en esta página.{% if result.total != None %} El catálogo tiene {{ result.total }} elemento{{ result.total|pluralize:'s' }}.{% else %} El proveedor no informó un total.{% endif %}</p>
+{% if items %}<div class="table-wrap"><table><caption>{{ title }} · Datos del catálogo</caption><thead><tr><th scope="col">Nombre y slug</th><th scope="col">Visibilidad</th><th scope="col">Metatítulo guardado</th><th scope="col">Metadescripción guardada</th></tr></thead><tbody>{% for item in items %}<tr><th scope="row">{{ item.name }}<p>{{ item.handle }}</p><p>ID {{ item.id }}</p></th><td>{{ item.visibility }}</td><td>{% if item.seo_title == None %}La API no devolvió este dato{% elif item.seo_title == '' %}Sin valor guardado{% else %}{{ item.seo_title }}{% endif %}</td><td>{% if item.seo_description == None %}La API no devolvió este dato{% elif item.seo_description == '' %}Sin valor guardado{% else %}{{ item.seo_description }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty"><h2>No hay elementos para mostrar en esta página.</h2><p>Prueba otra página o quita el filtro. La búsqueda se limita a los elementos de la página consultada.</p></div>{% endif %}
+<nav class="pagination" aria-label="Páginas del catálogo">
+{% if result.previous_page %}<a href="?{{ search_query }}&amp;page={{ result.previous_page }}" hx-get="?{{ search_query }}&amp;page={{ result.previous_page }}" hx-target="#catalog-results" hx-push-url="true">Anterior</a>{% endif %}
+{% if result.page != 1 %}<a href="?page=1" hx-get="?page=1" hx-target="#catalog-results" hx-push-url="true">Primera página</a>{% endif %}
+{% if result.next_page %}<a href="?{{ search_query }}&amp;page={{ result.next_page }}" hx-get="?{{ search_query }}&amp;page={{ result.next_page }}" hx-target="#catalog-results" hx-push-url="true">Siguiente</a>{% endif %}
+</nav>
+{% endif %}

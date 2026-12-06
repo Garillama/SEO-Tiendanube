@@ -15,3 +15,8 @@ class ConnectForm(forms.Form):
     def __init__(self, *args, organization, app_slug, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["grant"].queryset = StoreGrant.objects.filter(organization=organization, app_slug=app_slug)
+
+
+class CatalogFilterForm(forms.Form):
+    page = forms.IntegerField(label="Página", min_value=1, max_value=100000, initial=1)
+    q = forms.CharField(label="Buscar dentro de esta página", max_length=120, required=False)

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<p><a href="{% url 'project' project.pk %}">{{ project.name }}</a> / {{ title }}</p>
+<h1>{{ title }} <em>de tu tienda.</em></h1>
+<p>Consulta los datos guardados en el catálogo. Los metadatos publicados pueden incluir valores automáticos de la tienda; esta vista no sustituye la revisión de su HTML.</p>
+<nav class="organization-links" aria-label="Tipo de catálogo"><a href="{% url 'catalog' project.pk 'products' %}" {% if resource == 'products' %}aria-current="page"{% endif %}>Productos</a><a href="{% url 'catalog' project.pk 'categories' %}" {% if resource == 'categories' %}aria-current="page"{% endif %}>Categorías</a></nav>
+<div id="catalog-results" aria-live="polite">{% include 'tiendanube/catalog_results.html' %}</div>
+{% endblock %}

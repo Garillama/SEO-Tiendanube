@@ -4,14 +4,16 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
-from django.views.decorators.http import require_http_methods, require_POST
+from django.views.decorators.http import require_http_methods, require_POST, require_GET
+from django.utils.cache import patch_vary_headers
+from urllib.parse import urlencode
 
 from workspace.access import operator, project_for
 from workspace.models import Activity, Organization
-from .forms import ConnectForm, GrantForm
+from .forms import CatalogFilterForm, ConnectForm, GrantForm
 from .models import StoreGrant
 from .providers import ClustokClient, ProviderError
-from .services import assign_store, connect_store, disconnect_store
+from .services import assign_store, catalog_client, connect_store, disconnect_store
 
 
 @login_required
@@ -72,3 +74,34 @@ def disconnect(request, project_id):
     disconnect_store(request.user, project_id)
     messages.success(request, "Conexión local retirada. La instalación de Clustok sigue autorizada en Tiendanube.")
     return redirect("project", project_id=project_id)
+
+
+@login_required
+@require_GET
+def catalog(request, project_id, resource):
+    project = project_for(request.user, project_id)
+    if resource not in {"products", "categories"}:
+        from django.http import Http404
+        raise Http404
+    form = CatalogFilterForm({"page": request.GET.get("page", "1"), "q": request.GET.get("q", "")})
+    result = None
+    error = None
+    items = []
+    query = ""
+    if form.is_valid():
+        try:
+            client, language = catalog_client(request.user, project.pk)
+            result = client.catalog(resource, form.cleaned_data["page"], language)
+            query = form.cleaned_data["q"]
+            needle = query.casefold()
+            items = [item for item in result["items"] if not needle or needle in item["name"].casefold() or needle in item["handle"].casefold()]
+        except ProviderError as problem:
+            error = str(problem)
+    partial = request.headers.get("HX-Request") == "true" and request.headers.get("HX-History-Restore-Request") != "true"
+    response = render(request, "tiendanube/catalog_results.html" if partial else "tiendanube/catalog.html", {
+        "project": project, "resource": resource, "form": form, "result": result,
+        "items": items, "error": error, "search_query": urlencode({"q": query}),
+        "title": "Productos" if resource == "products" else "Categorías",
+    })
+    patch_vary_headers(response, ["HX-Request", "HX-History-Restore-Request"])
+    return response

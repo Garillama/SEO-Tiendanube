@@ -20,7 +20,10 @@
 - [x] Inventario de fase 1: 28 capacidades, aceptación, proveedores y cobertura estática documentada.
 - [x] Fase 3: PostgreSQL privado, rol y base de pruebas propios, migraciones y copia restaurada verificados.
 - [x] Fase 4: cuentas, organizaciones, invitaciones y permisos por proyecto verificados.
-- [ ] Integraciones, rastreador, auditorías y reportes.
+- [x] Fase 5: panel Codefy, filtros y navegación progresiva verificados.
+- [x] Fase 6: conexión segura y asignaciones de tiendas autorizadas.
+- [x] Fase 7: catálogo paginado de productos y categorías con campos SEO.
+- [ ] Rastreador, auditorías, comparación con HTML publicado y reportes.
 
 ## Etapas
 
@@ -30,7 +33,7 @@
 4. **Identidad y permisos.** Completada: usuarios, organizaciones, proyectos, roles e invitaciones; aislamiento comprobado con pruebas negativas. Ver [fase 4](fase-4/README.md).
 5. **Panel Codefy.** Completada la base de navegación, formularios y filtros con HTML y HTMX; comprobación de escritorio, móvil y funcionamiento sin JavaScript. Ver [fase 5](fase-5/README.md).
 6. **Clustok y Tiendanube.** Implementada: asignación exclusiva por organización, verificación, cifrado y desconexión; contratos probados y lectura real acotada. La configuración de la credencial y la asignación de tiendas se hacen explícitamente. Ver [fase 6](fase-6/README.md).
-7. **Catálogo SEO.** Productos y categorías paginados, campos localizados y comparación con el HTML publicado. La primera versión es de lectura.
+7. **Catálogo SEO.** Implementada la consulta de productos y categorías paginados y sus campos SEO localizados, de solo lectura. Ver [fase 7](fase-7/README.md). La comparación con el HTML publicado requiere el rastreador y el diagnóstico de las fases 9 y 10; no se incluye en esta entrega.
 8. **Trabajos de auditoría.** Cola persistente, ejecución aparte, límites, progreso, cancelación y prevención de duplicados. Comenzar con una auditoría a la vez.
 9. **Rastreador.** URLs, robots.txt, sitemaps, HTTP, redirecciones y enlaces internos. Validar destinos y redirecciones para evitar acceso a redes privadas. Detener bloqueos y límites sin intentar evadirlos.
 10. **Diagnóstico SEO.** Metatítulos, descripciones, encabezados, canonicals, imágenes, enlaces, paginación y duplicados. Cada hallazgo debe guardar su evidencia, alcance y prioridad.
