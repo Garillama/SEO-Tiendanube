@@ -2,7 +2,7 @@
 
 Aplicación de Codefy para conectar tiendas Tiendanube, revisar su SEO y generar reportes con evidencia.
 
-La base utiliza Python y Django 5.2 LTS. El desarrollo se organiza en [el plan de implementación](docs/PLAN.md), con una interfaz en HTML, CSS y HTMX, PostgreSQL y un proceso separado previsto para las auditorías.
+La base utiliza Python y Django 5.2 LTS. El desarrollo se organiza en [el plan de implementación](docs/PLAN.md), con una interfaz en HTML, CSS y HTMX, PostgreSQL y un proceso separado para los trabajos.
 
 El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus criterios de aceptación y las dependencias que se incorporarán por etapa.
 
@@ -13,14 +13,15 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
 - PostgreSQL 16.15 privado en `127.0.0.1:5433`, con usuario y base de pruebas exclusivos.
-- Migraciones y 53 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
+- Migraciones y 78 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
 - Cuentas, organizaciones, proyectos, invitaciones y permisos aislados.
 - Panel Codefy con filtros progresivos y comprobaciones en escritorio y móvil.
 - Conexión cifrada con Tiendanube mediante Clustok y asignación de tiendas por organización.
 - Consulta paginada de productos, categorías y campos SEO guardados; sin modificar el catálogo.
+- Cola persistente, trabajador separado, cancelación e historial de lecturas acotadas del catálogo.
 - El prototipo SQLite se conserva como perfil de desarrollo alternativo.
 
-La [fase 4](docs/fase-4/README.md) incorpora cuentas, organizaciones y permisos por proyecto. El primer operador se prepara con `manage.py createsuperuser`; no hay contraseña predeterminada ni registro público. El panel, la conexión y el catálogo se documentan en las [fases 5](docs/fase-5/README.md), [6](docs/fase-6/README.md) y [7](docs/fase-7/README.md). Las auditorías y la comparación con el HTML publicado se incorporan siguiendo el plan.
+La [fase 4](docs/fase-4/README.md) incorpora cuentas, organizaciones y permisos por proyecto. El primer operador se prepara con `manage.py createsuperuser`; no hay contraseña predeterminada ni registro público. El panel, la conexión y el catálogo se documentan en las [fases 5](docs/fase-5/README.md), [6](docs/fase-6/README.md) y [7](docs/fase-7/README.md). La [fase 8](docs/fase-8/README.md) añade los trabajos persistentes. El rastreador, los diagnósticos SEO y la comparación con HTML publicado se incorporan siguiendo el plan.
 
 ## Preparar el entorno
 
@@ -55,6 +56,16 @@ La preparación, las copias y el control de esa instancia están en [fase 3](doc
 `scripts/check.sh` verifica el entorno, las dependencias, Django, las migraciones pendientes y las pruebas. No instala paquetes, aplica migraciones ni arranca el servidor.
 
 Los resultados de cierre están en [fase 2](docs/fase-2/README.md). Los detalles de configuración, PostgreSQL y alcance del endpoint de estado están en [desarrollo local](docs/DESARROLLO.md).
+
+## Ejecutar trabajos
+
+Desde otra terminal, con PostgreSQL iniciado:
+
+```bash
+bash scripts/worker.sh
+```
+
+Procesa una lectura a la vez. En cada proyecto, abrir **Trabajos y resultados guardados** para programarla, consultar el progreso o cancelarla. Si el trabajador no está activo, las solicitudes permanecen en cola. `bash scripts/worker.sh --once` procesa como máximo un trabajo y termina. Ver límites, recuperación y alcance en [fase 8](docs/fase-8/README.md).
 
 ## Primera cuenta y tienda
 

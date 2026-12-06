@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Trabajos · {{ project.name }} · Codefy{% endblock %}
+{% block content %}
+<p><a href="{% url 'project' project.pk %}">{{ project.name }}</a></p>
+<h1>Trabajos de <em>tu proyecto.</em></h1>
+<p>Lecturas guardadas de productos, categorías y sus campos SEO. El rastreo del sitio y el diagnóstico del HTML aún no forman parte de estos trabajos.</p>
+{% if can_run %}<section class="card section"><h2>Preparar una lectura del catálogo</h2>
+<p>El trabajo queda en cola y lo ejecuta un proceso independiente. Si el trabajador está apagado, seguirá esperando. Una ejecución a la vez; límite de tiempo comprobado entre consultas: 5 minutos.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Programar lectura del catálogo</button></form></section>{% endif %}
+<section class="section"><h2>Historial de trabajos</h2>
+{% for item in jobs %}<article class="card section"><h3><a href="{% url 'audit_job' project.pk item.pk %}">Lectura del catálogo · {{ item.created_at }}</a></h3><p>{{ item.get_status_display }} · {{ item.pages_processed }} de {{ item.max_pages }} páginas de presupuesto · {{ item.items_processed }} elementos guardados</p></article>{% empty %}<p class="empty">Todavía no hay trabajos en este proyecto.</p>{% endfor %}
+<nav class="pagination" aria-label="Páginas del historial">{% if jobs.has_previous %}<a href="?page={{ jobs.previous_page_number }}">Anterior</a>{% endif %}{% if jobs.has_next %}<a href="?page={{ jobs.next_page_number }}">Siguiente</a>{% endif %}</nav></section>
+{% endblock %}

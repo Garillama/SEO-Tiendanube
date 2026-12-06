@@ -15,6 +15,7 @@ INSTALLED_APPS = [
     "workspace.apps.OperatorAdminConfig", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
     "dashboard.apps.DashboardConfig", "workspace.apps.WorkspaceConfig", "tiendanube.apps.TiendanubeConfig",
+    "audits.apps.AuditsConfig",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

@@ -3,6 +3,7 @@ from django.urls import path
 from django.contrib.auth import views as auth_views
 from workspace import views as workspace
 from tiendanube import views as stores
+from audits import views as audits
 
 from dashboard import views
 
@@ -15,6 +16,9 @@ urlpatterns = [
     path("stores/assignments/", stores.grants, name="store_grants"),
     path("stores/assignments/<int:grant_id>/revoke/", stores.revoke, name="store_revoke"),
     path("projects/<uuid:project_id>/catalog/<str:resource>/", stores.catalog, name="catalog"),
+    path("projects/<uuid:project_id>/jobs/", audits.jobs, name="audit_jobs"),
+    path("projects/<uuid:project_id>/jobs/<uuid:job_id>/", audits.detail, name="audit_job"),
+    path("projects/<uuid:project_id>/jobs/<uuid:job_id>/cancel/", audits.request_cancel, name="audit_cancel"),
     path("projects/<uuid:project_id>/connect/", stores.connect, name="store_connect"),
     path("projects/<uuid:project_id>/disconnect/", stores.disconnect, name="store_disconnect"),
     path("app/", workspace.index, name="workspace"),

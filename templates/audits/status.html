@@ -1,0 +1,9 @@
+<section id="job-status" class="card section" data-active="{{ job.active|yesno:'true,false' }}" aria-live="polite" aria-atomic="true" {% if job.active %}hx-get="{% url 'audit_job' project.pk job.pk %}" hx-trigger="every 3s" hx-swap="outerHTML"{% endif %}>
+<h2>{{ job.get_status_display }}</h2>
+<p>{{ job.pages_processed }} páginas consultadas de un presupuesto de {{ job.max_pages }}. {{ job.items_processed }} elementos guardados.</p>
+<p>El presupuesto limita la consulta; no representa el porcentaje del catálogo revisado.</p>
+{% if job.cancel_requested and job.active %}<p>Cancelación solicitada. Esperando a que termine la consulta en curso.</p>{% endif %}
+{% if job.message %}<p>{{ job.message }}</p>{% endif %}
+{% if job.heartbeat_at %}<p>Última actualización: {{ job.heartbeat_at }}</p>{% elif job.active %}<p>Esperando al trabajador. La cola se conserva aunque cierres esta página.</p>{% endif %}
+<a href="{% url 'audit_job' project.pk job.pk %}">Actualizar página y ver resultados guardados</a>
+</section>
