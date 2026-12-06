@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.urls import path
 from django.contrib.auth import views as auth_views
 from workspace import views as workspace
+from tiendanube import views as stores
 
 from dashboard import views
 
@@ -11,6 +12,10 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("login/", auth_views.LoginView.as_view(), name="login"),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("stores/assignments/", stores.grants, name="store_grants"),
+    path("stores/assignments/<int:grant_id>/revoke/", stores.revoke, name="store_revoke"),
+    path("projects/<uuid:project_id>/connect/", stores.connect, name="store_connect"),
+    path("projects/<uuid:project_id>/disconnect/", stores.disconnect, name="store_disconnect"),
     path("app/", workspace.index, name="workspace"),
     path("organizations/new/", workspace.organization_create, name="organization_create"),
     path("organizations/<uuid:organization_id>/", workspace.organization_detail, name="organization"),

@@ -1,5 +1,6 @@
 """Prepare ignored local files without overwriting an existing configuration."""
 import os
+import base64
 from pathlib import Path
 import secrets
 
@@ -11,7 +12,16 @@ def main():
     try:
         descriptor = os.open(env_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     except FileExistsError:
-        print("La configuración .env ya existe; se conserva.")
+        env_path.chmod(0o600)
+        content = env_path.read_text()
+        values = dict(line.split("=", 1) for line in content.splitlines() if "=" in line and not line.startswith("#"))
+        if not values.get("TIENDANUBE_ENCRYPTION_KEY"):
+            key = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()
+            with env_path.open("a") as output:
+                output.write(f"\nTIENDANUBE_ENCRYPTION_KEY={key}\n")
+            print("Se añadió la clave de cifrado ausente; se conserva la configuración existente.")
+        else:
+            print("La configuración .env ya existe; se conserva.")
         return
     with os.fdopen(descriptor, "w") as env_file:
         env_file.write(
@@ -19,6 +29,7 @@ def main():
             "DJANGO_DEBUG=true\n"
             "DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,[::1]\n"
             "DB_ENGINE=sqlite\n"
+            f"TIENDANUBE_ENCRYPTION_KEY={base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()}\n"
         )
     print("Configuración local creada. La clave privada permanece fuera de Git.")
 

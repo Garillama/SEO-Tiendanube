@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}<p class="eyebrow">Operador Codefy</p>
+<h1>Tiendas <em>autorizadas.</em>
+</h1>
+<p>Asigna cada tienda a su organización antes de conectarla a un proyecto.</p>{% if not vault_configured %}<p class="notice">Falta configurar la clave privada de Clustok en el servidor.</p>{% endif %}
+{% if error %}<p role="alert" class="notice">{{ error }}</p>{% endif %}<form method="post">{% csrf_token %}<button name="action" value="load">Consultar tiendas autorizadas en Clustok</button>
+</form>{% if stores != None %}<section class="card">
+<h2>Tiendas disponibles</h2>
+<ul>{% for store in stores %}<li>ID {{ store.store_id }}</li>{% empty %}<li>No se encontraron tiendas para la aplicación configurada.</li>{% endfor %}</ul>
+</section>{% endif %}<section class="section">
+<h2>Asignar una tienda</h2>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button name="action" value="assign">Verificar y asignar</button>
+</form>
+</section>
+<section class="section">
+<h2>Asignaciones actuales</h2>{% for grant in grants %}<article class="card">
+<h3>Tienda {{ grant.store_id }}</h3>
+<p>{{ grant.organization.name }}</p>
+<form method="post" action="{% url 'store_revoke' grant.pk %}">{% csrf_token %}<button>Revocar asignación y desconectar sus proyectos</button>
+</form>
+</article>{% empty %}<p>No hay tiendas asignadas.</p>{% endfor %}</section>{% endblock %}

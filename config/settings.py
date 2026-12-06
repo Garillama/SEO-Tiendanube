@@ -14,7 +14,7 @@ ALLOWED_HOSTS = [host.strip() for host in os.environ.get("DJANGO_ALLOWED_HOSTS",
 INSTALLED_APPS = [
     "workspace.apps.OperatorAdminConfig", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
-    "dashboard.apps.DashboardConfig", "workspace.apps.WorkspaceConfig",
+    "dashboard.apps.DashboardConfig", "workspace.apps.WorkspaceConfig", "tiendanube.apps.TiendanubeConfig",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -83,3 +83,7 @@ X_FRAME_OPTIONS = "DENY"
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "workspace"
 LOGOUT_REDIRECT_URL = "home"
+
+CLUSTOK_API_KEY = os.environ.get("CLUSTOK_API_KEY", "")
+CLUSTOK_APP_SLUG = os.environ.get("CLUSTOK_APP_SLUG", "clustok")
+TIENDANUBE_ENCRYPTION_KEY = os.environ.get("TIENDANUBE_ENCRYPTION_KEY", "")

@@ -16,6 +16,9 @@ from django.views.decorators.http import require_http_methods, require_POST
 from .access import can_manage, operator, organization_for, organizations_for, project_for, projects_for
 from .forms import InvitationForm, MembershipForm, OrganizationForm, ProjectAccessForm, ProjectForm, ProjectFilterForm
 from .models import Activity, Invitation, Membership, ProjectAccess
+from django.conf import settings
+from tiendanube.forms import ConnectForm
+from tiendanube.models import StoreConnection
 from .services import accept_invitation, assign_project, change_member, issue_invitation
 
 
@@ -96,6 +99,8 @@ def project_edit(request, organization_id, project_id=None):
 def project_detail(request, project_id):
     project = project_for(request.user, project_id)
     return render(request, "workspace/project.html", {
+        "connection": StoreConnection.objects.filter(project=project, grant__organization=project.organization, checked_domain=project.domain).first(),
+        "connect_form": ConnectForm(organization=project.organization, app_slug=settings.CLUSTOK_APP_SLUG),
         "project": project, "manage": can_manage(request.user, project.organization),
         "access_form": ProjectAccessForm(organization=project.organization),
         "accesses": project.accesses.select_related("membership__user") if can_manage(request.user, project.organization) else [],

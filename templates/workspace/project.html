@@ -4,7 +4,9 @@
 </p>
 <h1>{{ project.name }}</h1>
 <p>{{ project.domain|default:'Dominio pendiente' }}</p>
-<p>El catálogo y las conexiones se incorporarán en las siguientes fases.</p>{% if manage %}<p>
+<section class="card section"><h2>Conexión Tiendanube</h2>
+{% if connection %}<p><strong>{{ connection.store_name }}</strong> · Tienda {{ connection.grant.store_id }}</p><p>Conectada {{ connection.connected_at }}. Consulta de solo lectura.</p>{% if manage %}<form method="post" action="{% url 'store_disconnect' project.pk %}">{% csrf_token %}<button>Desconectar tienda</button></form>{% endif %}
+{% elif manage %}<p>Selecciona una tienda asignada por el operador a esta organización.</p><form method="post" action="{% url 'store_connect' project.pk %}">{% csrf_token %}{{ connect_form.as_p }}<button>Verificar y conectar tienda</button></form>{% else %}<p>El administrador todavía no ha conectado una tienda a este proyecto.</p>{% endif %}</section>{% if manage %}<p>
 <a href="{% url 'project_edit' project.organization_id project.pk %}">Editar proyecto</a>
 </p>
 <form method="post" action="{% url 'project_state' project.pk 'archive' %}">{% csrf_token %}<button>Archivar proyecto</button>
