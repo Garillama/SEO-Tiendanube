@@ -1,0 +1,45 @@
+# Plan de implementación
+
+## Criterios del proyecto
+
+- Una aplicación Django modular y un proceso independiente para tareas largas.
+- Instalación aislada en `.venv` con dependencias fijadas en `uv.lock`.
+- Interfaz propia de Codefy, con HTML accesible y mejoras progresivas mediante HTMX.
+- Una organización puede tener varios proyectos; cada proyecto se vincula a su tienda autorizada.
+- Tokens protegidos en el servidor; permisos por organización y proyecto en cada consulta.
+- Auditorías acotadas, cancelables y con evidencias verificables.
+- Un cambio validado se guarda en un commit y se sube al repositorio autorizado.
+
+## Etapas
+
+1. **Alcance e inventario.** Enumerar las funciones que se trasladarán de OpenSEO, sus proveedores externos y sus criterios de aceptación. El listado de etapas es la base inicial; no certifica paridad funcional.
+2. **Base del proyecto.** Crear el entorno, instalar Django y las dependencias fundamentales, configurar secretos y verificar el arranque y las pruebas.
+3. **PostgreSQL.** Preparar una base y credenciales exclusivas; ejecutar migraciones y pruebas sobre PostgreSQL. El servidor existente no concede acceso automáticamente al usuario del sistema. SQLite sirve explícitamente para el prototipo local mientras se prepara esa conexión.
+4. **Identidad y permisos.** Usuarios, organizaciones, proyectos, roles y aislamiento entre clientes, con pruebas de acceso denegado.
+5. **Panel Codefy.** Navegación, tablas, formularios, estados vacíos y filtros; revisar teclado, móvil y errores.
+6. **Clustok y Tiendanube.** Vincular, verificar y desconectar tiendas. El acceso al vault se limita a los operadores autorizados; nunca se expone el listado de tokens al navegador.
+7. **Catálogo SEO.** Productos y categorías paginados, campos localizados y comparación con el HTML publicado. La primera versión es de lectura.
+8. **Trabajos de auditoría.** Cola persistente, ejecución aparte, límites, progreso, cancelación y prevención de duplicados. Comenzar con una auditoría a la vez.
+9. **Rastreador.** URLs, robots.txt, sitemaps, HTTP, redirecciones y enlaces internos. Validar destinos y redirecciones para evitar acceso a redes privadas. Detener bloqueos y límites sin intentar evadirlos.
+10. **Diagnóstico SEO.** Metatítulos, descripciones, encabezados, canonicals, imágenes, enlaces, paginación y duplicados. Cada hallazgo debe guardar su evidencia, alcance y prioridad.
+11. **Datos estructurados.** Extraer JSON-LD y microdatos; separar sintaxis, semántica Schema.org, requisitos de Google y resultados observados en sus herramientas. No inventar información comercial.
+12. **Search Console.** OAuth, propiedades autorizadas, rendimiento e historial. Conservar límites y permisos de cada cuenta.
+13. **Reportes.** HTML Codefy y exportación PDF; comparar ejecuciones y distinguir hallazgos de soluciones verificadas. Elegir el exportador después de medir fidelidad y consumo.
+14. **Datos SEO externos y agentes.** Palabras clave, backlinks, posiciones y MCP según proveedores disponibles. Verificar sus contratos, costes, cuotas y permisos antes de ejecutar operaciones.
+15. **Rendimiento y publicación.** Medir memoria, tiempos y carga; probar copias de seguridad, recuperación, configuración de producción y despliegue revisable.
+
+## Dependencias por incorporar
+
+- Base: Django 5.2 LTS, Psycopg 3, HTTPX y Cryptography.
+- Panel: copia local y versionada de HTMX, con su licencia.
+- Rastreo: Scrapy y sus dependencias al implementar esa etapa.
+- Navegador: Playwright para Python únicamente cuando se necesite render o QA visual.
+- Reportes PDF y cola: seleccionar las herramientas al implementar el contrato correspondiente; evitar servicios que todavía no utiliza la aplicación.
+
+## Primera entrega funcional
+
+Los pasos 1 a 7 permitirán iniciar sesión, elegir una tienda y consultar su catálogo. Las funciones todavía no implementadas se mostrarán como tales, sin métricas simuladas ni botones que aparenten realizar operaciones.
+
+## Verificación por etapa
+
+Ejecutar pruebas proporcionales, comprobar aislamiento y secretos, revisar el diff y registrar el resultado real. El arranque local debe permanecer apagado durante las comprobaciones pesadas; no lanzar auditorías o navegadores al instalar dependencias. El presupuesto de memoria se establecerá con mediciones, no con promesas.
