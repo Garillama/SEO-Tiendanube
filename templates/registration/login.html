@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Entrar a tu espacio</h1><p>Utiliza la cuenta que preparó tu operador. El registro público está cerrado.</p><form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button>Entrar</button></form>{% endblock %}

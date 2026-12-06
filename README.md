@@ -16,7 +16,7 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Migraciones y 13 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
 - El prototipo SQLite se conserva como perfil de desarrollo alternativo.
 
-La primera página es informativa. Todavía no hay conexión con tiendas, usuarios de negocio, rastreador ni auditorías. Estas capacidades se añadirán siguiendo el plan.
+La [fase 4](docs/fase-4/README.md) incorpora cuentas, organizaciones y permisos por proyecto. El primer operador se prepara con `manage.py createsuperuser`; no hay contraseña predeterminada ni registro público. Las conexiones con tiendas y auditorías se incorporan siguiendo el plan.
 
 ## Preparar el entorno
 

@@ -1,5 +1,7 @@
 from django.contrib import admin
 from django.urls import path
+from django.contrib.auth import views as auth_views
+from workspace import views as workspace
 
 from dashboard import views
 
@@ -7,4 +9,18 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("health/", views.health, name="health"),
     path("admin/", admin.site.urls),
+    path("login/", auth_views.LoginView.as_view(), name="login"),
+    path("logout/", auth_views.LogoutView.as_view(), name="logout"),
+    path("app/", workspace.index, name="workspace"),
+    path("organizations/new/", workspace.organization_create, name="organization_create"),
+    path("organizations/<uuid:organization_id>/", workspace.organization_detail, name="organization"),
+    path("organizations/<uuid:organization_id>/projects/new/", workspace.project_edit, name="project_create"),
+    path("organizations/<uuid:organization_id>/projects/<uuid:project_id>/edit/", workspace.project_edit, name="project_edit"),
+    path("organizations/<uuid:organization_id>/members/<int:member_id>/", workspace.member_change, name="member_change"),
+    path("organizations/<uuid:organization_id>/invite/", workspace.invitation_issue, name="invitation_issue"),
+    path("organizations/<uuid:organization_id>/invitations/<int:invitation_id>/revoke/", workspace.invitation_revoke, name="invitation_revoke"),
+    path("invitations/<str:token>/", workspace.invitation_accept, name="invitation_accept"),
+    path("projects/<uuid:project_id>/", workspace.project_detail, name="project"),
+    path("projects/<uuid:project_id>/state/<str:action>/", workspace.project_state, name="project_state"),
+    path("projects/<uuid:project_id>/access/", workspace.project_access, name="project_access"),
 ]
