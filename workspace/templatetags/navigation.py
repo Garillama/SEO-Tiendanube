@@ -33,6 +33,7 @@ def app_navigation(context):
             item('Reportes', 'reports', 'file', args=args, active=('report_detail','report_shares','share_preview')),
         ]})
         groups.append({'label': 'Herramientas', 'items': [
+            item('Plantillas Tiendanube', 'theme_cli', 'terminal', args=args, active=('theme_snapshot',)),
             item('Contexto de marca', 'seo_context', 'globe', args=args),
             item('Muestras y conexiones', 'advanced', 'layers', args=args, active=('research_evidence',)),
             item('Asistente local', 'local_assistant', 'chat', args=args),

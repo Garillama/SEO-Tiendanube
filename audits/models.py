@@ -22,6 +22,7 @@ class AuditJob(models.Model):
         REPORT = "report", "Reporte HTML y PDF"
         ANALYTICS = "analytics", "Importación de Analytics 4"
         QUALITY = "quality", "Rendimiento y calidad web"
+        THEME = "theme", "Descarga de plantilla por CLI"
 
     class Status(models.TextChoices):
         QUEUED = "queued", "En cola"
@@ -72,6 +73,8 @@ class AuditJob(models.Model):
 
     @property
     def status_label(self):
+        if self.kind == self.Kind.THEME and self.status == self.Status.SUCCEEDED:
+            return "Plantilla descargada"
         if self.status == self.Status.LIMITED:
             if self.kind == self.Kind.DIAGNOSIS:
                 return 'Diagnóstico de muestra parcial'

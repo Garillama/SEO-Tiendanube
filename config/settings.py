@@ -91,6 +91,9 @@ LOGOUT_REDIRECT_URL = "home"
 CLUSTOK_API_KEY = os.environ.get("CLUSTOK_API_KEY", "")
 CLUSTOK_APP_SLUG = os.environ.get("CLUSTOK_APP_SLUG", "clustok")
 TIENDANUBE_ENCRYPTION_KEY = os.environ.get("TIENDANUBE_ENCRYPTION_KEY", "")
+TIENDANUBE_CLI_BIN = os.environ.get("TIENDANUBE_CLI_BIN", "tiendanube")
+# Local-only credentials and downloaded source stay outside version control.
+TIENDANUBE_CLI_ROOT = BASE_DIR / "var" / "theme-cli"
 GOOGLE_SEARCH_CLIENT_ID = os.environ.get("GOOGLE_SEARCH_CLIENT_ID", "")
 GOOGLE_SEARCH_CLIENT_SECRET = os.environ.get("GOOGLE_SEARCH_CLIENT_SECRET", "")
 GOOGLE_SEARCH_REDIRECT_URI = os.environ.get("GOOGLE_SEARCH_REDIRECT_URI", "")

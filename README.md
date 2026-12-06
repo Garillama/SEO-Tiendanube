@@ -13,7 +13,7 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
 - PostgreSQL 16.15 privado en `127.0.0.1:5433`, con usuario y base de pruebas exclusivos.
-- Migraciones y 270 pruebas aprobadas sobre PostgreSQL, más una medición opcional ejecutada por separado; copia y restauración temporal comprobadas.
+- Migraciones y 287 pruebas aprobadas sobre PostgreSQL, más una medición opcional ejecutada por separado; copia y restauración temporal comprobadas.
 - Cuentas, organizaciones, proyectos, invitaciones y permisos aislados.
 - Panel Codefy con filtros progresivos y comprobaciones en escritorio y móvil.
 - Conexión cifrada con Tiendanube mediante Clustok y asignación de tiendas por organización.
@@ -121,6 +121,13 @@ Usar el nombre real de la copia. El paquete contiene la configuración privada y
 ## Interfaz de trabajo
 
 Navegación lateral por proyecto, paneles y tablas con la identidad de Codefy, inspirados en la organización visual de OpenSEO. Incluye tema oscuro y claro, menú adaptable a móvil y navegación sin JavaScript. Ver [diseño y comprobaciones](docs/INTERFAZ.md).
+
+## Plantillas de Tiendanube mediante el CLI
+
+Desde cada proyecto abre **Plantillas Tiendanube** para vincular una tienda
+autorizada en esta computadora, consultar plantillas y descargar copias de su
+código. Funciona independientemente de Clustok, utiliza la cola existente y no
+publica ni sincroniza cambios. Ver [uso, permisos y verificación](docs/tiendanube-cli.md).
 
 ## Auditar sitios sin Clustok
 

@@ -3,6 +3,7 @@ from django.urls import path
 from django.contrib.auth import views as auth_views
 from workspace import views as workspace
 from tiendanube import views as stores
+from tiendanube import cli_views
 from audits import views as audits
 from searchconsole import views as search
 from reporting import views as reports
@@ -13,6 +14,8 @@ from quality import views as quality
 from dashboard import views
 
 urlpatterns = [
+    path('projects/<uuid:project_id>/tiendanube-cli/', cli_views.index, name='theme_cli'),
+    path('projects/<uuid:project_id>/tiendanube-cli/<uuid:job_id>/', cli_views.snapshot, name='theme_snapshot'),
     path('projects/<uuid:project_id>/quality/', quality.index, name='quality'),
     path('projects/<uuid:project_id>/quality/<uuid:job_id>/', quality.report, name='quality_report'),
     path("shared/<str:token>/", advanced.shared, name="shared_report"),

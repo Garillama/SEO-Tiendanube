@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Código de {{ download.theme_name }} · Codefy{% endblock %}
+{% block content %}
+<p><a href="{% url 'theme_cli' project.pk %}">Volver a plantillas de Tiendanube</a></p>
+<h1>Código de <em>{{ download.theme_name }}.</em></h1>
+<p>Plantilla {{ download.theme_id }} · Copia del {{ download.job.created_at }} · {{ download.job.status_label }}</p>
+{% if not download.complete %}<p class="notice">Esta descarga no tiene una copia completa disponible.</p>{% endif %}
+{% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+{% if content != None %}<section class="card section"><h2>{{ relative }}</h2><pre class="source-code" tabindex="0" aria-label="Código de {{ relative }}"><code>{{ content }}</code></pre><p>Vista de solo lectura de la copia local.</p></section>{% endif %}
+<section class="card section"><h2>Archivos</h2><form method="get"><label for="file-search">Buscar por nombre o ruta</label><input id="file-search" name="q" value="{{ query }}" maxlength="200"><button>Buscar</button></form><p>{{ files.paginator.count }} archivos encontrados.</p><ul>{% for file in files %}<li><a href="?file={{ file.path|urlencode }}&amp;q={{ query|urlencode }}">{{ file.path }}</a> · {{ file.bytes|filesizeformat }}</li>{% empty %}<li>No hay archivos disponibles con esta búsqueda.</li>{% endfor %}</ul>
+{% if files.has_previous %}<a href="?page={{ files.previous_page_number }}&amp;q={{ query|urlencode }}">Anterior</a>{% endif %} <span>Página {{ files.number }} de {{ files.paginator.num_pages }}</span> {% if files.has_next %}<a href="?page={{ files.next_page_number }}&amp;q={{ query|urlencode }}">Siguiente</a>{% endif %}</section>
+{% endblock %}

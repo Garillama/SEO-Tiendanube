@@ -90,6 +90,10 @@ def check_job(job, deadline, stop):
         raise PermissionDenied
     actor = get_user_model().objects.get(pk=job.created_by_id)
     _, project = writable_project(actor, job.project_id)
+    if job.kind == AuditJob.Kind.THEME:
+        from tiendanube.cli_services import check
+        check(job)
+        return actor
     if job.kind in {AuditJob.Kind.CRAWL, AuditJob.Kind.QUALITY}:
         if project.domain != job.domain:
             raise PermissionDenied
@@ -144,6 +148,14 @@ def run_job(guard, job, *, stop=lambda: False):
     deadline = time.monotonic() + MAX_SECONDS
     positions = {"products": 1, "categories": 1}
     try:
+        if job.kind == AuditJob.Kind.THEME:
+            from tiendanube.cli_services import run
+            from tiendanube.cli import CliError
+            try:
+                run(guard, job, deadline, stop)
+            except CliError as problem:
+                finish(guard, job.pk, AuditJob.Status.FAILED, str(problem))
+            return
         if job.kind == AuditJob.Kind.QUALITY:
             from quality.services import run
             from quality.results import QualityError
