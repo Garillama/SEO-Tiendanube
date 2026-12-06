@@ -12,8 +12,9 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Preparación y comprobaciones reproducibles con `scripts/setup.sh` y `scripts/check.sh`.
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
-- Migraciones nativas de Django aplicadas sobre SQLite local.
-- Configuración de PostgreSQL preparada; requiere una base y un usuario exclusivos antes de validarse.
+- PostgreSQL 16.15 privado en `127.0.0.1:5433`, con usuario y base de pruebas exclusivos.
+- Migraciones y 13 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
+- El prototipo SQLite se conserva como perfil de desarrollo alternativo.
 
 La primera página es informativa. Todavía no hay conexión con tiendas, usuarios de negocio, rastreador ni auditorías. Estas capacidades se añadirán siguiendo el plan.
 
@@ -38,6 +39,14 @@ Abre [http://127.0.0.1:8000/](http://127.0.0.1:8000/). El servidor usa un proces
 ```bash
 bash scripts/check.sh
 ```
+
+Cuando uses el perfil PostgreSQL privado, inicia su instancia antes de arrancar o comprobar la aplicación:
+
+```bash
+uv run --locked --no-sync python scripts/postgres_local.py start
+```
+
+La preparación, las copias y el control de esa instancia están en [fase 3](docs/fase-3/README.md). En un checkout nuevo, `scripts/setup.sh` prepara inicialmente el prototipo SQLite; el cambio a PostgreSQL es explícito.
 
 `scripts/check.sh` verifica el entorno, las dependencias, Django, las migraciones pendientes y las pruebas. No instala paquetes, aplica migraciones ni arranca el servidor.
 

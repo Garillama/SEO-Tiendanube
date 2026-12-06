@@ -44,3 +44,14 @@ class ConfigurationSafetyTests(unittest.TestCase):
         })
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("POSTGRES_DB y POSTGRES_USER", result.stderr)
+
+    def test_postgresql_rejects_using_application_database_for_tests(self):
+        result = self.load_settings({
+            "DJANGO_SECRET_KEY": "test-only-key-" * 8,
+            "DB_ENGINE": "postgresql",
+            "POSTGRES_DB": "seo_tiendanube",
+            "POSTGRES_USER": "seo_tiendanube_app",
+            "POSTGRES_TEST_DB": "seo_tiendanube",
+        })
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("distinta de la base de aplicación", result.stderr)

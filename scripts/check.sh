@@ -10,4 +10,4 @@ uv sync --locked --check --no-python-downloads --no-build
 uv pip check
 uv run --locked --no-sync --env-file .env python manage.py check --database default
 uv run --locked --no-sync --env-file .env python manage.py migrate --check
-uv run --locked --no-sync --env-file .env python manage.py test tests --noinput --verbosity 2
+uv run --locked --no-sync --env-file .env python manage.py test tests --keepdb --noinput --verbosity 2

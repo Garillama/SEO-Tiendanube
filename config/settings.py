@@ -46,12 +46,16 @@ elif DB_ENGINE == "postgresql":
     database_user = os.environ.get("POSTGRES_USER")
     if not database_name or not database_user:
         raise ImproperlyConfigured("PostgreSQL requiere POSTGRES_DB y POSTGRES_USER propios del proyecto.")
+    test_database_name = os.environ.get("POSTGRES_TEST_DB", f"test_{database_name}")
+    if not test_database_name or test_database_name == database_name:
+        raise ImproperlyConfigured("La base de pruebas PostgreSQL debe ser distinta de la base de aplicación.")
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.postgresql", "NAME": database_name,
         "USER": database_user, "PASSWORD": os.environ.get("POSTGRES_PASSWORD", ""),
         "HOST": os.environ.get("POSTGRES_HOST", "127.0.0.1"),
         "PORT": os.environ.get("POSTGRES_PORT", "5432"),
         "OPTIONS": {"connect_timeout": 5},
+        "TEST": {"NAME": test_database_name},
     }}
 else:
     raise ImproperlyConfigured("DB_ENGINE debe ser sqlite o postgresql.")

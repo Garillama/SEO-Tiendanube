@@ -18,7 +18,7 @@
 - [x] Fase 2 cerrada: preparación y comprobaciones reutilizables, copia limpia y pruebas verificadas.
 - [x] Pruebas de configuración y comprobaciones HTTP locales.
 - [x] Inventario de fase 1: 28 capacidades, aceptación, proveedores y cobertura estática documentada.
-- [ ] PostgreSQL con credenciales exclusivas y verificación sobre ese proveedor.
+- [x] Fase 3: PostgreSQL privado, rol y base de pruebas propios, migraciones y copia restaurada verificados.
 - [ ] Usuarios de negocio, organizaciones y permisos por proyecto.
 - [ ] Integraciones, rastreador, auditorías y reportes.
 
@@ -26,7 +26,7 @@
 
 1. **Alcance e inventario.** Enumerar las funciones que se trasladarán de OpenSEO, sus proveedores externos y sus criterios de aceptación. El alcance detallado está en [fase 1](fase-1/README.md): 28 capacidades con criterios de aceptación y referencias. La inspección es estática y no certifica paridad funcional.
 2. **Base del proyecto.** Completada para el prototipo SQLite: entorno, dependencias fijadas, secretos y arranque verificados. Incluye comandos reutilizables y prueba desde una copia limpia; ver [fase 2](fase-2/README.md). PostgreSQL corresponde a la fase 3.
-3. **PostgreSQL.** Preparar una base y credenciales exclusivas; ejecutar migraciones y pruebas sobre PostgreSQL. El servidor existente no concede acceso automáticamente al usuario del sistema. SQLite sirve explícitamente para el prototipo local mientras se prepara esa conexión.
+3. **PostgreSQL.** Completada en la instancia privada del proyecto: base, credenciales, migraciones, pruebas y restauración de comprobación. La instancia compartida del sistema se conserva; ver [fase 3](fase-3/README.md). SQLite sigue disponible como perfil explícito de prototipo.
 4. **Identidad y permisos.** Usuarios, organizaciones, proyectos, roles y aislamiento entre clientes, con pruebas de acceso denegado.
 5. **Panel Codefy.** Navegación, tablas, formularios, estados vacíos y filtros; revisar teclado, móvil y errores.
 6. **Clustok y Tiendanube.** Vincular, verificar y desconectar tiendas. El acceso al vault se limita a los operadores autorizados; nunca se expone el listado de tokens al navegador.
