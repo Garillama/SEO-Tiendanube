@@ -6,6 +6,7 @@ class OAuthQueryFilter(logging.Filter):
     def filter(self, record):
         # Django's development request line must not persist authorization codes or state.
         message = record.getMessage()
-        record.msg = re.sub(r'(/integrations/google/callback/)\?[^\s\"]*', r'\1?[redactado]', message)
+        message = re.sub(r'(/integrations/(?:google|analytics)/callback/)\?[^\s\"]*', r'\1?[redactado]', message)
+        record.msg = re.sub(r'(/shared/)[0-9a-f]{64}', r'\1[redactado]', message)
         record.args = ()
         return True

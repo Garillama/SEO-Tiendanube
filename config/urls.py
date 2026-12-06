@@ -6,10 +6,35 @@ from tiendanube import views as stores
 from audits import views as audits
 from searchconsole import views as search
 from reporting import views as reports
+from workbench import views as advanced
+from analytics import views as analytics
 
 from dashboard import views
 
 urlpatterns = [
+    path("shared/<str:token>/", advanced.shared, name="shared_report"),
+    path("integrations/analytics/callback/", analytics.callback, name="analytics_callback"),
+    path("projects/<uuid:project_id>/advanced/", advanced.index, name="advanced"),
+    path("projects/<uuid:project_id>/context/", advanced.context, name="seo_context"),
+    path("projects/<uuid:project_id>/keywords/", advanced.keywords, name="keywords"),
+    path("projects/<uuid:project_id>/keywords/import/", advanced.import_search, name="keyword_import"),
+    path("projects/<uuid:project_id>/keywords/export/", advanced.keyword_export, name="keyword_export"),
+    path("projects/<uuid:project_id>/keywords/<int:keyword_id>/", advanced.keyword_history, name="keyword_history"),
+    path("projects/<uuid:project_id>/evidence/<str:kind>/", advanced.evidence, name="research_evidence"),
+    path("projects/<uuid:project_id>/evidence/<str:kind>/export/", advanced.evidence_export, name="evidence_export"),
+    path("projects/<uuid:project_id>/assistant/", advanced.assistant, name="local_assistant"),
+    path("projects/<uuid:project_id>/agent-access/", advanced.access, name="agent_access"),
+    path("projects/<uuid:project_id>/agent-access/<int:grant_id>/revoke/", advanced.revoke_grant, name="revoke_agent_access"),
+    path("projects/<uuid:project_id>/report-shares/<int:report_id>/", advanced.shares, name="report_shares"),
+    path("projects/<uuid:project_id>/report-shares/<int:report_id>/preview/<str:scope>/", advanced.share_preview, name="share_preview"),
+    path("projects/<uuid:project_id>/report-shares/revoke/<int:share_id>/", advanced.revoke_share, name="revoke_report_share"),
+    path("projects/<uuid:project_id>/indexnow/", advanced.indexnow, name="indexnow_preparation"),
+    path("projects/<uuid:project_id>/indexnow/download/", advanced.indexnow_download, name="indexnow_download"),
+    path("projects/<uuid:project_id>/analytics/", analytics.index, name="analytics"),
+    path("projects/<uuid:project_id>/analytics/connect/", analytics.connect, name="analytics_connect"),
+    path("projects/<uuid:project_id>/analytics/select/", analytics.select, name="analytics_select"),
+    path("projects/<uuid:project_id>/analytics/disconnect/", analytics.disconnect, name="analytics_disconnect"),
+    path("projects/<uuid:project_id>/analytics/reports/<uuid:job_id>/", analytics.report, name="analytics_report"),
     path("projects/<uuid:project_id>/reports/", reports.index, name="reports"),
     path("projects/<uuid:project_id>/reports/<uuid:job_id>/", reports.detail, name="report_detail"),
     path("projects/<uuid:project_id>/reports/<uuid:job_id>/<str:format>/", reports.artifact, name="report_artifact"),

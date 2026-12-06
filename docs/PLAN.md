@@ -29,7 +29,9 @@
 - [x] Fase 11: inventario JSON-LD/microdata, relaciones y comprobaciones locales separadas, con vocabulario identificado.
 - [x] Fase 12: conexión OAuth, propiedades, rendimiento, comparación, CSV e inspección de URLs implementados y probados con Google simulado; conexión real requiere configurar credenciales y consentimiento.
 - [x] Fase 13: reportes privados Codefy HTML/PDF, comparación de evidencia compatible e historial; PDF medido y verificado.
-- [ ] Ampliaciones, rendimiento y publicación.
+- [x] Fase 14, alcance sin gasto: datos propios, palabras/GSC, muestras, asistente local, MCP de lectura, vistas compartidas y GA4 preparado y probado sin cuenta real.
+- [ ] Consultas externas de pago, presupuestos contratados y programaciones: fuera del alcance sin gasto acordado.
+- [ ] Fase 15: rendimiento, recuperación y publicación.
 
 ## Etapas
 
@@ -46,7 +48,7 @@
 11. **Datos estructurados.** Implementados inventario JSON-LD/microdata y relaciones por identidad, comprobaciones locales de vocabulario/coherencia y perfiles básicos de Google separados de pruebas externas. Sin generación ni publicación de marcado. Ver alcance y límites de la lectura en [fase 11](fase-11/README.md).
 12. **Search Console.** Implementados OAuth de solo lectura por proyecto, selección de propiedades, rendimiento e historial, comparación de períodos, CSV e inspección de la versión conocida por Google. Ver [fase 12](fase-12/README.md); las pruebas simuladas no acreditan una cuenta real, que exige configuración OAuth y consentimiento.
 13. **Reportes.** Implementados HTML Codefy autocontenido y PDF con WeasyPrint 70.0, cola, historial, comparación de muestras compatibles y trazabilidad. La desaparición de una observación no se declara corrección verificada; la aplicación no registra intervenciones sobre tiendas. Ver alcance, mediciones y límites en [fase 13](fase-13/README.md).
-14. **Funciones ampliadas y agentes.** GA4, contexto, palabras clave, backlinks, posiciones, SEO local, visibilidad en IA, asistente, MCP, enlaces compartidos e IndexNow según los contratos del inventario. Verificar sus contratos, costes, cuotas y permisos antes de ejecutar operaciones.
+14. **Funciones ampliadas y agentes.** Implementado el [alcance sin gasto](fase-14/README.md): contexto, palabras y observaciones GSC, muestras propias de backlinks/local/IA, asistente por reglas, MCP stdio de lectura, publicación de selecciones e IndexNow limitado a preparación. GA4 cuenta con OAuth/lectura implementados y probados con proveedor simulado. Las consultas de investigación, SERP, backlinks externos, modelos y mapas de pago no están implementadas/activadas; se requiere una decisión posterior de proveedor y presupuesto.
 15. **Rendimiento y publicación.** Medir memoria, tiempos y carga; probar copias de seguridad, recuperación, configuración de producción y despliegue revisable.
 
 ## Dependencias por incorporar
@@ -55,6 +57,7 @@
 - Panel: copia local y versionada de HTMX, con su licencia.
 - Rastreo: Scrapy 2.20.0 y sus dependencias incorporados y fijados en fase 9.
 - Navegador: Playwright para Python únicamente cuando se necesite render o QA visual.
+- Agentes: SDK MCP 1.30.0 fijado en fase 14; se carga en el proceso stdio al solicitarlo, no al abrir la web.
 - Cola: tablas Django y bloqueo de sesión PostgreSQL; implementada en fase 8 sin servicios ni paquetes adicionales.
 - Reportes PDF: WeasyPrint 70.0 incorporado y fijado en fase 13, con Pango/bibliotecas nativas ya presentes y proceso limitado. No requiere navegador en ejecución; revisar requisitos del sistema al instalar en otro equipo.
 

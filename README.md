@@ -13,7 +13,7 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
 - PostgreSQL 16.15 privado en `127.0.0.1:5433`, con usuario y base de pruebas exclusivos.
-- Migraciones y 204 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
+- Migraciones y 238 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
 - Cuentas, organizaciones, proyectos, invitaciones y permisos aislados.
 - Panel Codefy con filtros progresivos y comprobaciones en escritorio y móvil.
 - Conexión cifrada con Tiendanube mediante Clustok y asignación de tiendas por organización.
@@ -97,3 +97,11 @@ Se conservan fechas, alcance, estado y resultados de cada lectura. Las tablas de
 Desde el proyecto, abrir **Reportes HTML y PDF**, seleccionar una lectura terminada y programar la generación. El trabajador guarda el HTML y genera el PDF en un proceso acotado; no consulta de nuevo la tienda ni Google. El historial permite abrir y descargar ambos formatos. El HTML también funciona sin conexión.
 
 WeasyPrint está fijado en el lockfile; comprobar los requisitos nativos del sistema al instalar en otro equipo. La [guía de fase 13](docs/fase-13/README.md) describe plantillas, mediciones, comparaciones, límites y tratamiento de un PDF fallido. Las diferencias entre muestras no se presentan automáticamente como soluciones verificadas.
+
+## Funciones ampliadas sin gasto
+
+La [fase 14](docs/fase-14/README.md) añade contexto, palabras con etiquetas y seguimiento de muestras GSC, oportunidades con criterio explícito, registros propios de backlinks/local/IA y un asistente local por reglas. También incorpora claves MCP de lectura por proyecto y selecciones de reportes compartibles solo con autorización, caducidad y revocación.
+
+GA4 tiene una conexión OAuth independiente y lecturas orgánicas preparadas; necesita configurar Google y autorizar una cuenta real. IndexNow solo prepara el archivo, sin verificarlo en la tienda ni enviar URLs. Las consultas de proveedores de pago permanecen bloqueadas y no se presentan como implementadas.
+
+Abrir **Proyecto → Funciones ampliadas sin gasto**. Para MCP, crear una conexión desde el panel y configurar `SEO_MCP_TOKEN` en el entorno privado del proceso que ejecuta `bash scripts/mcp.sh`. No se inicia ningún servidor MCP al abrir el panel.

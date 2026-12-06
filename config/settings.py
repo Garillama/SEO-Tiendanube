@@ -18,6 +18,7 @@ INSTALLED_APPS = [
     "audits.apps.AuditsConfig",
     "searchconsole",
     "reporting",
+    "workbench", "analytics",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -94,6 +95,10 @@ GOOGLE_SEARCH_CLIENT_ID = os.environ.get("GOOGLE_SEARCH_CLIENT_ID", "")
 GOOGLE_SEARCH_CLIENT_SECRET = os.environ.get("GOOGLE_SEARCH_CLIENT_SECRET", "")
 GOOGLE_SEARCH_REDIRECT_URI = os.environ.get("GOOGLE_SEARCH_REDIRECT_URI", "")
 GOOGLE_SEARCH_ENCRYPTION_KEY = os.environ.get("GOOGLE_SEARCH_ENCRYPTION_KEY", "")
+GOOGLE_ANALYTICS_CLIENT_ID = os.environ.get("GOOGLE_ANALYTICS_CLIENT_ID", "")
+GOOGLE_ANALYTICS_CLIENT_SECRET = os.environ.get("GOOGLE_ANALYTICS_CLIENT_SECRET", "")
+GOOGLE_ANALYTICS_REDIRECT_URI = os.environ.get("GOOGLE_ANALYTICS_REDIRECT_URI", "")
+GOOGLE_ANALYTICS_ENCRYPTION_KEY = os.environ.get("GOOGLE_ANALYTICS_ENCRYPTION_KEY", "")
 LOGGING = {
     "version": 1, "disable_existing_loggers": False,
     "filters": {"oauth_query": {"()": "searchconsole.security.OAuthQueryFilter"}},

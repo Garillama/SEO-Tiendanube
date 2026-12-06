@@ -139,6 +139,23 @@ def build(job, baseline=None):
                 data['tables'].append({'label':label,'received':len(dataset['rows']), 'shown':min(MAX_ROWS,len(dataset['rows'])), 'rows':dataset['rows'][:MAX_ROWS]})
                 data['sources'].append({'label':'Google Search Console API · '+label,'url':snapshot.property_url,'href':link(snapshot.property_url),'date':dataset.get('collected_at',job.finished_at.isoformat() if job.finished_at else ''),'hash':'','version':f'{snapshot.search_type} / {snapshot.data_state} / {dataset.get("aggregation", "sin declarar")}'})
         data['limits'].append('Cada tabla del reporte muestra hasta 30 filas de las recibidas; la importación original permite consultar y exportar el resto. El resumen se obtuvo por separado de las dimensiones.')
+    elif job.kind == AuditJob.Kind.ANALYTICS:
+        from analytics.providers import METRIC_LABELS
+        snapshot=job.analytics_import
+        data['summary']=f'Datos orgánicos de Analytics para {snapshot.property_id}, del {snapshot.start_date} al {snapshot.end_date}, filtrados por el hostname {job.domain} y el canal Organic Search.'
+        data['limits'].append('La zona horaria, moneda, restricciones y muestreo pertenecen a la propiedad de Analytics. No se equiparan sus sesiones a clics de Search Console ni se verifican pedidos de Tiendanube.')
+        data['limits'].append('Cada tabla muestra hasta 30 filas recibidas. No se completa una respuesta ausente con ceros ni se presupone configurada la medición comercial.')
+        labels={'summary':'Resumen orgánico','landing':'Páginas de entrada','events':'Eventos orgánicos','commerce':'Comercio orgánico'}
+        data['analytics_tables']=[]
+        for name,dataset in snapshot.datasets.items():
+            data['analytics_tables'].append({'label':labels.get(name,name),'metrics':[METRIC_LABELS.get(key,key) for key in dataset['metrics']],'rows':dataset['rows'][:30],
+                'received':len(dataset['rows']),'metadata':dataset['metadata']})
+            data['sources'].append({'label':'Google Analytics Data API · '+labels.get(name,name),'url':job.domain,'href':'',
+                'date':dataset.get('collected_at',''),'hash':'','version':snapshot.property_id+' / hostName exacto / Organic Search'})
+        totals=snapshot.datasets.get('summary',{}).get('rows',[])
+        if totals:
+            metrics=totals[0]['metrics']
+            data['cards']=[{'label':'Sesiones orgánicas registradas','value':metrics['sessions']},{'label':'Usuarios activos registrados','value':metrics['activeUsers']}]
     elif job.kind == AuditJob.Kind.INSPECT:
         snapshot=job.search_inspection
         data['summary']='Estado de la versión de la URL conocida por el índice de Google: '+snapshot.inspection_url

@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404,redirect,render
 from django.views.decorators.http import require_GET,require_http_methods
 from audits.models import AuditJob
 from audits.services import can_run,writable_project
-from workspace.access import project_for
+from workspace.access import project_for, can_manage
 from .forms import ReportForm
 from .models import Report
 from .services import digest,enqueue
@@ -39,7 +39,7 @@ def index(request,project_id):
 def detail(request,project_id,job_id):
     project=project_for(request.user,project_id)
     report=get_object_or_404(Report.objects.select_related('job').defer('html','pdf','snapshot'),job_id=job_id,job__project=project)
-    return render(request,'reporting/detail.html',{'project':project,'report':report})
+    return render(request,'reporting/detail.html',{'project':project,'report':report,'manage':can_manage(request.user,project.organization)})
 
 
 @login_required

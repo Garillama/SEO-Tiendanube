@@ -9,7 +9,7 @@ from audits.services import writable_project
 from workspace.models import Activity
 from .models import Report
 
-SOURCE_KINDS = {'catalog','crawl','diagnosis','search','inspect'}
+SOURCE_KINDS = {'catalog','crawl','diagnosis','search','inspect','analytics'}
 
 
 @transaction.atomic

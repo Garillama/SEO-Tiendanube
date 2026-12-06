@@ -20,6 +20,7 @@ class AuditJob(models.Model):
         SEARCH = "search", "Importación de Search Console"
         INSPECT = "inspect", "Inspección de URL en Google"
         REPORT = "report", "Reporte HTML y PDF"
+        ANALYTICS = "analytics", "Importación de Analytics 4"
 
     class Status(models.TextChoices):
         QUEUED = "queued", "En cola"
@@ -70,6 +71,8 @@ class AuditJob(models.Model):
 
     @property
     def status_label(self):
+        if self.kind == self.Kind.ANALYTICS and self.status == self.Status.SUCCEEDED:
+            return "Analytics guardado"
         if self.kind == self.Kind.REPORT and self.status == self.Status.SUCCEEDED:
             return "Reporte generado"
         if self.kind == self.Kind.INSPECT and self.status == self.Status.SUCCEEDED:
