@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Diagnóstico SEO · {{ project.name }} · Codefy{% endblock %}
+{% block content %}
+<p><a href="{% url 'audit_job' project.pk job.pk %}">{{ project.name }} / {{ job.get_kind_display }}</a></p>
+<h1>Lo que muestra <em>tu sitio.</em></h1>
+<p><a href="{% url 'audit_diagnostics' project.pk job.pk %}">Actualizar diagnóstico</a></p>
+<p>Hallazgos sobre las capturas de esta ejecución. Las prioridades ayudan a ordenar la revisión; no son una puntuación ni una predicción de posiciones.</p>
+{% if job.active or not report.complete %}<p class="notice">El diagnóstico está en preparación o quedó incompleto. Los resultados disponibles son parciales.</p>{% elif job.status != 'succeeded' or report.partial_extractions %}<p class="notice">Se procesó una muestra limitada o parcialmente extraída. Estos resultados no representan todo el sitio.</p>{% else %}<p class="notice">Se terminó de analizar la muestra capturada. No confirma la indexación ni incluye el contenido generado por JavaScript.</p>{% endif %}
+{% if report.version %}<p>Reglas: {{ report.version }} · {{ report.records }} recursos procesados · {{ report.html_pages }} páginas HTML analizadas.</p>{% endif %}
+{% if report.complete and not report.html_pages %}<p class="notice">La muestra no contiene páginas HTML satisfactorias analizadas. Solo se revisaron sus señales HTTP y de rastreo.</p>{% endif %}
+{% if report.catalog_products_matched %}<p>Coincidieron {{ report.catalog_products_matched }} fichas de producto con una captura previa del catálogo. Las diferencias pueden deberse a fechas o reglas del tema. No se infieren correspondencias de categorías por su slug.</p>{% elif report.catalog_job %}<p>Existe una captura compatible del catálogo, pero no coincidieron fichas de producto en esta muestra.</p>{% else %}<p>No se realizó una comparación con un catálogo compatible previo; esto no se considera un error de la tienda.</p>{% endif %}
+<div class="grid section"><section class="card"><h2>{{ totals.total }}</h2><p>Hallazgos en esta muestra</p></section><section class="card"><h2>{{ totals.P1 }}</h2><p>P1 · Revisar primero</p></section><section class="card"><h2>{{ totals.P2 }}</h2><p>P2 · Revisar después</p></section><section class="card"><h2>{{ totals.P3 }}</h2><p>P3 · Recomendación o contexto</p></section></div>
+<form class="filters section" method="get">{{ form.as_p }}<button>Filtrar hallazgos</button></form>
+{% if form.errors %}<p class="notice" role="alert">Revisa los filtros seleccionados.</p>{% endif %}
+<section class="section"><h2>Hallazgos y evidencia</h2>
+{% for item in findings %}<article class="card section diagnostic-finding"><p class="eyebrow">{{ item.priority }} · {{ item.get_category_display }}</p><h3>{{ item.title }}</h3><p>{{ item.diagnostic.record.url }}</p><span class="badge neutral">{{ item.get_certainty_display }}</span><p>{{ item.recommendation }}</p>
+<details><summary>Ver evidencia y procedencia</summary><p>Regla: {{ item.code }} · Versión: {{ item.diagnostic.engine_version }}</p><p>Captura: {{ item.diagnostic.record.collected_at }} · Analizada: {{ item.diagnostic.analyzed_at }}</p><p>Huella de entrada: {{ item.diagnostic.fingerprint }}</p><pre>{{ item.evidence }}</pre><p><a href="{{ item.reference_url }}" target="_blank" rel="noopener noreferrer">Documentación relacionada de Google</a></p></details></article>
+{% empty %}<p class="empty">No hay hallazgos para estos filtros o todavía no se han generado. Esto no certifica que el sitio esté libre de problemas.</p>{% endfor %}
+<nav class="pagination" aria-label="Páginas de hallazgos">{% if findings.has_previous %}<a href="?{{ search_query }}&amp;page={{ findings.previous_page_number }}">Anterior</a>{% endif %}{% if findings.has_next %}<a href="?{{ search_query }}&amp;page={{ findings.next_page_number }}">Siguiente</a>{% endif %}</nav></section>
+<section class="section"><h2>Páginas y señales extraídas</h2><p>Los encabezados se enumeran en el HTML recibido. No se evaluó su visibilidad mediante CSS ni su función completa de accesibilidad.</p>
+{% for page in diagnostics %}<details class="card section diagnostic-finding"><summary>{{ page.record.url }} · {{ page.record.resource_label }}</summary>
+{% if page.facts.html_analyzed %}<p>Título: {{ page.facts.title|default:'Sin texto observado' }}</p><p>Metadescripción: {{ page.facts.description|default:'Sin texto observado' }}</p><p>H1 observados: {{ page.facts.h1_count }} · Imágenes: {{ page.facts.images.count }} · Alt vacío: {{ page.facts.images.empty_alt }}</p>
+{% if page.facts.headings %}<h3>Encabezados observados</h3><ol>{% for heading in page.facts.headings %}<li>H{{ heading.level }} · {{ heading.text|default:'Sin texto' }}</li>{% endfor %}</ol>{% endif %}
+{% if page.facts.canonicals %}<h3>Destinos canonical declarados</h3><ul>{% for target in page.facts.canonicals %}<li>{{ target|default:'Destino no válido' }}</li>{% endfor %}</ul>{% endif %}
+{% if page.facts.extraction_partial %}<p>La extracción de esta captura alcanzó un límite y es parcial.</p>{% endif %}
+{% else %}<p>No se analizó como página HTML con respuesta satisfactoria. Se conservaron sus señales HTTP y de rastreo.</p>{% endif %}</details>
+{% empty %}<p>Todavía no hay capturas analizadas.</p>{% endfor %}</section>
+{% if can_run and not job.active and job.kind == 'crawl' %}<form method="post" action="{% url 'audit_diagnose_saved' project.pk job.pk %}">{% csrf_token %}<button>Diagnosticar capturas guardadas</button></form>{% endif %}
+{% endblock %}

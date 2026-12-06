@@ -3,7 +3,7 @@
 {% block content %}
 <p><a href="{% url 'project' project.pk %}">{{ project.name }}</a></p>
 <h1>Trabajos de <em>tu proyecto.</em></h1>
-<p>Consulta el catálogo o rastrea el sitio para guardar URLs, estados HTTP, redirecciones y enlaces internos. Los diagnósticos SEO se incorporarán en la siguiente fase.</p>
+<p>Consulta el catálogo o rastrea el sitio para guardar URLs, estados HTTP, redirecciones y enlaces internos. Cada rastreo genera un diagnóstico SEO de las capturas recibidas.</p>
 {% if can_run %}<section class="card section"><h2>Preparar un trabajo</h2>
 <p>El trabajo queda en cola y lo ejecuta un proceso independiente. Si el trabajador está apagado, seguirá esperando. Una ejecución a la vez, con presupuesto acotado.</p>
 <p>El rastreo visita únicamente HTTPS en el dominio del proyecto, respeta robots.txt y se detiene ante un 403 o 429. No ejecuta JavaScript ni confirma la indexación en Google.</p>

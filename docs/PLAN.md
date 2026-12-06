@@ -25,7 +25,8 @@
 - [x] Fase 7: catálogo paginado de productos y categorías con campos SEO.
 - [x] Fase 8: cola PostgreSQL, trabajador separado, límites, cancelación e historial verificados.
 - [x] Fase 9: rastreo acotado, robots, sitemaps, HTTP, redirecciones y protección de destinos.
-- [ ] Diagnóstico SEO, comparación con catálogo y reportes.
+- [x] Fase 10: diagnóstico de capturas, hallazgos con evidencia, comparación acotada con catálogo y reanálisis sin red.
+- [ ] Datos estructurados, Search Console, reportes y ampliaciones.
 
 ## Etapas
 
@@ -38,7 +39,7 @@
 7. **Catálogo SEO.** Implementada la consulta de productos y categorías paginados y sus campos SEO localizados, de solo lectura. Ver [fase 7](fase-7/README.md). La comparación con el HTML publicado requiere el rastreador y el diagnóstico de las fases 9 y 10; no se incluye en esta entrega.
 8. **Trabajos de auditoría.** Implementados: cola persistente en PostgreSQL, un trabajador separado, límites, progreso, cancelación, historial y prevención de duplicados. Primer trabajo: lectura acotada del catálogo, sin rastreo ni diagnóstico HTML todavía. Ver [fase 8](fase-8/README.md).
 9. **Rastreador.** Implementado como segundo tipo de trabajo: Scrapy en subproceso, recorrido HTTPS acotado al hostname del proyecto, robots, sitemaps, HTTP, redirecciones y referencias internas, con validación de destinos y detención ante 403/429. Ver alcance y pruebas en [fase 9](fase-9/README.md).
-10. **Diagnóstico SEO.** Metatítulos, descripciones, encabezados, canonicals, imágenes, enlaces, paginación y duplicados. Cada hallazgo debe guardar su evidencia, alcance y prioridad.
+10. **Diagnóstico SEO.** Implementado sobre capturas: títulos, descripciones, encabezados, canonicals, directivas robots, imágenes, enlaces, paginación, inventario hreflang y duplicados con contexto. Hallazgos con prioridad y evidencia; comparación acotada de PDP con catálogo y nuevos diagnósticos sin descargar otra vez. Ver límites y pruebas en [fase 10](fase-10/README.md).
 11. **Datos estructurados.** Extraer JSON-LD y microdatos; separar sintaxis, semántica Schema.org, requisitos de Google y resultados observados en sus herramientas. No inventar información comercial.
 12. **Search Console.** OAuth, propiedades autorizadas, rendimiento e historial. Conservar límites y permisos de cada cuenta.
 13. **Reportes.** HTML Codefy y exportación PDF; comparar ejecuciones y distinguir hallazgos de soluciones verificadas. Elegir el exportador después de medir fidelidad y consumo.

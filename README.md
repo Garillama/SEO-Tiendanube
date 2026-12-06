@@ -13,16 +13,17 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
 - PostgreSQL 16.15 privado en `127.0.0.1:5433`, con usuario y base de pruebas exclusivos.
-- Migraciones y 95 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
+- Migraciones y 121 pruebas verificadas sobre PostgreSQL; copia y restauración temporal comprobadas.
 - Cuentas, organizaciones, proyectos, invitaciones y permisos aislados.
 - Panel Codefy con filtros progresivos y comprobaciones en escritorio y móvil.
 - Conexión cifrada con Tiendanube mediante Clustok y asignación de tiendas por organización.
 - Consulta paginada de productos, categorías y campos SEO guardados; sin modificar el catálogo.
 - Cola persistente, trabajador separado, cancelación e historial de lecturas acotadas del catálogo.
 - Rastreador HTTPS con robots, sitemaps, estados HTTP, redirecciones y referencias internas, en subproceso con destinos filtrados.
+- Diagnóstico SEO de las capturas, hallazgos con evidencia, filtros y reanálisis de datos guardados sin nuevas consultas.
 - El prototipo SQLite se conserva como perfil de desarrollo alternativo.
 
-La [fase 4](docs/fase-4/README.md) incorpora cuentas, organizaciones y permisos por proyecto. El primer operador se prepara con `manage.py createsuperuser`; no hay contraseña predeterminada ni registro público. El panel, la conexión y el catálogo se documentan en las [fases 5](docs/fase-5/README.md), [6](docs/fase-6/README.md) y [7](docs/fase-7/README.md). La [fase 8](docs/fase-8/README.md) añade los trabajos persistentes. La [fase 9](docs/fase-9/README.md) añade el rastreador. Los diagnósticos SEO y la comparación con el catálogo se incorporan siguiendo el plan.
+La [fase 4](docs/fase-4/README.md) incorpora cuentas, organizaciones y permisos por proyecto. El primer operador se prepara con `manage.py createsuperuser`; no hay contraseña predeterminada ni registro público. El panel, la conexión y el catálogo se documentan en las [fases 5](docs/fase-5/README.md), [6](docs/fase-6/README.md) y [7](docs/fase-7/README.md). La [fase 8](docs/fase-8/README.md) añade los trabajos persistentes. La [fase 9](docs/fase-9/README.md) añade el rastreador. La [fase 10](docs/fase-10/README.md) añade el diagnóstico SEO, una comparación acotada con catálogo y el reanálisis sin red. Los datos estructurados, Search Console y reportes siguen el orden del plan.
 
 ## Preparar el entorno
 
@@ -66,7 +67,7 @@ Desde otra terminal, con PostgreSQL iniciado:
 bash scripts/worker.sh
 ```
 
-Procesa un trabajo a la vez. En cada proyecto, abrir **Trabajos y resultados guardados** para programarla, consultar el progreso o cancelarla. Si el trabajador no está activo, las solicitudes permanecen en cola. `bash scripts/worker.sh --once` procesa como máximo un trabajo y termina. Seleccionar **Lectura del catálogo** o **Rastreo del sitio**. Ver límites, recuperación y alcance en [fase 8](docs/fase-8/README.md) y [fase 9](docs/fase-9/README.md).
+Procesa un trabajo a la vez. En cada proyecto, abrir **Trabajos y resultados guardados** para programarla, consultar el progreso o cancelarla. Si el trabajador no está activo, las solicitudes permanecen en cola. `bash scripts/worker.sh --once` procesa como máximo un trabajo y termina. Seleccionar **Lectura del catálogo** o **Rastreo del sitio**. Cada rastreo genera su diagnóstico SEO; desde un rastreo terminado también puede programarse un nuevo diagnóstico de sus capturas guardadas. Ver límites, recuperación y alcance en [fase 8](docs/fase-8/README.md) y [fase 9](docs/fase-9/README.md). El alcance del diagnóstico se documenta en [fase 10](docs/fase-10/README.md).
 
 ## Primera cuenta y tienda
 

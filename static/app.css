@@ -6,3 +6,5 @@
 #job-status[data-active="false"] + .job-cancel{display:none}
 
 .crawl-record{overflow-wrap:anywhere}
+
+.diagnostic-finding{overflow-wrap:anywhere}.diagnostic-finding pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:13px}

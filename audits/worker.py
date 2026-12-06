@@ -90,6 +90,11 @@ def check_job(job, deadline, stop):
         raise PermissionDenied
     actor = get_user_model().objects.get(pk=job.created_by_id)
     _, project = writable_project(actor, job.project_id)
+    if job.kind == AuditJob.Kind.DIAGNOSIS:
+        if not job.source_job_id or not AuditJob.objects.filter(pk=job.source_job_id, project=project,
+                kind=AuditJob.Kind.CRAWL, domain=job.domain).exclude(status__in=("queued", "running")).exists():
+            raise PermissionDenied
+        return actor
     if project.domain != job.domain or not job.source_connection_id or not StoreConnection.objects.filter(
         pk=job.source_connection_id, project=project, connected_at=job.source_connected_at,
         checked_domain=job.domain, grant__organization=project.organization,
@@ -116,6 +121,10 @@ def run_job(guard, job, *, stop=lambda: False):
     deadline = time.monotonic() + MAX_SECONDS
     positions = {"products": 1, "categories": 1}
     try:
+        if job.kind == AuditJob.Kind.DIAGNOSIS:
+            from diagnostics.services import run_saved
+            run_saved(guard, job, deadline, stop)
+            return
         if job.kind == AuditJob.Kind.CRAWL:
             from .crawl_worker import run_crawl
             from crawler.process import CrawlError

@@ -55,10 +55,13 @@ def run_crawl(guard, job, deadline, stop):
                             raise UnsafeURL()
                 except (KeyError, TypeError, UnsafeURL):
                     raise CrawlError() from None
-                CrawlRecord.objects.create(job=current, url=url, resource=event["kind"], source=event.get("source", ""),
+                record = CrawlRecord.objects.create(job=current, url=url, resource=event["kind"], source=event.get("source", ""),
                     status_code=event.get("status"), outcome=event["outcome"], redirect_to=event.get("redirect_to", ""),
                     content_type=event.get("content_type", ""), body_hash=event.get("body_hash", ""), body=event.get("body", ""), links=links,
-                    metadata={key: event[key] for key in ("x_robots_tag", "entries", "sitemap_kind", "truncated") if key in event})
+                    metadata={key: event[key] for key in ("x_robots_tag", "http_link", "entries", "sitemap_kind", "truncated") if key in event})
+                from diagnostics.services import save_page
+                save_page(current, record)
+                check_job(current, deadline, stop)
                 current.pages_processed += 1
                 current.items_processed += len(links)
                 current.heartbeat_at = timezone.now()
@@ -68,6 +71,12 @@ def run_crawl(guard, job, deadline, stop):
     if final is None:
         raise CrawlError()
     checkpoint()
+    with transaction.atomic():
+        current = AuditJob.objects.select_for_update().get(pk=job.pk)
+        check_job(current, deadline, stop)
+        from diagnostics.services import finalize
+        finalize(current)
+        check_job(current, deadline, stop)
     finish(guard, job.pk, AuditJob.Status.LIMITED if final.get("limited") else AuditJob.Status.SUCCEEDED,
         "Recorrido limitado por el presupuesto o la cobertura de enlaces." if final.get("limited") else
         "Se terminó el recorrido de las URLs descubiertas dentro del alcance permitido. Esto no confirma la indexación en Google.")

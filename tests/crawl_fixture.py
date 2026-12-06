@@ -34,6 +34,8 @@ class FixtureHandler:
                 status = 429
             if SCENARIO == "forbidden":
                 status = 403
+            if SCENARIO == "seo":
+                body = b'<html><head><title>Tienda</title><meta name="description" content="Descripcion de prueba"><link rel="canonical" href="https://shop.example.com/"></head><body><main><h1>Tienda</h1><img src="/producto.webp"><a href="/roto/">Enlace roto</a><a href="/viejo/">Viejo</a></main></body></html>'
         elif path == "/viejo/":
             status, headers, body = 301, {"Location": "/final/"}, b""
             if SCENARIO == "redirect_private":
@@ -42,6 +44,8 @@ class FixtureHandler:
             body = b"<html><title>Final</title><p>Contenido observado.</p></html>"
         elif path == "/privado/":
             raise AssertionError("robots-disallowed path reached the handler")
+        elif path == "/roto/" and SCENARIO == "seo":
+            status, body = 404, b"not found"
         else:
             raise AssertionError("unexpected fixture URL")
         headers["Content-Type"] = content_type

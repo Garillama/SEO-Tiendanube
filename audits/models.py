@@ -16,6 +16,7 @@ class AuditJob(models.Model):
     class Kind(models.TextChoices):
         CATALOG = "catalog", "Lectura del catálogo"
         CRAWL = "crawl", "Rastreo del sitio"
+        DIAGNOSIS = "diagnosis", "Diagnóstico de evidencia guardada"
 
     class Status(models.TextChoices):
         QUEUED = "queued", "En cola"
@@ -33,6 +34,7 @@ class AuditJob(models.Model):
     source_connected_at = models.DateTimeField()
     domain = models.CharField(max_length=253)
     kind = models.CharField(max_length=10, choices=Kind.choices, default=Kind.CATALOG)
+    source_job = models.ForeignKey("self", null=True, blank=True, on_delete=models.SET_NULL, related_name="diagnostic_runs")
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.QUEUED)
     max_pages = models.PositiveSmallIntegerField(default=4)
     pages_processed = models.PositiveSmallIntegerField(default=0)
@@ -60,6 +62,8 @@ class AuditJob(models.Model):
 
     @property
     def status_label(self):
+        if self.kind == self.Kind.DIAGNOSIS and self.status == self.Status.SUCCEEDED:
+            return "Diagnóstico completado"
         if self.kind == self.Kind.CRAWL and self.status == self.Status.SUCCEEDED:
             return "Rastreo completado"
         return self.get_status_display()
@@ -111,3 +115,68 @@ class CrawlRecord(models.Model):
     class Meta:
         ordering = ["collected_at", "id"]
         constraints = [models.UniqueConstraint(fields=["job", "url"], name="unique_crawl_url")]
+
+
+class PageDiagnostic(models.Model):
+    job = models.ForeignKey(AuditJob, on_delete=models.CASCADE, related_name="diagnostics")
+    record = models.ForeignKey(CrawlRecord, on_delete=models.CASCADE, related_name="diagnostics")
+    engine_version = models.CharField(max_length=30)
+    fingerprint = models.CharField(max_length=64)
+    facts = models.JSONField(default=dict)
+    analyzed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["record__url", "id"]
+        constraints = [models.UniqueConstraint(fields=["job", "record"], name="unique_diagnostic_input")]
+
+
+class Finding(models.Model):
+    class Priority(models.TextChoices):
+        P1 = "P1", "P1 · Revisar primero"
+        P2 = "P2", "P2 · Revisar después"
+        P3 = "P3", "P3 · Recomendación o contexto"
+
+    class Certainty(models.TextChoices):
+        OBSERVED = "verified_by_tool", "Observado en la captura"
+        EXTERNAL = "requires_external_verification", "Requiere comprobación adicional"
+
+    class Category(models.TextChoices):
+        TECHNICAL = "technical", "Rastreo e indexabilidad observable"
+        METADATA = "metadata", "Títulos y descripciones"
+        HEADINGS = "headings", "Encabezados"
+        IMAGES = "images", "Imágenes"
+        LINKS = "links", "Enlaces y paginación"
+        CONTENT = "content", "Contenido y duplicados"
+        INTERNATIONAL = "international", "Versiones localizadas"
+
+    diagnostic = models.ForeignKey(PageDiagnostic, on_delete=models.CASCADE, related_name="findings")
+    code = models.CharField(max_length=60)
+    priority = models.CharField(max_length=2, choices=Priority.choices)
+    category = models.CharField(max_length=15, choices=Category.choices)
+    certainty = models.CharField(max_length=32, choices=Certainty.choices)
+    title = models.CharField(max_length=200)
+    recommendation = models.TextField()
+    evidence = models.JSONField(default=dict)
+
+    @property
+    def reference_url(self):
+        root = "https://developers.google.com/search/docs/"
+        if self.code == "noindex_observed" or self.code == "robots_excluded":
+            return root + "crawling-indexing/robots-meta-tag?hl=es"
+        if "canonical" in self.code or self.category == "content":
+            return root + "crawling-indexing/consolidate-duplicate-urls?hl=es"
+        if self.category == "international":
+            return root + "specialty/international/localized-versions?hl=es"
+        if self.category == "images":
+            return root + "appearance/google-images?hl=es"
+        if self.code.startswith("description"):
+            return root + "appearance/snippet?hl=es"
+        if self.category in {"metadata", "headings"}:
+            return root + "appearance/title-link?hl=es"
+        if self.category == "links":
+            return root + "crawling-indexing/links-crawlable?hl=es"
+        return "https://developers.google.com/crawling/docs/troubleshooting/http-status-codes?hl=es"
+
+    class Meta:
+        ordering = ["priority", "diagnostic__record__url", "code", "id"]
+        constraints = [models.UniqueConstraint(fields=["diagnostic", "code"], name="unique_diagnostic_rule")]

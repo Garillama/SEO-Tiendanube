@@ -162,6 +162,7 @@ class StoreSpider(scrapy.Spider):
         elif kind == "page" and 200 <= response.status < 300 and isinstance(response, HtmlResponse):
             event["body"] = response.text
             event["x_robots_tag"] = [value.decode("latin1")[:1000] for value in response.headers.getlist("X-Robots-Tag")[:10]]
+            event["http_link"] = [value.decode("latin1")[:4000] for value in response.headers.getlist("Link")[:10]]
             links = []
             hrefs = response.css("a[href]::attr(href)").getall()
             if len(hrefs) > MAX_LINKS:
