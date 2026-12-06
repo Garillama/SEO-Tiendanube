@@ -3,8 +3,9 @@ from io import BytesIO
 import re
 import xml.etree.ElementTree as ET
 import zlib
+from .limits import MAX_SITEMAP_BYTES
 
-MAX_BODY = 1024 * 1024
+MAX_BODY = MAX_SITEMAP_BYTES
 MAX_LINKS = 200
 MAX_DISCOVERED = 2000
 

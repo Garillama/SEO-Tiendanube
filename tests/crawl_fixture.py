@@ -30,6 +30,12 @@ class FixtureHandler:
                 body = b"<urlset><broken>"
         elif path == "/":
             body = b'<html><head><title>Tienda</title></head><body><a href="/viejo/">Viejo</a><a href="/privado/">Privado</a><a href="/privado/permitido/">Permitido</a><a href="/checkout/">Comprar</a><a href="https://other.example.com/">Externo</a><a href="/?token=secret">Token</a></body></html>'
+            if SCENARIO in {'large_html', 'oversized_html'}:
+                import gzip
+                size = 1536 * 1024 if SCENARIO == 'large_html' else 2 * 1024 * 1024 + 1
+                body = b'<html><title>Large page</title><h1>Large</h1><!--' + b'x' * size + b'--></html>'
+                headers['Content-Encoding'] = 'gzip'
+                body = gzip.compress(body)
             if SCENARIO == "rate_limit":
                 status = 429
             if SCENARIO == "forbidden":

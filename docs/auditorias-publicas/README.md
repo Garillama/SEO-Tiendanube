@@ -73,3 +73,5 @@ La skill `postman:api-discovery` identificó el endpoint mediante Orbit. El recu
 Para revertir, detener web/trabajador, respaldar base y configuración y revisar el diff. Revertir la migración elimina los resultados `WebQuality`; no retirar esos datos automáticamente. La edición revierte también la separación del rastreo y catálogo, por lo que debe coordinarse con los trabajos existentes.
 
 La comprobación posterior a la integración real volvió a aprobar los 16 casos de calidad con la unidad canónica `millisecond`. El cliente real confirmó la lectura de esos campos con Lighthouse 13.6.0. No se publicó la clave ni el JSON original completo.
+
+El límite actual de HTML es 2 MiB; sitemaps y robots mantienen sus límites anteriores. Ver [ajuste y comprobación real en Rhino](limite-html.md).

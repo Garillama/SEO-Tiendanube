@@ -5,11 +5,12 @@ import time
 
 import scrapy
 from scrapy import signals
-from scrapy.exceptions import IgnoreRequest
+from scrapy.exceptions import DownloadCancelledError, IgnoreRequest
 from scrapy.robotstxt import ProtegoRobotParser
 from scrapy.http import HtmlResponse
 
-from .documents import MAX_BODY, MAX_DISCOVERED, MAX_LINKS, sitemap_document
+from .documents import MAX_DISCOVERED, MAX_LINKS, sitemap_document
+from .limits import response_limit
 from .policy import UnsafeURL, normalize
 from .resolver import BLOCKED_HOSTS
 
@@ -93,7 +94,7 @@ class StoreSpider(scrapy.Spider):
             self.last_request = time.monotonic()
             return scrapy.Request(url, callback=self.parse_response, errback=self.request_failed,
                 meta={"kind": kind, "source": source, "chain": chain, "handle_httpstatus_all": True,
-                      "download_maxsize": 512 * 1024 if kind == "robots" else MAX_BODY}, dont_filter=True)
+                      "download_maxsize": response_limit(kind)}, dont_filter=True)
         if self.pending:
             self.limited = True
         return None
@@ -107,6 +108,10 @@ class StoreSpider(scrapy.Spider):
         if response.status in {403, 429}:
             event["outcome"] = "http_blocked"
             self.failure_reason = "http_blocked"
+        elif len(response.body) > response_limit(kind):
+            event['outcome'] = 'body_too_large'
+            event['size_limit_bytes'] = response_limit(kind)
+            self.failure_reason = 'body_too_large'
         elif response.status in {301, 302, 303, 307, 308}:
             try:
                 target = normalize(response.headers.get("Location", b"").decode("utf-8"), response.url, self.domain)
@@ -160,6 +165,11 @@ class StoreSpider(scrapy.Spider):
             except (ValueError, OSError, EOFError):
                 event["outcome"] = "invalid_sitemap"
         elif kind == "page" and 200 <= response.status < 300 and isinstance(response, HtmlResponse):
+            if len(response.text.encode('utf-8')) > response_limit(kind):
+                event.update(outcome='body_too_large', size_limit_bytes=response_limit(kind))
+                self.failure_reason = 'body_too_large'
+                self.emit(event)
+                return
             event["body"] = response.text
             event["x_robots_tag"] = [value.decode("latin1")[:1000] for value in response.headers.getlist("X-Robots-Tag")[:10]]
             event["http_link"] = [value.decode("latin1")[:4000] for value in response.headers.getlist("Link")[:10]]
@@ -188,8 +198,17 @@ class StoreSpider(scrapy.Spider):
     def request_failed(self, failure):
         request = failure.request
         reason = "blocked_destination" if self.domain in BLOCKED_HOSTS else "download_failed"
+        # Scrapy 2.20 raises IgnoreRequest on decompression limits and
+        # DownloadCancelledError for advertised download size. Do not persist its message.
+        if reason != 'blocked_destination':
+            message = str(failure.value)
+            if (failure.check(IgnoreRequest) and 'exceeded DOWNLOAD_MAXSIZE' in message) or (
+                failure.check(DownloadCancelledError) and 'larger than download max size' in message
+            ):
+                reason = 'body_too_large'
         self.emit({"event": "page", "url": request.url, "kind": request.meta["kind"], "source": request.meta["source"],
-            "status": None, "outcome": reason})
+            "status": None, "outcome": reason,
+            **({'size_limit_bytes': response_limit(request.meta['kind'])} if reason == 'body_too_large' else {})})
         # A network or destination failure ends this run; no retries or fallback resolver.
         self.failure_reason = reason
 

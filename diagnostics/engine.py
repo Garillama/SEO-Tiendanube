@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, quote, urljoin, urlsplit, urlunsplit
 
 from lxml import etree
 
-VERSION = "seo-html-2.1"
+VERSION = "seo-html-2.2"
 OBSERVED = "verified_by_tool"
 EXTERNAL = "requires_external_verification"
 MAX_NODES = 200
@@ -97,6 +97,11 @@ def analyze(record):
     if record.outcome in {"download_failed", "blocked_destination", "invalid_sitemap", "redirect_excluded"}:
         add("capture_incomplete", "El recurso no pudo revisarse dentro del alcance", "technical", {"outcome": record.outcome},
             "Comprobar el destino o formato fuera de esta muestra antes de sacar conclusiones.", priority="P2", certainty=EXTERNAL)
+    if record.outcome == 'body_too_large':
+        add('capture_size_limit', 'El recurso supera el límite de tamaño de la captura', 'technical',
+            {'outcome': record.outcome, 'size_limit_bytes': record.metadata.get('size_limit_bytes')},
+            'La herramienta detuvo esta descarga por tamaño. Revisar el peso del recurso; no implica que la página esté bloqueada o desindexada.',
+            priority='P2', certainty=EXTERNAL)
     if record.resource != "page" or not status or not 200 <= status < 300 or not record.body:
         return facts, results
     content_type = record.content_type.lower()

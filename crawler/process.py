@@ -14,6 +14,7 @@ MESSAGES = {
     "robots_unavailable": "No se pudo comprobar robots.txt. El rastreo se detuvo antes de recorrer el sitio.",
     "blocked_destination": "El destino DNS incluye direcciones privadas o no permitidas. No se realizó la conexión.",
     "download_failed": "No se pudo descargar un recurso con los límites de conexión y tamaño establecidos. No se reintentó.",
+    "body_too_large": "El recurso supera el límite de tamaño permitido: HTML 2 MiB, sitemap 1 MiB y robots.txt 512 KiB. El rastreo se detuvo sin reintentos.",
     "process_failed": "El proceso de rastreo no terminó correctamente. Los resultados guardados se conservan.",
 }
 

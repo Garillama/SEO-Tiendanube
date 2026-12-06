@@ -6,6 +6,7 @@ import sys
 from scrapy.crawler import CrawlerProcess
 
 from .policy import domain_name
+from .limits import MAX_HTML_BYTES
 from .spider import StoreSpider, USER_AGENT
 
 
@@ -13,7 +14,7 @@ def settings():
     return {
         "USER_AGENT": USER_AGENT, "ROBOTSTXT_OBEY": False,  # Explicit robots-first traversal in StoreSpider.
         "CONCURRENT_REQUESTS": 1, "CONCURRENT_REQUESTS_PER_DOMAIN": 1,
-        "DOWNLOAD_TIMEOUT": 15, "DOWNLOAD_MAXSIZE": 1024 * 1024,
+        "DOWNLOAD_TIMEOUT": 15, "DOWNLOAD_MAXSIZE": MAX_HTML_BYTES,
         "RETRY_ENABLED": False, "REDIRECT_ENABLED": False, "METAREFRESH_ENABLED": False,
         "COOKIES_ENABLED": False, "HTTPPROXY_ENABLED": False, "COMPRESSION_ENABLED": True,
         "TWISTED_REACTOR_ENABLED": True, "TWISTED_DNS_RESOLVER": "crawler.resolver.PublicResolver",

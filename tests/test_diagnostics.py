@@ -234,6 +234,7 @@ class DiagnosticJobTests(AuditFixture):
         job, _ = enqueue_diagnosis(self.admin, self.project.pk, source.pk)
         self.execute(job)
         self.assertEqual(job.status, "limited")
+        self.assertEqual(job.status_label, 'Diagnóstico de muestra parcial')
         self.assertTrue(job.summary["diagnostic"]["complete"])
 
     def test_reanalysis_preserves_previous_diagnostics_and_original_capture(self):

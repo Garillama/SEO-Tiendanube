@@ -97,6 +97,23 @@ class ScrapyProcessTests(SimpleTestCase):
             self.assertEqual(events[-2]["status"], code)
             self.assertEqual(events[-1]["failure"], "http_blocked")
 
+    def test_compressed_html_between_one_and_two_mib_is_received(self):
+        events = self.run_spider('large_html', budget=2)
+        page = events[1]
+        self.assertEqual(page['outcome'], 'received')
+        self.assertGreater(len(page['body'].encode('utf-8')), 1024 * 1024)
+        self.assertLess(len(page['body'].encode('utf-8')), 2 * 1024 * 1024)
+        self.assertFalse(events[-1]['failure'])
+
+    def test_decompression_over_two_mib_stops_with_explicit_size_error(self):
+        events = self.run_spider('oversized_html')
+        page = events[1]
+        self.assertEqual(page['outcome'], 'body_too_large')
+        self.assertEqual(page['size_limit_bytes'], 2 * 1024 * 1024)
+        self.assertNotIn('body', page)
+        self.assertEqual(events[-1]['failure'], 'body_too_large')
+        self.assertEqual(len(events), 3)
+
     def test_unavailable_robots_fails_closed_and_budget_is_explicitly_partial(self):
         events = self.run_spider("robots_error")
         self.assertEqual(len(events), 2)
@@ -222,3 +239,39 @@ class CrawlIntegrationTests(AuditFixture):
         job.refresh_from_db()
         self.assertEqual(job.status, "failed")
         self.assertFalse(job.crawl_records.exists())
+
+    def test_parent_accepts_and_diagnoses_html_between_one_and_two_mib(self):
+        job = self.job()
+        def events(domain, budget, checkpoint):
+            yield {'event': 'page', 'url': 'https://shop.example.com/', 'kind': 'page', 'outcome': 'received', 'status': 200,
+                   'body': '<html><title>Large</title><h1>Large</h1><!--' + 'x' * (1536 * 1024) + '--></html>', 'links': []}
+            yield {'event': 'done', 'limited': False, 'discovered': 1}
+        with worker_lock() as guard, patch('audits.crawl_worker.crawl_events', side_effect=events):
+            run_job(guard, claim_next(guard))
+        job.refresh_from_db()
+        self.assertEqual(job.status, 'succeeded', job.message)
+        self.assertTrue(job.diagnostics.get().facts['html_analyzed'])
+
+    def test_parent_measures_utf8_bytes_and_rejects_oversized_child_capture(self):
+        job = self.job()
+        def events(domain, budget, checkpoint):
+            yield {'event': 'page', 'url': 'https://shop.example.com/', 'kind': 'page', 'outcome': 'received', 'status': 200,
+                   'body': 'é' * (1024 * 1024 + 1), 'links': []}
+        with worker_lock() as guard, patch('audits.crawl_worker.crawl_events', side_effect=events):
+            run_job(guard, claim_next(guard))
+        job.refresh_from_db()
+        self.assertEqual(job.status, 'failed')
+        self.assertFalse(job.crawl_records.exists())
+
+    def test_size_failure_keeps_specific_evidence_and_message(self):
+        job = self.job()
+        def events(domain, budget, checkpoint):
+            yield {'event': 'page', 'url': 'https://shop.example.com/', 'kind': 'page', 'outcome': 'body_too_large',
+                   'status': None, 'size_limit_bytes': 2 * 1024 * 1024}
+        with worker_lock() as guard, patch('audits.crawl_worker.crawl_events', side_effect=events):
+            run_job(guard, claim_next(guard))
+        job.refresh_from_db()
+        self.assertEqual(job.status, 'failed')
+        self.assertIn('2 MiB', job.message)
+        self.assertEqual(job.crawl_records.get().metadata['size_limit_bytes'], 2 * 1024 * 1024)
+        self.assertEqual(job.diagnostics.get().findings.get().code, 'capture_size_limit')

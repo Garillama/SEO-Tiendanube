@@ -72,6 +72,11 @@ class AuditJob(models.Model):
 
     @property
     def status_label(self):
+        if self.status == self.Status.LIMITED:
+            if self.kind == self.Kind.DIAGNOSIS:
+                return 'Diagnóstico de muestra parcial'
+            if self.kind == self.Kind.CRAWL:
+                return 'Rastreo parcial'
         if self.kind == self.Kind.QUALITY and self.status == self.Status.SUCCEEDED:
             return "Auditoría de calidad guardada"
         if self.kind == self.Kind.ANALYTICS and self.status == self.Status.SUCCEEDED:
@@ -126,6 +131,7 @@ class CrawlRecord(models.Model):
             "redirect_loop": "Bucle de redirección", "redirect_limit": "Límite de saltos alcanzado",
             "redirect_excluded": "Destino de redirección fuera del alcance", "http_blocked": "Bloqueo HTTP; rastreo detenido",
             "blocked_destination": "Dirección de destino no permitida", "download_failed": "No se pudo descargar",
+            "body_too_large": "El recurso supera el límite de tamaño permitido",
         }.get(self.outcome, "Sin clasificación")
 
     @property
