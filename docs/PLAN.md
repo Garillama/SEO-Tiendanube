@@ -10,6 +10,17 @@
 - Auditorías acotadas, cancelables y con evidencias verificables.
 - Un cambio validado se guarda en un commit y se sube al repositorio autorizado.
 
+## Avance guardado
+
+- [x] Repositorio inicializado y conectado a GitHub.
+- [x] Entorno aislado, dependencias fijadas y primera página Django.
+- [x] Configuración local privada y migraciones SQLite.
+- [x] Pruebas de configuración y comprobaciones HTTP locales.
+- [ ] Inventario funcional completo respecto a OpenSEO.
+- [ ] PostgreSQL con credenciales exclusivas y verificación sobre ese proveedor.
+- [ ] Usuarios de negocio, organizaciones y permisos por proyecto.
+- [ ] Integraciones, rastreador, auditorías y reportes.
+
 ## Etapas
 
 1. **Alcance e inventario.** Enumerar las funciones que se trasladarán de OpenSEO, sus proveedores externos y sus criterios de aceptación. El listado de etapas es la base inicial; no certifica paridad funcional.
