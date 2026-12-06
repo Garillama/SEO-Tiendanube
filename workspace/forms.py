@@ -51,3 +51,12 @@ class ProjectAccessForm(forms.Form):
     def __init__(self, *args, organization, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["membership"].queryset = Membership.objects.filter(organization=organization).select_related("user", "organization")
+
+
+class ProjectFilterForm(forms.Form):
+    q = forms.CharField(label="Buscar proyectos", max_length=120, required=False)
+    organization = forms.ModelChoiceField(label="Organización", queryset=Organization.objects.none(), required=False, empty_label="Todas mis organizaciones")
+
+    def __init__(self, *args, organizations, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["organization"].queryset = organizations

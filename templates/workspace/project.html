@@ -1,1 +1,17 @@
-{% extends 'base.html' %}{% block content %}<p><a href="{% url 'organization' project.organization_id %}">{{ project.organization.name }}</a></p><h1>{{ project.name }}</h1><p>{{ project.domain|default:'Dominio pendiente' }}</p><p>El catálogo y las conexiones se incorporarán en las siguientes fases.</p>{% if manage %}<p><a href="{% url 'project_edit' project.organization_id project.pk %}">Editar proyecto</a></p><form method="post" action="{% url 'project_state' project.pk 'archive' %}">{% csrf_token %}<button>Archivar proyecto</button></form><h2>Personas con acceso</h2>{% for access in accesses %}<form method="post" action="{% url 'project_access' project.pk %}">{% csrf_token %}<p>{{ access.membership.user.username }} · {{ access.get_role_display }}</p><input type="hidden" name="access_id" value="{{ access.pk }}"><button name="action" value="remove">Quitar acceso al proyecto</button></form>{% empty %}<p>No hay asignaciones individuales. Los administradores de organización ya tienen acceso.</p>{% endfor %}<form method="post" action="{% url 'project_access' project.pk %}">{% csrf_token %}{{ access_form.as_p }}<button>Asignar acceso</button></form>{% endif %}{% endblock %}
+{% extends 'base.html' %}
+{% block content %}<p>
+<a href="{% url 'organization' project.organization_id %}">{{ project.organization.name }}</a>
+</p>
+<h1>{{ project.name }}</h1>
+<p>{{ project.domain|default:'Dominio pendiente' }}</p>
+<p>El catálogo y las conexiones se incorporarán en las siguientes fases.</p>{% if manage %}<p>
+<a href="{% url 'project_edit' project.organization_id project.pk %}">Editar proyecto</a>
+</p>
+<form method="post" action="{% url 'project_state' project.pk 'archive' %}">{% csrf_token %}<button>Archivar proyecto</button>
+</form>
+<h2>Personas con acceso</h2>{% for access in accesses %}<form method="post" action="{% url 'project_access' project.pk %}">{% csrf_token %}<p>{{ access.membership.user.username }} · {{ access.get_role_display }}</p>
+<input type="hidden" name="access_id" value="{{ access.pk }}">
+<button name="action" value="remove">Quitar acceso al proyecto</button>
+</form>{% empty %}<p>No hay asignaciones individuales. Los administradores de organización ya tienen acceso.</p>{% endfor %}<form method="post" action="{% url 'project_access' project.pk %}">{% csrf_token %}{{ access_form.as_p }}<button>Asignar acceso</button>
+</form>{% endif %}
+{% endblock %}

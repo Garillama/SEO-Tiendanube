@@ -1,1 +1,20 @@
-{% extends 'base.html' %}{% block content %}<h1>Mis proyectos</h1><p>Tu información se organiza por organización y proyecto.</p><div class="grid">{% for project in projects %}<article class="card"><p>{{ project.organization.name }}</p><h2><a href="{% url 'project' project.pk %}">{{ project.name }}</a></h2><p>{{ project.domain|default:'Dominio pendiente' }}</p></article>{% empty %}<p>No tienes proyectos activos asignados.</p>{% endfor %}</div><h2>Organizaciones</h2><ul>{% for organization in organizations %}<li><a href="{% url 'organization' organization.pk %}">{{ organization.name }}</a></li>{% empty %}<li>No tienes organizaciones asignadas. Solicita acceso al operador.</li>{% endfor %}</ul>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head">
+<div>
+<p class="eyebrow">Tu espacio de trabajo</p>
+<h1>Mis <em>proyectos.</em>
+</h1>
+<p>Encuentra la tienda y el proyecto en los que quieres trabajar.</p>
+</div>
+</div>
+<form class="filters" method="get" action="{% url 'workspace' %}" hx-get="{% url 'workspace' %}" hx-target="#project-results" hx-push-url="true" hx-indicator="#filter-progress">
+  {{ filter_form.as_p }}<button>Filtrar proyectos</button>
+<span id="filter-progress" class="htmx-indicator" role="status">Filtrando…</span>
+</form>
+<div id="project-results" aria-live="polite">{% include 'workspace/project_results.html' %}</div>
+<section class="section">
+<h2>Organizaciones</h2>
+<div class="organization-links">{% for organization in organizations %}<a href="{% url 'organization' organization.pk %}">{{ organization.name }}</a>{% empty %}<p>No tienes organizaciones asignadas. Solicita acceso al operador.</p>{% endfor %}</div>
+</section>
+{% endblock %}

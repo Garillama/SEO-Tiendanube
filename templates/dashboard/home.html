@@ -1,27 +1,5 @@
-{% load static %}
-<!doctype html>
-<html lang="es-MX">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Codefy · SEO Tiendanube</title>
-  <link rel="stylesheet" href="{% static 'app.css' %}">
-</head>
-<body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header><div class="brand">CODEFY <span>SEO Tiendanube</span></div></header>
-  <main id="contenido">
-    <p class="eyebrow">Aplicación en desarrollo</p>
-    <h1>Un espacio para revisar el SEO de tus tiendas.</h1>
-    <p><a href="{% url 'workspace' %}">Entrar a mis proyectos</a></p><p class="intro">La base de la aplicación está preparada. Las conexiones, el catálogo y las auditorías se incorporarán por etapas, con resultados verificables.</p>
-    <div class="grid">
-      <section class="card"><span class="badge">Base disponible</span><h2>Entorno de trabajo</h2><p>Aplicación Django con configuración privada y dependencias propias del proyecto.</p></section>
-      <section class="card"><h2>Tiendas y catálogo</h2><p>La conexión con Tiendanube y Clustok se incorporará después de los usuarios y permisos.</p></section>
-      <section class="card"><h2>Auditorías y reportes</h2><p>El rastreo, el diagnóstico SEO y los reportes formarán parte de las siguientes etapas.</p></section>
-    </div>
-    <p class="note">Esta es la primera base de desarrollo. Todavía no consulta tiendas ni ejecuta auditorías.</p>
-  </main>
-  <footer>Codefy · SEO Tiendanube</footer>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero"><p class="eyebrow">Codefy · SEO Tiendanube</p><h1>El SEO de tus tiendas,<br><em>en un solo lugar.</em></h1><p class="intro">Organiza tu equipo y tus proyectos. Conecta cada tienda con un espacio de trabajo propio y revisa sus datos con claridad.</p><a class="button" href="{% url 'workspace' %}">Entrar a mis proyectos</a></section>
+<div class="grid section"><section class="card"><span class="badge">Disponible</span><h2>Equipo y proyectos</h2><p>Cuentas privadas, organizaciones y acceso por proyecto para trabajar con tu equipo.</p></section><section class="card"><span class="badge neutral">En preparación</span><h2>Tiendas y catálogo</h2><p>La conexión con Tiendanube y la consulta de productos se incorporan en las siguientes fases.</p></section><section class="card"><span class="badge neutral">Más adelante</span><h2>Auditorías y reportes</h2><p>Diagnósticos con evidencia y reportes que podrás compartir cuando esta etapa esté disponible.</p></section></div>
+{% endblock %}

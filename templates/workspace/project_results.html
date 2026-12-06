@@ -1,0 +1,19 @@
+{% if filter_form.errors %}<div class="notice" role="alert">Revisa los filtros: {{ filter_form.errors }}</div>{% endif %}
+<p class="result-count">{{ projects.paginator.count }} proyecto{{ projects.paginator.count|pluralize:'s' }} disponible{{ projects.paginator.count|pluralize:'s' }}</p>
+<div class="grid">
+{% for project in projects %}
+  <article class="card project-card">
+<p class="eyebrow">{{ project.organization.name }}</p>
+<h2>
+<a href="{% url 'project' project.pk %}">{{ project.name }}</a>
+</h2>
+<p>{{ project.domain|default:'Dominio pendiente' }}</p>
+<a class="text-link" href="{% url 'project' project.pk %}">Abrir proyecto <span aria-hidden="true">↗</span>
+</a>
+</article>
+{% empty %}<div class="empty">
+<h2>No hay proyectos para mostrar.</h2>
+<p>Prueba con otros filtros o solicita que te asignen un proyecto.</p>
+</div>{% endfor %}
+</div>
+{% if projects.has_other_pages %}<nav class="pagination" aria-label="Páginas de proyectos">{% if projects.has_previous %}<a href="?{{ search_query }}&amp;page={{ projects.previous_page_number }}" hx-get="?{{ search_query }}&amp;page={{ projects.previous_page_number }}" hx-target="#project-results" hx-push-url="true">Anterior</a>{% endif %}<span>Página {{ projects.number }} de {{ projects.paginator.num_pages }}</span>{% if projects.has_next %}<a href="?{{ search_query }}&amp;page={{ projects.next_page_number }}" hx-get="?{{ search_query }}&amp;page={{ projects.next_page_number }}" hx-target="#project-results" hx-push-url="true">Siguiente</a>{% endif %}</nav>{% endif %}

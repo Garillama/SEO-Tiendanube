@@ -28,7 +28,7 @@
 2. **Base del proyecto.** Completada para el prototipo SQLite: entorno, dependencias fijadas, secretos y arranque verificados. Incluye comandos reutilizables y prueba desde una copia limpia; ver [fase 2](fase-2/README.md). PostgreSQL corresponde a la fase 3.
 3. **PostgreSQL.** Completada en la instancia privada del proyecto: base, credenciales, migraciones, pruebas y restauración de comprobación. La instancia compartida del sistema se conserva; ver [fase 3](fase-3/README.md). SQLite sigue disponible como perfil explícito de prototipo.
 4. **Identidad y permisos.** Completada: usuarios, organizaciones, proyectos, roles e invitaciones; aislamiento comprobado con pruebas negativas. Ver [fase 4](fase-4/README.md).
-5. **Panel Codefy.** Navegación, tablas, formularios, estados vacíos y filtros; revisar teclado, móvil y errores.
+5. **Panel Codefy.** Completada la base de navegación, formularios y filtros con HTML y HTMX; comprobación de escritorio, móvil y funcionamiento sin JavaScript. Ver [fase 5](fase-5/README.md).
 6. **Clustok y Tiendanube.** Vincular, verificar y desconectar tiendas. El acceso al vault se limita a los operadores autorizados; nunca se expone el listado de tokens al navegador.
 7. **Catálogo SEO.** Productos y categorías paginados, campos localizados y comparación con el HTML publicado. La primera versión es de lectura.
 8. **Trabajos de auditoría.** Cola persistente, ejecución aparte, límites, progreso, cancelación y prevención de duplicados. Comenzar con una auditoría a la vez.

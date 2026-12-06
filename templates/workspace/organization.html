@@ -1,1 +1,31 @@
-{% extends 'base.html' %}{% block content %}<h1>{{ organization.name }}</h1>{% if manage %}<a href="{% url 'project_create' organization.pk %}">Crear proyecto</a>{% endif %}<h2>Proyectos activos</h2><ul>{% for project in projects %}<li><a href="{% url 'project' project.pk %}">{{ project.name }}</a></li>{% empty %}<li>No hay proyectos disponibles.</li>{% endfor %}</ul>{% if manage %}<h2>Archivados</h2>{% for project in archived_projects %}<article class="card"><h3>{{ project.name }}</h3><form method="post" action="{% url 'project_state' project.pk 'restore' %}">{% csrf_token %}<button>Restaurar</button></form><form method="post" action="{% url 'project_state' project.pk 'delete' %}">{% csrf_token %}<label><input type="checkbox" name="confirm" value="yes" required> Confirmo eliminar definitivamente este proyecto y sus conexiones.</label><button>Eliminar definitivamente</button></form></article>{% empty %}<p>No hay proyectos archivados.</p>{% endfor %}<h2>Equipo</h2>{% for member in members %}<article class="card"><h3>{{ member.user.username }}</h3><form method="post" action="{% url 'member_change' organization.pk member.pk %}">{% csrf_token %}<label for="role-{{ member.pk }}">Rol</label><select id="role-{{ member.pk }}" name="role"><option value="admin" {% if member.role == 'admin' %}selected{% endif %}>Administrador</option><option value="member" {% if member.role == 'member' %}selected{% endif %}>Miembro</option></select><button>Actualizar rol</button><button name="action" value="remove">Quitar acceso a la organización</button></form></article>{% endfor %}<h2>Invitar a una cuenta existente</h2><p>La persona recibirá acceso a la organización al aceptar el enlace con su cuenta. Después puedes asignarle proyectos.</p><form method="post" action="{% url 'invitation_issue' organization.pk %}">{% csrf_token %}{{ invitation_form.as_p }}<button>Crear enlace de invitación</button></form><h3>Invitaciones pendientes</h3>{% for invitation in invitations %}<form method="post" action="{% url 'invitation_revoke' organization.pk invitation.pk %}">{% csrf_token %}<p>{{ invitation.recipient.username }} · Vence {{ invitation.expires_at }}</p><button>Revocar invitación</button></form>{% empty %}<p>No hay invitaciones pendientes.</p>{% endfor %}{% endif %}{% endblock %}
+{% extends 'base.html' %}
+{% block content %}<h1>{{ organization.name }}</h1>{% if manage %}<a href="{% url 'project_create' organization.pk %}">Crear proyecto</a>{% endif %}<h2>Proyectos activos</h2>
+<ul>{% for project in projects %}<li>
+<a href="{% url 'project' project.pk %}">{{ project.name }}</a>
+</li>{% empty %}<li>No hay proyectos disponibles.</li>{% endfor %}</ul>{% if manage %}<h2>Archivados</h2>{% for project in archived_projects %}<article class="card">
+<h3>{{ project.name }}</h3>
+<form method="post" action="{% url 'project_state' project.pk 'restore' %}">{% csrf_token %}<button>Restaurar</button>
+</form>
+<form method="post" action="{% url 'project_state' project.pk 'delete' %}">{% csrf_token %}<label>
+<input type="checkbox" name="confirm" value="yes" required> Confirmo eliminar definitivamente este proyecto y sus conexiones.</label>
+<button>Eliminar definitivamente</button>
+</form>
+</article>{% empty %}<p>No hay proyectos archivados.</p>{% endfor %}<h2>Equipo</h2>{% for member in members %}<article class="card">
+<h3>{{ member.user.username }}</h3>
+<form method="post" action="{% url 'member_change' organization.pk member.pk %}">{% csrf_token %}<label for="role-{{ member.pk }}">Rol</label>
+<select id="role-{{ member.pk }}" name="role">
+<option value="admin" {% if member.role == 'admin' %}selected{% endif %}>Administrador</option>
+<option value="member" {% if member.role == 'member' %}selected{% endif %}>Miembro</option>
+</select>
+<button>Actualizar rol</button>
+<button name="action" value="remove">Quitar acceso a la organización</button>
+</form>
+</article>{% endfor %}<h2>Invitar a una cuenta existente</h2>
+<p>La persona recibirá acceso a la organización al aceptar el enlace con su cuenta. Después puedes asignarle proyectos.</p>
+<form method="post" action="{% url 'invitation_issue' organization.pk %}">{% csrf_token %}{{ invitation_form.as_p }}<button>Crear enlace de invitación</button>
+</form>
+<h3>Invitaciones pendientes</h3>{% for invitation in invitations %}<form method="post" action="{% url 'invitation_revoke' organization.pk invitation.pk %}">{% csrf_token %}<p>{{ invitation.recipient.username }} · Vence {{ invitation.expires_at }}</p>
+<button>Revocar invitación</button>
+</form>{% empty %}<p>No hay invitaciones pendientes.</p>{% endfor %}
+{% endif %}
+{% endblock %}

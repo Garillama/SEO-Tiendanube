@@ -1,1 +1,5 @@
-{% extends 'base.html' %}{% block content %}<h1>Invitación para {{ invitation.organization.name }}</h1><p>Acepta con la cuenta para la que se creó el enlace.</p><form method="post">{% csrf_token %}<button>Aceptar invitación</button></form>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}<h1>Invitación para {{ invitation.organization.name }}</h1>
+<p>Acepta con la cuenta para la que se creó el enlace.</p>
+<form method="post">{% csrf_token %}<button>Aceptar invitación</button>
+</form>{% endblock %}

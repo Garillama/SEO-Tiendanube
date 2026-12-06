@@ -1,4 +1,7 @@
 import hashlib
+from urllib.parse import urlencode
+from django.core.paginator import Paginator
+from django.utils.cache import patch_vary_headers
 
 from django.db import transaction
 from django.contrib import messages
@@ -11,14 +14,36 @@ from django.urls import reverse
 from django.views.decorators.http import require_http_methods, require_POST
 
 from .access import can_manage, operator, organization_for, organizations_for, project_for, projects_for
-from .forms import InvitationForm, MembershipForm, OrganizationForm, ProjectAccessForm, ProjectForm
+from .forms import InvitationForm, MembershipForm, OrganizationForm, ProjectAccessForm, ProjectForm, ProjectFilterForm
 from .models import Activity, Invitation, Membership, ProjectAccess
 from .services import accept_invitation, assign_project, change_member, issue_invitation
 
 
 @login_required
 def index(request):
-    return render(request, "workspace/index.html", {"organizations": organizations_for(request.user), "projects": projects_for(request.user).select_related("organization")})
+    organizations = organizations_for(request.user)
+    form = ProjectFilterForm(request.GET, organizations=organizations)
+    projects = projects_for(request.user).select_related("organization")
+    filters = {}
+    if form.is_valid():
+        query = form.cleaned_data["q"]
+        organization = form.cleaned_data["organization"]
+        if query:
+            projects = projects.filter(name__icontains=query)
+            filters["q"] = query
+        if organization:
+            projects = projects.filter(organization=organization)
+            filters["organization"] = str(organization.pk)
+    else:
+        projects = projects.none()
+    page = Paginator(projects, 24).get_page(request.GET.get("page"))
+    partial = request.headers.get("HX-Request") == "true" and request.headers.get("HX-History-Restore-Request") != "true"
+    response = render(request, "workspace/project_results.html" if partial else "workspace/index.html", {
+        "organizations": organizations, "projects": page, "filter_form": form,
+        "search_query": urlencode(filters),
+    })
+    patch_vary_headers(response, ["HX-Request", "HX-History-Restore-Request"])
+    return response
 
 
 @login_required
