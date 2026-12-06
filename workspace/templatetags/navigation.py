@@ -34,6 +34,7 @@ def app_navigation(context):
         ]})
         groups.append({'label': 'Herramientas', 'items': [
             item('Plantillas Tiendanube', 'theme_cli', 'terminal', args=args, active=('theme_snapshot',)),
+            item('Hallazgos y código', 'source_links', 'file', args=args, active=('source_review', 'source_prepare', 'code_proposal')),
             item('Contexto de marca', 'seo_context', 'globe', args=args),
             item('Muestras y conexiones', 'advanced', 'layers', args=args, active=('research_evidence',)),
             item('Asistente local', 'local_assistant', 'chat', args=args),

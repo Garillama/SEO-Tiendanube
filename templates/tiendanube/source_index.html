@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Hallazgos y código · {{ project.name }} · Codefy{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">De la evidencia al código</span><h1>Hallazgos y <em>código.</em></h1><p>Relaciona una auditoría guardada con una copia de la plantilla y prepara propuestas para revisar.</p></div></div>
+<section class="card section"><h2>Relacionar una auditoría</h2><p>Selecciona una auditoría con hallazgos y una descarga completa del mismo dominio. Las coincidencias son pistas de investigación: la página capturada y esta plantilla pueden corresponder a versiones diferentes.</p>
+{% if may_run %}<form method="post">{% csrf_token %}{{ form.as_p }}<button>Buscar archivos relacionados</button></form>{% else %}<p>Un administrador o colaborador del proyecto puede iniciar la relación.</p>{% endif %}
+<p><a href="{% url 'audit_jobs' project.pk %}">Ver auditorías</a> · <a href="{% url 'theme_cli' project.pk %}">Descargar una plantilla</a></p></section>
+<section class="section"><h2>Relaciones guardadas</h2>{% for row in reviews %}<article class="card section"><h3>{{ row.download.theme_name }} · {{ row.download.theme_id }}</h3><p>{{ row.job.created_at }} · {{ row.job.status_label }}</p><a href="{% url 'audit_job' project.pk row.job_id %}">Estado del trabajo</a>{% if row.summary.complete %}<p>{{ row.summary.findings_checked }} hallazgos revisados · {{ row.summary.matched_findings }} con archivos candidatos.</p><a class="button secondary" href="{% url 'source_review' project.pk row.job_id %}">Ver hallazgos y archivos</a>{% endif %}</article>{% empty %}<p>Todavía no hay relaciones preparadas.</p>{% endfor %}</section>
+<section class="section"><h2>Propuestas de código</h2>{% for row in proposals %}<article class="card section"><h3>{{ row.match.path }}</h3><p>{{ row.get_status_display }} · {{ row.created_at }}</p><a href="{% url 'code_proposal' project.pk row.pk %}">Comparar y revisar propuesta</a></article>{% empty %}<p>Abre un archivo candidato para preparar una propuesta.</p>{% endfor %}</section>
+{% endblock %}

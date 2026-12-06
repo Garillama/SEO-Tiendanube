@@ -13,7 +13,7 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
 - PostgreSQL 16.15 privado en `127.0.0.1:5433`, con usuario y base de pruebas exclusivos.
-- Migraciones y 287 pruebas aprobadas sobre PostgreSQL, más una medición opcional ejecutada por separado; copia y restauración temporal comprobadas.
+- Migraciones y 311 pruebas aprobadas en la última suite completa sobre PostgreSQL, más una medición opcional ejecutada por separado; copia y restauración temporal comprobadas.
 - Cuentas, organizaciones, proyectos, invitaciones y permisos aislados.
 - Panel Codefy con filtros progresivos y comprobaciones en escritorio y móvil.
 - Conexión cifrada con Tiendanube mediante Clustok y asignación de tiendas por organización.
@@ -128,6 +128,12 @@ Desde cada proyecto abre **Plantillas Tiendanube** para vincular una tienda
 autorizada en esta computadora, consultar plantillas y descargar copias de su
 código. Funciona independientemente de Clustok, utiliza la cola existente y no
 publica ni sincroniza cambios. Ver [uso, permisos y verificación](docs/tiendanube-cli.md).
+
+**Hallazgos y código** relaciona una auditoría guardada con los archivos de una
+copia, muestra candidatos con línea y contexto y permite redactar propuestas,
+comparar diferencias y registrar su revisión. Las coincidencias requieren
+investigación; revisar una propuesta no modifica ni publica una tienda. Ver
+[recorrido, límites y evidencia](docs/hallazgos-y-codigo.md).
 
 ## Auditar sitios sin Clustok
 

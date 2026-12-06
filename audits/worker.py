@@ -90,6 +90,10 @@ def check_job(job, deadline, stop):
         raise PermissionDenied
     actor = get_user_model().objects.get(pk=job.created_by_id)
     _, project = writable_project(actor, job.project_id)
+    if job.kind == AuditJob.Kind.SOURCE:
+        from tiendanube.source_services import check
+        check(job)
+        return actor
     if job.kind == AuditJob.Kind.THEME:
         from tiendanube.cli_services import check
         check(job)
@@ -148,6 +152,16 @@ def run_job(guard, job, *, stop=lambda: False):
     deadline = time.monotonic() + MAX_SECONDS
     positions = {"products": 1, "categories": 1}
     try:
+        if job.kind == AuditJob.Kind.SOURCE:
+            from tiendanube.source_services import run
+            from tiendanube.cli import CliError
+            from django.core.exceptions import ValidationError
+            try:
+                run(guard, job, deadline, stop)
+            except (CliError, ValidationError) as problem:
+                message = ' '.join(problem.messages) if isinstance(problem, ValidationError) else str(problem)
+                finish(guard, job.pk, AuditJob.Status.FAILED, message)
+            return
         if job.kind == AuditJob.Kind.THEME:
             from tiendanube.cli_services import run
             from tiendanube.cli import CliError

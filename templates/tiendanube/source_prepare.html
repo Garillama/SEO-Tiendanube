@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}Preparar propuesta · {{ project.name }} · Codefy{% endblock %}
+{% block content %}
+<p><a href="{% url 'source_review' project.pk match.review.job_id %}">Volver a los archivos candidatos</a></p><h1>Prepara una <em>corrección.</em></h1>
+<section class="card section"><h2>{{ match.finding.title }}</h2><p>{{ match.finding.diagnostic.record.url }}</p><p><strong>{{ match.path }}</strong> · Línea {{ match.line }}</p><p>{{ match.guidance }}</p><p class="notice">Confirma que este archivo participa en la página afectada. Guardar una propuesta conserva una comparación; no modifica el archivo ni publica la tienda.</p></section>
+{% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+{% if content != None %}<details class="card section"><summary>Consultar archivo original</summary><pre class="source-code" tabindex="0"><code>{{ content }}</code></pre></details><section class="card section"><h2>Código y explicación</h2><p>Edita el contenido propuesto y explica la corrección. El original se conserva para comparar los cambios.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Guardar propuesta y comparar</button></form></section>{% endif %}
+{% endblock %}

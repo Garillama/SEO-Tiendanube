@@ -2,7 +2,7 @@
 {% block title %}{{ job.get_kind_display }} · {{ project.name }} · Codefy{% endblock %}
 {% block content %}
 <p><a href="{% url 'audit_jobs' project.pk %}">{{ project.name }} / Trabajos</a></p>
-<h1>{% if job.kind == 'theme' %}Descarga de <em>tu plantilla.</em>{% elif job.kind == 'quality' %}Rendimiento y <em>calidad.</em>{% elif job.kind == 'analytics' %}Lectura de <em>Analytics.</em>{% elif job.kind == 'report' %}Reporte de <em>tus resultados.</em>{% elif job.kind == 'inspect' %}Inspección de <em>tu URL.</em>{% elif job.kind == 'search' %}Importación de <em>Search Console.</em>{% elif job.kind == 'crawl' %}Rastreo de <em>tu sitio.</em>{% elif job.kind == 'diagnosis' %}Diagnóstico de <em>tu evidencia.</em>{% else %}Lectura del <em>catálogo.</em>{% endif %}</h1>
+<h1>{% if job.kind == 'source' %}Hallazgos y <em>código.</em>{% elif job.kind == 'theme' %}Descarga de <em>tu plantilla.</em>{% elif job.kind == 'quality' %}Rendimiento y <em>calidad.</em>{% elif job.kind == 'analytics' %}Lectura de <em>Analytics.</em>{% elif job.kind == 'report' %}Reporte de <em>tus resultados.</em>{% elif job.kind == 'inspect' %}Inspección de <em>tu URL.</em>{% elif job.kind == 'search' %}Importación de <em>Search Console.</em>{% elif job.kind == 'crawl' %}Rastreo de <em>tu sitio.</em>{% elif job.kind == 'diagnosis' %}Diagnóstico de <em>tu evidencia.</em>{% else %}Lectura del <em>catálogo.</em>{% endif %}</h1>
 <p>Dominio de referencia: {{ job.domain }} · Creada {{ job.created_at }}.</p>
 {% include 'audits/status.html' %}
 {% if job.kind == 'quality' %}<p><a class="button" href="{% url 'quality_report' project.pk job.pk %}">Ver análisis de calidad web</a></p>{% endif %}
@@ -14,8 +14,9 @@
 {% if job.kind == 'search' %}<p><a class="button" href="{% url 'search_report' project.pk job.pk %}">Ver rendimiento guardado de Search Console</a></p>{% endif %}
 {% if can_run and not job.active and job.kind == 'crawl' %}<form method="post" action="{% url 'audit_diagnose_saved' project.pk job.pk %}">{% csrf_token %}<button>Diagnosticar capturas guardadas</button></form>{% endif %}
 <section class="section"><h2>Resultados guardados</h2>
+{% if job.kind == 'source' %}<p><a class="button secondary" href="{% url 'source_review' project.pk job.pk %}">Ver relación con archivos</a></p><p>Archivos candidatos de una copia local. Las coincidencias no demuestran la causa del hallazgo.</p>{% endif %}
 {% if job.kind == 'theme' %}<p><a class="button secondary" href="{% url 'theme_cli' project.pk %}">Ver plantillas y descargas</a></p>{% if job.theme_download.complete %}<p><a class="button" href="{% url 'theme_snapshot' project.pk job.pk %}">Explorar código descargado</a></p>{% endif %}<p>La descarga guarda una copia local; no modifica la tienda publicada.</p>{% endif %}
-{% if job.kind == 'theme' %}<p>{{ job.items_processed }} archivos de texto guardados.</p>{% elif job.kind == 'quality' %}<p>Una URL, un dispositivo y cuatro categorías de Lighthouse. Abre el análisis de calidad para consultar los resultados disponibles.</p>
+{% if job.kind == 'source' %}<p>{{ job.items_processed }} hallazgos procesados.</p>{% elif job.kind == 'theme' %}<p>{{ job.items_processed }} archivos de texto guardados.</p>{% elif job.kind == 'quality' %}<p>Una URL, un dispositivo y cuatro categorías de Lighthouse. Abre el análisis de calidad para consultar los resultados disponibles.</p>
 {% elif job.kind == 'diagnosis' %}<p>Este trabajo analiza capturas existentes, sin consultar la tienda.</p>{% if job.source_job_id %}<p><a href="{% url 'audit_job' project.pk job.source_job_id %}">Consultar rastreo de origen</a></p>{% endif %}
 {% elif job.kind == 'crawl' %}
 <p>Respuestas observadas durante esta ejecución, con fecha y procedencia. El recorrido puede ser parcial y no ejecuta JavaScript. Un bloqueo de robots no equivale a una desindexación.</p>

@@ -3,6 +3,7 @@
 {% block content %}
 <p><a href="{% url 'theme_cli' project.pk %}">Volver a plantillas de Tiendanube</a></p>
 <h1>Código de <em>{{ download.theme_name }}.</em></h1>
+<p>{% if download.complete %}<a class="button secondary" href="{% url 'source_links' project.pk %}?download={{ download.job_id }}">Relacionar esta copia con una auditoría</a>{% endif %}</p>
 <p>Plantilla {{ download.theme_id }} · Copia del {{ download.job.created_at }} · {{ download.job.status_label }}</p>
 {% if not download.complete %}<p class="notice">Esta descarga no tiene una copia completa disponible.</p>{% endif %}
 {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}

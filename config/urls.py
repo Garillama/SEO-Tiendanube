@@ -4,6 +4,7 @@ from django.contrib.auth import views as auth_views
 from workspace import views as workspace
 from tiendanube import views as stores
 from tiendanube import cli_views
+from tiendanube import source_views
 from audits import views as audits
 from searchconsole import views as search
 from reporting import views as reports
@@ -14,6 +15,10 @@ from quality import views as quality
 from dashboard import views
 
 urlpatterns = [
+    path('projects/<uuid:project_id>/source/', source_views.index, name='source_links'),
+    path('projects/<uuid:project_id>/source/reviews/<uuid:job_id>/', source_views.detail, name='source_review'),
+    path('projects/<uuid:project_id>/source/matches/<int:match_id>/proposal/', source_views.prepare, name='source_prepare'),
+    path('projects/<uuid:project_id>/source/proposals/<int:proposal_id>/', source_views.proposal, name='code_proposal'),
     path('projects/<uuid:project_id>/tiendanube-cli/', cli_views.index, name='theme_cli'),
     path('projects/<uuid:project_id>/tiendanube-cli/<uuid:job_id>/', cli_views.snapshot, name='theme_snapshot'),
     path('projects/<uuid:project_id>/quality/', quality.index, name='quality'),

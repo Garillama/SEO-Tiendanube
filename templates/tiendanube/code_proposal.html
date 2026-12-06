@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Revisión de propuesta · {{ project.name }} · Codefy{% endblock %}
+{% block content %}
+<p><a href="{% url 'source_links' project.pk %}">Hallazgos y código</a> · <a href="{% url 'source_review' project.pk proposal.match.review.job_id %}">Relación de origen</a></p><h1>Revisa la <em>propuesta.</em></h1>
+<section class="card section"><h2>{{ proposal.match.path }}</h2><p>{{ proposal.match.finding.title }}</p><p>{{ proposal.match.finding.diagnostic.record.url }}</p><span class="badge neutral">{{ proposal.get_status_display }}</span><p>{{ proposal.explanation }}</p><p>Creada {{ proposal.created_at }}{% if proposal.created_by %} por {{ proposal.created_by.username }}{% endif %}.</p>{% if proposal.reviewed_at %}<p>Revisada {{ proposal.reviewed_at }}{% if proposal.reviewed_by %} por {{ proposal.reviewed_by.username }}{% endif %}.</p>{% endif %}<p class="notice">Esta revisión no aplica cambios ni certifica la corrección SEO. La plantilla, el renderizado y el resultado publicado requieren una comprobación posterior.</p></section>
+{% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+<section class="card section"><h2>Antes y después</h2><p>Las líneas con «−» se retiran y las líneas con «+» se proponen.</p><pre class="source-code" tabindex="0"><code>{{ patch }}</code></pre></section>
+{% if may_run %}<section class="card section"><h2>Decisión sobre esta versión</h2>{% if proposal.status == 'review' %}<form method="post">{% csrf_token %}{{ revision }}<button name="action" value="approve">Marcar esta versión como revisada</button></form>{% endif %}<form method="post" class="section">{% csrf_token %}{{ revision }}<button class="quiet" name="action" value="reject">Descartar propuesta</button></form></section>
+<details class="card section"><summary>Editar la propuesta y solicitar una nueva revisión</summary><form method="post">{% csrf_token %}{{ revision }}{{ form.as_p }}<button name="action" value="save">Guardar nueva versión</button></form><p>Modificar el contenido o la explicación retira la revisión anterior.</p></details>{% endif %}
+{% endblock %}

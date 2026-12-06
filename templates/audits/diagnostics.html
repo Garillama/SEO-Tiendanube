@@ -4,6 +4,7 @@
 <p><a href="{% url 'audit_job' project.pk job.pk %}">{{ project.name }} / {{ job.get_kind_display }}</a></p>
 <h1>Lo que muestra <em>tu sitio.</em></h1>
 <p><a href="{% url 'audit_diagnostics' project.pk job.pk %}">Actualizar diagnóstico</a></p>
+<p><a class="button secondary" href="{% url 'source_links' project.pk %}?audit={{ job.pk }}">Relacionar hallazgos con la plantilla</a></p>
 <p>Hallazgos sobre las capturas de esta ejecución. Las prioridades ayudan a ordenar la revisión; no son una puntuación ni una predicción de posiciones.</p>
 {% if job.active or not report.complete %}<p class="notice">El diagnóstico está en preparación o quedó incompleto. Los resultados disponibles son parciales.</p>{% elif job.status != 'succeeded' or report.partial_extractions %}<p class="notice">Se procesó una muestra limitada o parcialmente extraída. Estos resultados no representan todo el sitio.</p>{% else %}<p class="notice">Se terminó de analizar la muestra capturada. No confirma la indexación ni incluye el contenido generado por JavaScript.</p>{% endif %}
 {% if report.version %}<p>Reglas: {{ report.version }} · {{ report.records }} recursos procesados · {{ report.html_pages }} páginas HTML analizadas.</p>{% endif %}

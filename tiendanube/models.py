@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 
@@ -50,3 +51,43 @@ class ThemeDownload(models.Model):
     theme_name = models.CharField(max_length=200)
     manifest = models.JSONField(default=list)
     complete = models.BooleanField(default=False)
+
+
+class SourceReview(models.Model):
+    job = models.OneToOneField("audits.AuditJob", on_delete=models.CASCADE, related_name="source_review")
+    download = models.ForeignKey(ThemeDownload, on_delete=models.CASCADE, related_name="source_reviews")
+    input_hash = models.CharField(max_length=64)
+    summary = models.JSONField(default=dict)
+
+
+class SourceMatch(models.Model):
+    review = models.ForeignKey(SourceReview, on_delete=models.CASCADE, related_name="matches")
+    finding = models.ForeignKey("audits.Finding", on_delete=models.CASCADE)
+    path = models.CharField(max_length=1024)
+    line = models.PositiveIntegerField()
+    file_hash = models.CharField(max_length=64)
+    finding_hash = models.CharField(max_length=64)
+    snippet = models.TextField()
+    reason = models.CharField(max_length=400)
+    guidance = models.TextField()
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=['review', 'finding', 'path'], name='source_match_unique_file')]
+
+
+class CodeProposal(models.Model):
+    class Status(models.TextChoices):
+        REVIEW = 'review', 'Por revisar'
+        APPROVED = 'approved', 'Revisada'
+        REJECTED = 'rejected', 'Descartada'
+
+    match = models.ForeignKey(SourceMatch, on_delete=models.CASCADE, related_name='proposals')
+    original = models.TextField()
+    proposed = models.TextField()
+    explanation = models.TextField()
+    revision_hash = models.CharField(max_length=64)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.REVIEW)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name='+')
+    reviewed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name='+')
+    created_at = models.DateTimeField(auto_now_add=True)
+    reviewed_at = models.DateTimeField(null=True)

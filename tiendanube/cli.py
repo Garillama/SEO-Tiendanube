@@ -135,6 +135,7 @@ def themes(alias):
 def visible_file(relative):
     path = Path(relative)
     return (not path.is_absolute() and bool(path.parts)
+            and all(ord(char) >= 32 and ord(char) != 127 for char in relative)
             and all(not part.startswith('.') for part in path.parts)
             and path.suffix.lower() in TEXT_EXTENSIONS
             and path.name.lower() not in {'credentials.json', 'secrets.json'})
