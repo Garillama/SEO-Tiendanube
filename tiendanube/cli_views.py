@@ -23,12 +23,15 @@ def index(request, project_id):
     may_run = can_run(request.user, project)
     cli_version = None
     try:
-        cli_version = cli.version()
         if request.method == 'POST':
             action = request.POST.get('action')
             if action in {'stores', 'connect', 'disconnect'} and not operator(request.user):
                 raise PermissionDenied
-            if action == 'stores':
+            if action == 'check':
+                if not may_run:
+                    raise PermissionDenied
+                cli_version = cli.version()
+            elif action == 'stores':
                 available_stores = cli_services.matching_stores(project)
             elif action == 'connect':
                 cli_services.connect(request.user, project.pk, request.POST.get('alias', ''))
@@ -59,7 +62,7 @@ def index(request, project_id):
         'project': project, 'cli_version': cli_version, 'connection': connection,
         'available_stores': available_stores, 'themes': themes, 'error': error,
         'is_operator': operator(request.user), 'may_run': may_run,
-        'downloads': ThemeDownload.objects.filter(job__project=project).select_related('job').order_by('-job__created_at')[:30],
+        'downloads': ThemeDownload.objects.filter(job__project=project).defer('manifest').select_related('job').order_by('-job__created_at')[:30],
     })
 
 

@@ -206,3 +206,31 @@ class ThemeCliTests(TestCase):
         self.connect()
         self.assertContains(self.client.post(url, {'action': 'themes'}), 'Plantilla original')
         self.assertContains(self.client.get(reverse('project', args=[self.project.pk])), 'Conectar CLI y explorar plantillas')
+
+    def test_opening_page_never_starts_cli_even_if_unavailable(self):
+        self.client.force_login(self.operator)
+        with patch('tiendanube.cli.version', side_effect=cli.CliError('CLI unavailable')) as version, patch('tiendanube.cli.invoke') as invoke:
+            response = self.client.get(reverse('theme_cli', args=[self.project.pk]))
+        self.assertContains(response, 'Comprobar instalación del CLI')
+        version.assert_not_called()
+        invoke.assert_not_called()
+
+    def test_version_check_is_explicit_and_requires_permission(self):
+        url = reverse('theme_cli', args=[self.project.pk])
+        self.client.force_login(self.admin)
+        with patch('tiendanube.cli.version', return_value='3.1.0') as version:
+            self.assertContains(self.client.post(url, {'action': 'check'}), 'CLI 3.1.0 disponible')
+            version.assert_called_once()
+        self.client.force_login(self.viewer)
+        with patch('tiendanube.cli.version') as version:
+            self.assertEqual(self.client.post(url, {'action': 'check'}).status_code, 403)
+            version.assert_not_called()
+
+    def test_disconnect_does_not_require_a_working_cli(self):
+        self.connect()
+        self.client.force_login(self.operator)
+        with patch('tiendanube.cli.version', side_effect=cli.CliError('CLI unavailable')) as version:
+            response = self.client.post(reverse('theme_cli', args=[self.project.pk]), {'action': 'disconnect'})
+            version.assert_not_called()
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(CliConnection.objects.filter(project=self.project).exists())

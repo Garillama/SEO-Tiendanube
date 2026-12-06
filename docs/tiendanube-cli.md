@@ -86,6 +86,22 @@ ubicación habitual de esta computadora.
 
 ## Referencias
 
+### Apertura de la pantalla
+
+Corrección del 6 de diciembre de 2026: abrir la pantalla no inicia procesos del
+CLI. La instalación se consulta con **Comprobar instalación del CLI**, y las
+operaciones de tiendas y plantillas realizan sus verificaciones al solicitarlas.
+El historial tampoco carga los inventarios de archivos; estos se consultan al
+abrir una copia.
+
+Medición HTTP autenticada en el servidor local: antes, apertura de 1,854 s, con
+1,657 s dedicados a `--version`. Después, seis aperturas entre 0,040 y 0,323 s
+(primera apertura tras recargar: 0,323 s; repeticiones: 0,040–0,051 s). Estas
+mediciones corresponden a la respuesta HTML local, no a una prueba Lighthouse.
+Se aprobaron 25 pruebas de los módulos de CLI y panel, incluidas regresiones que
+impiden iniciar el CLI durante un GET, exigen permisos para la comprobación
+explícita y permiten desvincular aunque el ejecutable no esté disponible.
+
 Documentación consultada mediante Context7 el 6 de diciembre de 2026:
 
 - [Primeros pasos del CLI](https://tiendanube.dev/es-AR/themes/developer-tools/cli/getting-started).

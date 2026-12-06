@@ -5,6 +5,7 @@
 {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
 <section class="card section"><h2>Conectar mediante CLI</h2>
 {% if cli_version %}<p>CLI {{ cli_version }} disponible.</p>{% endif %}
+{% if may_run %}<form method="post">{% csrf_token %}<button class="quiet" name="action" value="check">Comprobar instalación del CLI</button></form>{% endif %}
 {% if connection %}<p><strong>{{ connection.alias }}</strong> · Tienda {{ connection.store_id }} · {{ connection.checked_domain }}</p><p>Este vínculo es independiente de Clustok. Cada descarga crea una copia nueva para consultar el código.</p>
 {% if may_run %}<form method="post">{% csrf_token %}<button name="action" value="themes">Consultar plantillas de esta tienda</button></form>{% endif %}
 {% if is_operator %}<form method="post" class="section">{% csrf_token %}<button class="quiet" name="action" value="disconnect">Desvincular del proyecto</button></form>{% endif %}
