@@ -4,6 +4,8 @@ Aplicación de Codefy para conectar tiendas Tiendanube, revisar su SEO y generar
 
 La base utiliza Python y Django 5.2 LTS. El desarrollo se organiza en [el plan de implementación](docs/PLAN.md), con una interfaz prevista en HTML, CSS y HTMX, PostgreSQL y un proceso separado para las auditorías.
 
+El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus criterios de aceptación y las dependencias que se incorporarán por etapa.
+
 ## Estado actual
 
 - Entorno Python exclusivo y dependencias fijadas en `uv.lock`.

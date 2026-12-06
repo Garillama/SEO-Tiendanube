@@ -1,0 +1,745 @@
+{
+  "captured_at_utc": "2026-12-06T06:08:34.478132+00:00",
+  "reference_repository": "https://github.com/Codefy-com-mx/open-seo",
+  "base_commit": "67c22388ece0ed8a7cdc0ea99120875263459a53",
+  "package_version": "0.1.34",
+  "inspection": "lectura estática del árbol de trabajo con cambios locales; sin ejecutar proveedores",
+  "coverage_boundary": "módulos de negocio, rutas privadas, funciones de servidor y registros MCP estáticos; no es una auditoría completa de la web promocional ni de todas las ramas de ejecución",
+  "business_modules": [
+    "activation",
+    "ai-search",
+    "ai-visibility",
+    "audit",
+    "backlinks",
+    "dashboard",
+    "domain",
+    "embeds",
+    "every-app-transfer",
+    "ga4",
+    "google",
+    "gsc",
+    "indexnow",
+    "keywords",
+    "local-seo",
+    "project-context",
+    "projects",
+    "rank-tracking",
+    "reports",
+    "sam",
+    "tiendanube"
+  ],
+  "module_decisions": {
+    "activation": [
+      "F03"
+    ],
+    "ai-search": [
+      "F23",
+      "F24"
+    ],
+    "ai-visibility": [
+      "F23"
+    ],
+    "audit": [
+      "F08",
+      "F09",
+      "F10",
+      "F11",
+      "F12",
+      "F28"
+    ],
+    "backlinks": [
+      "F20"
+    ],
+    "dashboard": [
+      "F03"
+    ],
+    "domain": [
+      "F19"
+    ],
+    "embeds": [
+      "F16"
+    ],
+    "every-app-transfer": [
+      "rediseño de infraestructura; fuera de la primera entrega, ver ALCANCE.md"
+    ],
+    "ga4": [
+      "F14"
+    ],
+    "google": [
+      "F04",
+      "F13",
+      "F14"
+    ],
+    "gsc": [
+      "F13"
+    ],
+    "indexnow": [
+      "F27"
+    ],
+    "keywords": [
+      "F17",
+      "F18",
+      "F28"
+    ],
+    "local-seo": [
+      "F22"
+    ],
+    "project-context": [
+      "F07"
+    ],
+    "projects": [
+      "F01",
+      "F02",
+      "F26"
+    ],
+    "rank-tracking": [
+      "F21"
+    ],
+    "reports": [
+      "F15",
+      "F16",
+      "F26"
+    ],
+    "sam": [
+      "F25"
+    ],
+    "tiendanube": [
+      "F05",
+      "F06"
+    ]
+  },
+  "private_route_files": [
+    "src/routes/_app/ai.tsx",
+    "src/routes/_app/billing.tsx",
+    "src/routes/_app/billing_.fix-payment.tsx",
+    "src/routes/_app/help/dataforseo-api-key.tsx",
+    "src/routes/_app/help/openrouter-api-key.tsx",
+    "src/routes/_app/index.tsx",
+    "src/routes/_app/p/$projectId/ai-visibility.tsx",
+    "src/routes/_app/p/$projectId/ai-visibility/index.tsx",
+    "src/routes/_app/p/$projectId/ai-visibility/prompts/$promptId.tsx",
+    "src/routes/_app/p/$projectId/ai-visibility/research.tsx",
+    "src/routes/_app/p/$projectId/audit/index.tsx",
+    "src/routes/_app/p/$projectId/audit/issues/$resultId.tsx",
+    "src/routes/_app/p/$projectId/backlinks.tsx",
+    "src/routes/_app/p/$projectId/brand-lookup.tsx",
+    "src/routes/_app/p/$projectId/context.tsx",
+    "src/routes/_app/p/$projectId/domain.tsx",
+    "src/routes/_app/p/$projectId/index.tsx",
+    "src/routes/_app/p/$projectId/keywords.tsx",
+    "src/routes/_app/p/$projectId/local-seo.tsx",
+    "src/routes/_app/p/$projectId/local-seo/$trackerId.tsx",
+    "src/routes/_app/p/$projectId/local-seo/index.tsx",
+    "src/routes/_app/p/$projectId/prompt-explorer.tsx",
+    "src/routes/_app/p/$projectId/rank-tracking.tsx",
+    "src/routes/_app/p/$projectId/rank-tracking/$configId.tsx",
+    "src/routes/_app/p/$projectId/rank-tracking/index.tsx",
+    "src/routes/_app/p/$projectId/reports/$reportId.tsx",
+    "src/routes/_app/p/$projectId/reports/index.tsx",
+    "src/routes/_app/p/$projectId/reports/templates.tsx",
+    "src/routes/_app/p/$projectId/route.tsx",
+    "src/routes/_app/p/$projectId/sam.tsx",
+    "src/routes/_app/p/$projectId/saved.tsx",
+    "src/routes/_app/p/$projectId/search-performance.tsx",
+    "src/routes/_app/p/$projectId/settings.tsx",
+    "src/routes/_app/p/$projectId/settings/context.tsx",
+    "src/routes/_app/p/$projectId/settings/index.tsx",
+    "src/routes/_app/p/$projectId/settings/integrations.tsx",
+    "src/routes/_app/projects.tsx",
+    "src/routes/_app/route.tsx",
+    "src/routes/_app/settings.tsx",
+    "src/routes/_app/settings/index.tsx",
+    "src/routes/_app/settings/organization.tsx",
+    "src/routes/_app/support.tsx"
+  ],
+  "server_function_files": [
+    "src/serverFunctions/account-deletion.ts",
+    "src/serverFunctions/ai-search.ts",
+    "src/serverFunctions/ai-visibility.ts",
+    "src/serverFunctions/audit.ts",
+    "src/serverFunctions/backlinks.ts",
+    "src/serverFunctions/billing.ts",
+    "src/serverFunctions/config.ts",
+    "src/serverFunctions/crawlerAccess.ts",
+    "src/serverFunctions/dashboard.ts",
+    "src/serverFunctions/distance-unit.ts",
+    "src/serverFunctions/domain.ts",
+    "src/serverFunctions/embeds.ts",
+    "src/serverFunctions/everyApp.ts",
+    "src/serverFunctions/everyAppTransfer.ts",
+    "src/serverFunctions/ga4.ts",
+    "src/serverFunctions/google-maps.ts",
+    "src/serverFunctions/googleAccounts.ts",
+    "src/serverFunctions/gsc.ts",
+    "src/serverFunctions/indexnow.ts",
+    "src/serverFunctions/keywords.ts",
+    "src/serverFunctions/lighthouse.ts",
+    "src/serverFunctions/local-seo.ts",
+    "src/serverFunctions/mcp-connections.ts",
+    "src/serverFunctions/middleware.ts",
+    "src/serverFunctions/onboarding.ts",
+    "src/serverFunctions/organization.ts",
+    "src/serverFunctions/product-updates.ts",
+    "src/serverFunctions/projectContext.ts",
+    "src/serverFunctions/projectWebsite.ts",
+    "src/serverFunctions/projects.ts",
+    "src/serverFunctions/rank-tracking.ts",
+    "src/serverFunctions/reportTemplates.ts",
+    "src/serverFunctions/reports.ts",
+    "src/serverFunctions/sam.ts",
+    "src/serverFunctions/samAccess.ts",
+    "src/serverFunctions/searchPerformance.ts",
+    "src/serverFunctions/serp-locations.ts",
+    "src/serverFunctions/stripe-projects.ts",
+    "src/serverFunctions/terms.ts",
+    "src/serverFunctions/tiendanube.ts",
+    "src/serverFunctions/workspace.ts"
+  ],
+  "static_mcp_registrations": [
+    "whoamiTool",
+    "listProjectsTool",
+    "createProjectTool",
+    "researchProjectWebsiteTool",
+    "saveProjectWebsiteSetupTool",
+    "getProjectContextTool",
+    "updateProjectContextTool",
+    "listSavedKeywordsTool",
+    "removeSavedKeywordsTool",
+    "getSuggestedKeywordsTool",
+    "researchKeywordsTool",
+    "saveKeywordsTool",
+    "getDomainOverviewTool",
+    "getDomainKeywordSuggestionsTool",
+    "getBacklinksOverviewTool",
+    "getBacklinksProfileTool",
+    "getSerpResultsTool",
+    "searchSerpLocationsTool",
+    "getAiVisibilityTrackerTool",
+    "explorePromptTool",
+    "generateAiVisibilityPromptsTool",
+    "researchAiVisibilityPromptsTool",
+    "completeAiResearchSetupTool",
+    "updateAiResearchKeywordsTool",
+    "saveAiVisibilityTrackerTool",
+    "estimateAiVisibilityCostTool",
+    "setAiVisibilityScheduleTool",
+    "runAiVisibilityCheckTool",
+    "getAiVisibilityRunTool",
+    "getAiVisibilityResultsTool",
+    "getAiVisibilityAnswerTool",
+    "getAiVisibilitySourcesTool",
+    "getAiVisibilityTrendTool",
+    "exportAiVisibilityDataTool",
+    "createRankTrackerTool",
+    "getRankTrackerTool",
+    "getRankHistoryTool",
+    "addRankTrackingKeywordsTool",
+    "removeRankTrackingKeywordsTool",
+    "pinRankTrackingKeywordsTool",
+    "estimateRankTrackerCostTool",
+    "runRankTrackerTool",
+    "getRankedKeywordsTool",
+    "findSerpCompetitorsTool",
+    "searchLocalBusinessesTool",
+    "getLocalSerpResultsTool",
+    "getGoogleBusinessQuestionsTool",
+    "getBusinessProfileTool",
+    "getBusinessReviewsTool",
+    "getBusinessUpdatesTool",
+    "listBusinessCategoriesTool",
+    "getLocalRankGridTool",
+    "getKeywordMetricsTool",
+    "listSearchConsoleSitesTool",
+    "setSearchConsoleSiteTool",
+    "getSearchConsolePerformanceTool",
+    "inspectUrlsTool",
+    "submitIndexNowUrlsTool",
+    "listGoogleAnalyticsPropertiesTool",
+    "setGoogleAnalyticsPropertyTool",
+    "getGoogleAnalyticsOrganicLandingPagesTool",
+    "getGoogleAnalyticsPagePerformanceTool",
+    "getGoogleAnalyticsKeyEventsTool",
+    "getSearchOpportunitiesTool",
+    "getGoogleAnalyticsOrganicOverviewTool",
+    "getGoogleAnalyticsTrafficAcquisitionTool",
+    "getGoogleAnalyticsMeasurementHealthTool",
+    "getGoogleAnalyticsEcommercePerformanceTool",
+    "getGoogleAnalyticsSiteSearchTool",
+    "getGoogleAnalyticsAudienceBreakdownTool",
+    "runSiteAuditTool",
+    "listSiteAuditsTool",
+    "deleteSiteAuditTool",
+    "getAuditStatusTool",
+    "getAuditIssuesTool",
+    "getAuditPagesTool",
+    "getAuditLighthouseTool",
+    "getReportFormatTool",
+    "saveReportTool",
+    "listReportsTool",
+    "getReportTool",
+    "setReportSharingTool",
+    "deleteReportTool",
+    "listReportTemplatesTool",
+    "saveReportTemplateTool",
+    "deleteReportTemplateTool"
+  ],
+  "counts": {
+    "business_modules": 21,
+    "private_route_files": 42,
+    "server_function_files": 41,
+    "static_mcp_registrations": 86,
+    "capabilities": 28
+  },
+  "evidence_files": [
+    {
+      "path": "LICENSE",
+      "sha256": "c23e0aa0cdc924726993ffc8eb96e5283a7e8aaa7e068f1200277eb6df0f0f06",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "package.json",
+      "sha256": "5aecc8d0cdc7f600120474b32e87dea65afee139cb9e4cd2c6236a756ca0a507",
+      "in_base_commit": true,
+      "differs_from_base": true
+    },
+    {
+      "path": "src/client/features/integrations/TiendanubeConnection.tsx",
+      "sha256": "bab60542427b03ee5d8d76c8ee96148a9726282563177a40fd7f6ff61b86068e",
+      "in_base_commit": false,
+      "differs_from_base": true
+    },
+    {
+      "path": "src/client/navigation/items.ts",
+      "sha256": "ffecd6833493aa5ed0290bddbefa4b160fffa761373d094954ac11ecfa72dab0",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/routes/_app/p/$projectId/brand-lookup.tsx",
+      "sha256": "e900313a63381097c25802ab3f40b195d62c4e97a41012e500dfc20648ab42a2",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/routes/_app/p/$projectId/settings/integrations.tsx",
+      "sha256": "a5af1dc3b528cedd00a2fc681d920896ddd8ffeb9732942230f345ee74b0174a",
+      "in_base_commit": true,
+      "differs_from_base": true
+    },
+    {
+      "path": "src/server/billing/subscription.ts",
+      "sha256": "0eaf75424c91b2e254e35e515f9ea06ddfff4af5ff72f71fd01a950efe621b5e",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/ai-search/services/brandLookup.ts",
+      "sha256": "9e214eadc1fabb5a3d3a619bf17dddc0af2e25a970474acda3a5427eb2704346",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/audit/services/AuditResultsService.ts",
+      "sha256": "1fdf6eb57295b302a6f6ca9337ae96d05d624b06b9463f7fb8dd89fd5fb10e3b",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/audit/services/AuditService.ts",
+      "sha256": "f55b542a27e9fcf445055ce012b5de8e921bf504289ecdd378550896a1028ac9",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/embeds/EmbedService.ts",
+      "sha256": "ca2de17dd0b042f407eeff8b381863aac1b86ebcf0850d0e698cdb79c701041d",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/ga4/services/SearchOpportunityService.ts",
+      "sha256": "6dba3c0650679705d13ca2cd0ff6decf929dce74ee5577f0a5d67c7c9f74b777",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/google/GoogleAccountService.ts",
+      "sha256": "7f8178498ff7fdb28f111c53bd1ac1b811ef5bbe8258814c7096389b8956d7aa",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/indexnow/services/IndexNowService.ts",
+      "sha256": "eed7ab48de0396e591179236cc305de8a4bbefcd77988eb4d3096138796a4865",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/projects/services/ProjectService.ts",
+      "sha256": "25b96d67efc18546ccd06714a15e83a875954d3ffec26c4d07e580e19fcb4c7b",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/reports/shareAccess.ts",
+      "sha256": "4d023cd9a2b44259c0025b9b1e20269e89522a1bd1ed85f1dda2e3bc2dc3bcd8",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/sam/SamChatAgent.ts",
+      "sha256": "44500bb56850f664561c55f7665c547119bc21304c6297c85c3700435ba104df",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/features/tiendanube/ClustokClient.ts",
+      "sha256": "82cdc2713e002f6b2853aa3190538228e624c3b6d23f2f226c8b0ad833b0d1bd",
+      "in_base_commit": false,
+      "differs_from_base": true
+    },
+    {
+      "path": "src/server/features/tiendanube/TiendanubeClient.ts",
+      "sha256": "32dcf9ca7e4a845a70e197bd2d668a3c9717b93019a6f567ae00bdd89a268d34",
+      "in_base_commit": false,
+      "differs_from_base": true
+    },
+    {
+      "path": "src/server/features/tiendanube/TiendanubeService.ts",
+      "sha256": "836728ac135347fae251bc17706b3ea01ad4b92f58411c649daf1bde5f466f22",
+      "in_base_commit": false,
+      "differs_from_base": true
+    },
+    {
+      "path": "src/server/lib/audit/lighthouse.ts",
+      "sha256": "0cc079f9090c83f351bb175ccf46a90e9433448d88443ea69e4f1def4aadf040",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/lib/audit/page-analyzer.ts",
+      "sha256": "b1340a86e744dac33e8bc90f6333b2a86d08e26688621ba5e255ef89188c4981",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/lib/audit/rendered-page.ts",
+      "sha256": "9420ba7fd7b02479f32789fd013e392be575bf4d5406699124d8e935ebd5d3ed",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/lib/audit/types.ts",
+      "sha256": "34f377a4a3d6f0c74736e4f9ceb1da8bdbca5bf352a725f401e1545ee49c6f96",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/lib/dataforseo/client.ts",
+      "sha256": "6cde3b2c3ad48ee6b83a44826c7c8fa7f020ba1bab2f223d2022f36398181bd7",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/lib/dataforseo/treg.ts",
+      "sha256": "e44d5ab6cd09c922afb6cb418920b487b2ff79bf7f9c8c34966dd6a4e6e42c0c",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/lib/openrouter.ts",
+      "sha256": "47567f9c2b3fce3322ed5f4729f502efa32535ac6cc23d32a00a5202f3b66ca2",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/project-auth.ts",
+      "sha256": "a43cdc163013fb68a5e7520bb872313575b661781733265e1fd9a92032458ffb",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/server.ts",
+      "sha256": "1b364b9cfa0e925a72f3ab1a87320fb281d57e6f89344665279f1501f1f510a2",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/ai-visibility-tools.ts",
+      "sha256": "fee367261686d166019fa20425c2f10a7802e1731c8fbbaf5158aca89b4b4ad7",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/dataforseo-research-tools.ts",
+      "sha256": "b445e780f29132cc099719ad8fad73bd2bdf506b035fff3f8439763c61d5a12d",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/estimate-rank-tracker-cost.ts",
+      "sha256": "137bc33316b16468cf7ac28dea193fc787ea32c95d2f77a96640d69b0b5d510f",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/get-backlinks-profile.ts",
+      "sha256": "8e435c19ec59750d2edb8baaa31f0457d0c39ffccdb748e3452cbfa6fd0955fc",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/get-serp-results.ts",
+      "sha256": "abdc1725593990ba1a24c486a7f11edeeeab0f6cf0305887b12a1ea054e5a260",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/google-analytics-tools.ts",
+      "sha256": "56c6f187cd2f9921e9548adb3452dce00b96df1c25def796b774c01f01d0491c",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/list-saved-keywords.ts",
+      "sha256": "597daf34f5a626225e95f2e98a91fa7ab2999ad68cf0025344d46284da9f2b11",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/local-seo-tools.ts",
+      "sha256": "dbc25ff6d59b5f9a248d8ecc821cd17961461cd35ec3291b30f2f2ed9aeaf0ef",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/project-context.ts",
+      "sha256": "805d4141e92fa3469c67dfd028b732447b9605ad56092a1ba91b219c308aa87e",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/report-template-tools.ts",
+      "sha256": "a1a28fe34c72438dcd984333fcbd9ca658a32c371df036b0208878736bdc3eb0",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/report-tools.ts",
+      "sha256": "be6187ba1c37dfcd4f3537c2a20ead800b6c10c6cf4704a608a894e7bbe78ecf",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/research-keywords.ts",
+      "sha256": "645e95b4a5b38f34669b55f838192d1ffe1e5a2450cc05bb78d77d7b1d045564",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/mcp/tools/search-console-tools.ts",
+      "sha256": "e717cad7f9fdac5ea9047fec9fa1c0588ad5e22d1526774dc64a89de4134acf9",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/server/workflows/SiteAuditWorkflow.ts",
+      "sha256": "c7b99d4f5c44203031fdecc28b78cdae45f2e6e52a25d42f3c320a1af20aa6c9",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/account-deletion.ts",
+      "sha256": "389c5c8f253b819399c322a0d98859118123bc30cb400b45dcf8888d4b7f2f6b",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/ai-search.ts",
+      "sha256": "7aaee94850104c635360006ddd8f503e664baa87ed76f9ae77e0b58a03221ede",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/ai-visibility.ts",
+      "sha256": "31c13129e943f818ac33749f65603fa3454397a639d229e63e30e1dcf954b1c3",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/audit.ts",
+      "sha256": "1ab151b846ca4ca6cce856bfb8ebebf55b240cc5713b093bd4ad8a3a04a265ff",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/backlinks.ts",
+      "sha256": "96dbf84ded3b6a250784e56200640be919bfc7c55823108909b1fb88d29beb33",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/billing.ts",
+      "sha256": "f679b1dbfd24931f726f1cabe4da4588f23b7edfa32da50e799eab50e54a5716",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/config.ts",
+      "sha256": "4a5ae01c80a62504d9ec55a5a11f2dcbb392501ae1315e9380afbeace017886e",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/dashboard.ts",
+      "sha256": "7c9685582b6bfc9fd18c5a04bc3ec4acf4ce06db16b557c8fd20c29316ab527a",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/domain.ts",
+      "sha256": "76c61a676954e4577ca7a75fd6bf51a00e43b2a5bba693330fa6347f81323d74",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/everyAppTransfer.ts",
+      "sha256": "10cfd18c855fe27bfde6daa8da72ce8f5d366f5294190671f41bb2d282c3d674",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/ga4.ts",
+      "sha256": "44ff51d7f7443249e3d362626846d1bb95f99d70ec3776166ea74bcfffb80476",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/google-maps.ts",
+      "sha256": "58b3b129ee941ebeb035c282529825ca74f7aeadc9d2b204987311f9148eff6e",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/googleAccounts.ts",
+      "sha256": "59cf74213572c9694eaf667e389000f27b08fbbb1bfb5a6c95e242b846e14cca",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/gsc.ts",
+      "sha256": "ca69c44a0e9feed40debcbed0fb9fb8bc600e62f8306e9905a5a8fd6964b37ee",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/indexnow.ts",
+      "sha256": "c6212fbc9f5e92cc129f07a94871ca857d8573dcad78ca567680404b98232a9b",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/keywords.ts",
+      "sha256": "df7dcb78da1ccc02ad55ba5331b1729173b37a388f2f1b3d787dc9ca034a9bfc",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/lighthouse.ts",
+      "sha256": "65d55862b2e283db4283f71ab9e19d0f33989c99ab373aea2501ad2fe0d9e46f",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/local-seo.ts",
+      "sha256": "880e3bc5d139edcaabaddce15c6d10b130a1e923443f902bb8604e593ed86ff4",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/mcp-connections.ts",
+      "sha256": "e638b17a8a592914b4a78a3b36ec4c8e63f1b24b2a3cb134584cfa557397205c",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/middleware.ts",
+      "sha256": "c1b5061d119e3d6b05d6ed3aa27414ce143be14eca78f46f421c089ecef3aaf4",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/onboarding.ts",
+      "sha256": "afd439e242c2083940a02be1c6810f1f7067cbaadcc1683f0d24bc480a5ff203",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/organization.ts",
+      "sha256": "23693de731b9b1fe3677f8fb6906142ed879cfc8e6ae83c3cc2d947be162f2ec",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/projectContext.ts",
+      "sha256": "249d435f572ba19ddf231735d16b0fc61d344fe3501d1f1835f09b8c24b5e273",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/projects.ts",
+      "sha256": "484f26dc199b31ebb9b0834b5bdb9829a5edabd4e18f1a7986a104eb7721b5d0",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/rank-tracking.ts",
+      "sha256": "5bc0ddbefbe1fcf6bb921daa99fbc89d69c48d52f430487daac32b1eabd1fabc",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/reportTemplates.ts",
+      "sha256": "3afd4cab8f07b0a6a0bbea60facfa6110eaddb981e1d65c8e237853b348831e6",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/reports.ts",
+      "sha256": "bfe5e3006e16fae48ade7202ab84555599ad32f5497938a38b061bbf716d02d1",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/sam.ts",
+      "sha256": "715a9e034c00a2521d509332f53e56ad771728f7d08076571ad3b2b93cfb847b",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/searchPerformance.ts",
+      "sha256": "bce6acf266636c58c1620347e0d50cd41bf2741af50c78a9a6ec4154a2cfb923",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/stripe-projects.ts",
+      "sha256": "92a460eabc4fc1f27fe113d46a5d2779254f9c882863911deaa5124d7e8142b2",
+      "in_base_commit": true,
+      "differs_from_base": false
+    },
+    {
+      "path": "src/serverFunctions/tiendanube.ts",
+      "sha256": "fb8d8141c745c3c0873aede0b3b4884ac5e5abac851ac1599c55adab8567e328",
+      "in_base_commit": false,
+      "differs_from_base": true
+    },
+    {
+      "path": "src/shared/audit-issues.ts",
+      "sha256": "593b0dd2e5e4c735c9d14127c4c07956bab72f2f0ea941017497ee8dc59f0516",
+      "in_base_commit": true,
+      "differs_from_base": false
+    }
+  ]
+}

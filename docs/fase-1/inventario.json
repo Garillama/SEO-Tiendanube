@@ -1,0 +1,506 @@
+{
+  "status": "alcance de implementación; no funciones terminadas",
+  "features": [
+    {
+      "id": "F01",
+      "name": "Usuarios, organizaciones y permisos",
+      "delivery": "A",
+      "phases": [
+        4
+      ],
+      "modules": [
+        "projects"
+      ],
+      "scope": "Identidad propia de la aplicación, roles y proyectos asignados.",
+      "acceptance": "Un usuario de otra organización y un miembro sin acceso reciben denegación al leer o modificar recursos; el administrador de una organización no obtiene acceso global al vault.",
+      "evidence": [
+        "src/serverFunctions/organization.ts",
+        "src/serverFunctions/middleware.ts",
+        "src/server/features/projects/services/ProjectService.ts"
+      ]
+    },
+    {
+      "id": "F02",
+      "name": "Gestión de proyectos",
+      "delivery": "A",
+      "phases": [
+        4
+      ],
+      "modules": [
+        "projects"
+      ],
+      "scope": "Crear, editar, archivar, restaurar y eliminar proyectos de forma autorizada.",
+      "acceptance": "Cambiar de proyecto cambia el conjunto de datos visible; archivar oculta el proyecto y su conexión; la eliminación exige confirmación y no afecta a otros proyectos.",
+      "evidence": [
+        "src/serverFunctions/projects.ts"
+      ]
+    },
+    {
+      "id": "F03",
+      "name": "Panel, bienvenida y configuración",
+      "delivery": "A",
+      "phases": [
+        5
+      ],
+      "modules": [
+        "dashboard",
+        "activation"
+      ],
+      "scope": "Estado de conexiones y resumen del proyecto; ampliarlo conforme existan datos.",
+      "acceptance": "El panel distingue sin conexión, sin datos, cargando y error; no representa una métrica ausente como cero ni inicia consultas pagadas por abrir la página.",
+      "evidence": [
+        "src/client/navigation/items.ts",
+        "src/serverFunctions/dashboard.ts",
+        "src/serverFunctions/onboarding.ts"
+      ]
+    },
+    {
+      "id": "F04",
+      "name": "Gestión de conexiones y secretos",
+      "delivery": "A",
+      "phases": [
+        4,
+        6
+      ],
+      "modules": [
+        "google"
+      ],
+      "scope": "Guardar y revocar conexiones de forma privada, con permisos definidos.",
+      "acceptance": "Los tokens no aparecen en HTML, respuestas al navegador, logs ni exportaciones; una desconexión impide nuevas consultas y queda registrada sin secretos.",
+      "evidence": [
+        "src/server/features/google/GoogleAccountService.ts",
+        "src/serverFunctions/googleAccounts.ts",
+        "src/serverFunctions/config.ts"
+      ]
+    },
+    {
+      "id": "F05",
+      "name": "Conectar Tiendanube mediante Clustok",
+      "delivery": "A",
+      "phases": [
+        6
+      ],
+      "modules": [
+        "tiendanube"
+      ],
+      "scope": "Adaptar el conector local del fork a servicios Python; selección de tiendas autorizadas y validación antes de guardar.",
+      "acceptance": "La identidad y el dominio de la tienda coinciden; el operador solo asigna tiendas autorizadas; se comprueba la lectura del catálogo; un token rechazado no reemplaza la conexión válida.",
+      "evidence": [
+        "src/serverFunctions/tiendanube.ts",
+        "src/server/features/tiendanube/ClustokClient.ts",
+        "src/server/features/tiendanube/TiendanubeService.ts"
+      ]
+    },
+    {
+      "id": "F06",
+      "name": "Catálogo SEO de productos y categorías",
+      "delivery": "A",
+      "phases": [
+        7
+      ],
+      "modules": [
+        "tiendanube"
+      ],
+      "scope": "Listado paginado, idioma principal, visibilidad, nombres, slugs y campos SEO; enlazar después con el HTML publicado.",
+      "acceptance": "Las páginas no repiten ni omiten elementos de la muestra controlada; campos vacíos se distinguen de valores automáticos; no se cambia precio, inventario, URL ni contenido comercial.",
+      "evidence": [
+        "src/server/features/tiendanube/TiendanubeClient.ts",
+        "src/client/features/integrations/TiendanubeConnection.tsx"
+      ]
+    },
+    {
+      "id": "F07",
+      "name": "Contexto y memoria del proyecto",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "project-context"
+      ],
+      "scope": "Información del negocio, competidores, páginas clave y notas de investigación con procedencia.",
+      "acceptance": "El contexto se conserva por proyecto, identifica su origen y no convierte notas o respuestas de un modelo en datos comerciales verificados.",
+      "evidence": [
+        "src/serverFunctions/projectContext.ts",
+        "src/server/mcp/tools/project-context.ts"
+      ]
+    },
+    {
+      "id": "F08",
+      "name": "Trabajos e historial de auditoría",
+      "delivery": "B",
+      "phases": [
+        8
+      ],
+      "modules": [
+        "audit"
+      ],
+      "scope": "Cola persistente, progreso, cancelación, límites e historial fuera del proceso web.",
+      "acceptance": "Una solicitud duplicada no crea dos trabajos activos; cancelar detiene nuevas descargas; los límites se reflejan en el resultado y la interfaz permanece disponible.",
+      "evidence": [
+        "src/serverFunctions/audit.ts",
+        "src/server/features/audit/services/AuditService.ts",
+        "src/server/workflows/SiteAuditWorkflow.ts"
+      ]
+    },
+    {
+      "id": "F09",
+      "name": "Rastreo y diagnóstico SEO técnico",
+      "delivery": "B",
+      "phases": [
+        9,
+        10
+      ],
+      "modules": [
+        "audit"
+      ],
+      "scope": "HTTP, robots, sitemaps, redirecciones, enlaces, títulos, descripciones, encabezados, canonicals, hreflang, imágenes y duplicados.",
+      "acceptance": "Cada hallazgo guarda URL, fecha, evidencia y regla; las páginas deliberadamente alternativas o excluidas no se clasifican automáticamente como fallos; las pruebas cubren paginación y parámetros.",
+      "evidence": [
+        "src/server/lib/audit/page-analyzer.ts",
+        "src/shared/audit-issues.ts",
+        "src/server/features/audit/services/AuditResultsService.ts"
+      ]
+    },
+    {
+      "id": "F10",
+      "name": "Auditoría de datos estructurados",
+      "delivery": "B",
+      "phases": [
+        11
+      ],
+      "modules": [
+        "audit"
+      ],
+      "scope": "La extracción existe en el origen; ampliar con inventario de entidades, referencias y validaciones separadas.",
+      "acceptance": "Una muestra con Product, Organization y BreadcrumbList conserva sus relaciones; se distinguen sintaxis JSON, semántica Schema.org, requisitos de Google y evidencia de sus herramientas. No se afirma elegibilidad por analizar JSON.",
+      "evidence": [
+        "src/server/lib/audit/page-analyzer.ts",
+        "src/server/lib/audit/types.ts"
+      ]
+    },
+    {
+      "id": "F11",
+      "name": "Inspección con navegador",
+      "delivery": "C",
+      "phases": [
+        15
+      ],
+      "modules": [
+        "audit"
+      ],
+      "scope": "Render y capturas bajo demanda en un proceso limitado, después de disponer del rastreo HTML.",
+      "acceptance": "El navegador solo inicia al solicitar la tarea correspondiente; se limita su concurrencia y se cierra al terminar, cancelar o agotar presupuesto. Se comparan HTML recibido y renderizado sin ocultar diferencias.",
+      "evidence": [
+        "src/server/lib/audit/rendered-page.ts"
+      ]
+    },
+    {
+      "id": "F12",
+      "name": "Rendimiento y Lighthouse",
+      "delivery": "C",
+      "phases": [
+        15
+      ],
+      "modules": [
+        "audit"
+      ],
+      "scope": "Mediciones separadas por URL, dispositivo y perfil; escoger proveedor y ejecución al implementar.",
+      "acceptance": "Se guardan perfil, fecha, resultado y muestra; no se presenta TBT como INP ni una prueba de laboratorio como datos de campo; una medición ausente se informa como no realizada.",
+      "evidence": [
+        "src/serverFunctions/lighthouse.ts",
+        "src/server/lib/audit/lighthouse.ts"
+      ]
+    },
+    {
+      "id": "F13",
+      "name": "Google Search Console",
+      "delivery": "B",
+      "phases": [
+        12
+      ],
+      "modules": [
+        "gsc",
+        "google"
+      ],
+      "scope": "OAuth, selección de propiedades, consultas, páginas, comparaciones, exportación e inspección de URLs cuando esté disponible.",
+      "acceptance": "El usuario solo ve propiedades autorizadas; las fechas y filtros viajan con los datos; revocar impide consultas; se separa indexación observada de indexabilidad técnica y no se promete indexación.",
+      "evidence": [
+        "src/serverFunctions/gsc.ts",
+        "src/serverFunctions/searchPerformance.ts",
+        "src/server/mcp/tools/search-console-tools.ts"
+      ]
+    },
+    {
+      "id": "F14",
+      "name": "Google Analytics 4 y oportunidades",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "ga4",
+        "google"
+      ],
+      "scope": "Propiedades, tráfico orgánico, páginas de entrada, eventos, comercio y oportunidades al combinar fuentes compatibles.",
+      "acceptance": "Los informes mantienen propiedad, periodo y filtros; errores de permisos o ausencia de eventos no se muestran como cero; no se mezclan mediciones de dos proyectos.",
+      "evidence": [
+        "src/serverFunctions/ga4.ts",
+        "src/server/mcp/tools/google-analytics-tools.ts",
+        "src/server/features/ga4/services/SearchOpportunityService.ts"
+      ]
+    },
+    {
+      "id": "F15",
+      "name": "Reportes y plantillas",
+      "delivery": "B",
+      "phases": [
+        13
+      ],
+      "modules": [
+        "reports"
+      ],
+      "scope": "Reportes Codefy en HTML, plantillas, historial, comparación y exportación PDF tras evaluar el exportador.",
+      "acceptance": "Un reporte identifica fuentes y fecha; sus cifras son trazables; la versión para cliente mantiene las preferencias Codefy y comunica límites materiales sin procesos internos; el PDF conserva contenido y enlaces.",
+      "evidence": [
+        "src/serverFunctions/reports.ts",
+        "src/serverFunctions/reportTemplates.ts",
+        "src/server/mcp/tools/report-tools.ts",
+        "src/server/mcp/tools/report-template-tools.ts"
+      ]
+    },
+    {
+      "id": "F16",
+      "name": "Enlaces compartidos y embeds",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "embeds",
+        "reports"
+      ],
+      "scope": "Publicación opcional de un subconjunto explícito de datos, con revocación y vista de lectura.",
+      "acceptance": "Desactivar un enlace impide accesos posteriores; no publica el catálogo privado completo, credenciales o datos de otra organización; compartir requiere una acción explícita.",
+      "evidence": [
+        "src/server/features/embeds/EmbedService.ts",
+        "src/server/features/reports/shareAccess.ts"
+      ]
+    },
+    {
+      "id": "F17",
+      "name": "Investigación de palabras clave",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "keywords"
+      ],
+      "scope": "Sugerencias, métricas y análisis SERP mediante un proveedor contratado y compatible.",
+      "acceptance": "Se conserva país, idioma, dispositivo, fuente y fecha; consultar algo ya disponible no duplica el cargo previsto; un proveedor no configurado produce un estado claro sin datos fabricados.",
+      "evidence": [
+        "src/serverFunctions/keywords.ts",
+        "src/server/mcp/tools/research-keywords.ts",
+        "src/server/lib/dataforseo/client.ts"
+      ]
+    },
+    {
+      "id": "F18",
+      "name": "Palabras guardadas y etiquetas",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "keywords"
+      ],
+      "scope": "Listas, etiquetas, filtros, actualización de métricas y exportación por proyecto.",
+      "acceptance": "Guardar no duplica la palabra y su mercado; etiquetas y exportaciones respetan el proyecto y el filtro seleccionado; actualizar métricas tiene un coste y alcance visibles.",
+      "evidence": [
+        "src/serverFunctions/keywords.ts",
+        "src/server/mcp/tools/list-saved-keywords.ts"
+      ]
+    },
+    {
+      "id": "F19",
+      "name": "Dominio, competidores y SERP",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "domain"
+      ],
+      "scope": "Visión del dominio, páginas, palabras posicionadas, competidores y resultados por mercado.",
+      "acceptance": "Las consultas distinguen dominio, subdominio, carpeta y URL según lo soportado por el proveedor; se informa el alcance real y se conserva el mercado de cada resultado.",
+      "evidence": [
+        "src/serverFunctions/domain.ts",
+        "src/server/mcp/tools/get-serp-results.ts",
+        "src/server/mcp/tools/dataforseo-research-tools.ts"
+      ]
+    },
+    {
+      "id": "F20",
+      "name": "Backlinks",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "backlinks"
+      ],
+      "scope": "Resumen, enlaces, dominios de referencia, páginas destino y filtros.",
+      "acceptance": "Las tablas y exportaciones coinciden bajo el mismo filtro y fuente; los datos de terceros no se presentan como un inventario exhaustivo de todos los enlaces de Internet.",
+      "evidence": [
+        "src/serverFunctions/backlinks.ts",
+        "src/server/mcp/tools/get-backlinks-profile.ts"
+      ]
+    },
+    {
+      "id": "F21",
+      "name": "Seguimiento de posiciones",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "rank-tracking"
+      ],
+      "scope": "Trackers por mercado, listas, favoritos, estimaciones, ejecuciones e historial.",
+      "acceptance": "La programación no duplica ejecuciones; historial y cambios usan mercado y dispositivo comparables; no encontrar una palabra es un resultado distinto de un error del proveedor.",
+      "evidence": [
+        "src/serverFunctions/rank-tracking.ts",
+        "src/server/mcp/tools/estimate-rank-tracker-cost.ts"
+      ]
+    },
+    {
+      "id": "F22",
+      "name": "SEO local",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "local-seo"
+      ],
+      "scope": "Búsqueda de negocios, áreas, palabras locales, cuadrícula de posiciones e historial.",
+      "acceptance": "Una ejecución conserva negocio, coordenadas, área y mercado; la visualización no activa nuevas consultas de pago; fallos parciales permanecen visibles.",
+      "evidence": [
+        "src/serverFunctions/local-seo.ts",
+        "src/serverFunctions/google-maps.ts",
+        "src/server/mcp/tools/local-seo-tools.ts"
+      ]
+    },
+    {
+      "id": "F23",
+      "name": "Prompts y visibilidad en IA",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "ai-visibility",
+        "ai-search"
+      ],
+      "scope": "Investigación de prompts, consultas exploratorias, trackers, menciones, respuestas, fuentes y tendencias.",
+      "acceptance": "Cada muestra conserva proveedor, consulta, mercado y fecha; los textos y citas del modelo se tratan como resultados observados, no como hechos verificados; un fallo no desaparece del historial.",
+      "evidence": [
+        "src/serverFunctions/ai-visibility.ts",
+        "src/serverFunctions/ai-search.ts",
+        "src/server/mcp/tools/ai-visibility-tools.ts"
+      ]
+    },
+    {
+      "id": "F24",
+      "name": "Consulta de marca en IA",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "ai-search"
+      ],
+      "scope": "Conservar la consulta específica de marca o dominio aunque no esté destacada en el menú principal.",
+      "acceptance": "La consulta identifica su fuente y alcance de marca; la comparación con competidores explica la muestra y no implica una cuota global del mercado.",
+      "evidence": [
+        "src/routes/_app/p/$projectId/brand-lookup.tsx",
+        "src/server/features/ai-search/services/brandLookup.ts"
+      ]
+    },
+    {
+      "id": "F25",
+      "name": "Asistente dentro del panel",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "sam"
+      ],
+      "scope": "Sesiones de conversación y herramientas del proyecto, después de establecer permisos y límites de operaciones.",
+      "acceptance": "El asistente no amplía sus permisos ni ejecuta escrituras comerciales por una respuesta del modelo; mantiene historial del proyecto y muestra costes o errores de sus herramientas.",
+      "evidence": [
+        "src/serverFunctions/sam.ts",
+        "src/server/features/sam/SamChatAgent.ts"
+      ]
+    },
+    {
+      "id": "F26",
+      "name": "MCP y acceso de agentes externos",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "projects",
+        "reports"
+      ],
+      "scope": "Exponer capacidades seleccionadas de los mismos servicios de la interfaz; identidad, consentimiento y revocación.",
+      "acceptance": "Cada herramienta valida el usuario y el proyecto; no existe un endpoint global que entregue tokens; una conexión revocada falla y la primera versión ofrece solo las operaciones de lectura aprobadas.",
+      "evidence": [
+        "src/server/mcp/server.ts",
+        "src/server/mcp/project-auth.ts",
+        "src/serverFunctions/mcp-connections.ts"
+      ]
+    },
+    {
+      "id": "F27",
+      "name": "IndexNow",
+      "delivery": "C",
+      "phases": [
+        14
+      ],
+      "modules": [
+        "indexnow"
+      ],
+      "scope": "Preparación de clave, verificación de su publicación y envío explícito de URLs cuando la tienda pueda alojarla.",
+      "acceptance": "Antes de enviar se valida el archivo y su contenido en el dominio correcto; no se anuncia activación si Tiendanube no permite publicar esa prueba; el resultado no se interpreta como indexación garantizada.",
+      "evidence": [
+        "src/serverFunctions/indexnow.ts",
+        "src/server/features/indexnow/services/IndexNowService.ts"
+      ]
+    },
+    {
+      "id": "F28",
+      "name": "Proveedores, cuotas y control de consumo",
+      "delivery": "C",
+      "phases": [
+        14,
+        15
+      ],
+      "modules": [
+        "audit",
+        "keywords"
+      ],
+      "scope": "Adaptadores por capacidad, presupuestos y errores visibles; conservar trazabilidad de operaciones externas.",
+      "acceptance": "Un proveedor sin credenciales o cuota no se sustituye silenciosamente; el gasto requiere configuración y límites; los reintentos no duplican operaciones de pago ni el registro de consumo.",
+      "evidence": [
+        "src/server/lib/dataforseo/client.ts",
+        "src/server/lib/dataforseo/treg.ts",
+        "src/server/lib/openrouter.ts",
+        "src/server/billing/subscription.ts"
+      ]
+    }
+  ]
+}

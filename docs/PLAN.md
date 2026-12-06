@@ -16,14 +16,14 @@
 - [x] Entorno aislado, dependencias fijadas y primera página Django.
 - [x] Configuración local privada y migraciones SQLite.
 - [x] Pruebas de configuración y comprobaciones HTTP locales.
-- [ ] Inventario funcional completo respecto a OpenSEO.
+- [x] Inventario de fase 1: 28 capacidades, aceptación, proveedores y cobertura estática documentada.
 - [ ] PostgreSQL con credenciales exclusivas y verificación sobre ese proveedor.
 - [ ] Usuarios de negocio, organizaciones y permisos por proyecto.
 - [ ] Integraciones, rastreador, auditorías y reportes.
 
 ## Etapas
 
-1. **Alcance e inventario.** Enumerar las funciones que se trasladarán de OpenSEO, sus proveedores externos y sus criterios de aceptación. El listado de etapas es la base inicial; no certifica paridad funcional.
+1. **Alcance e inventario.** Enumerar las funciones que se trasladarán de OpenSEO, sus proveedores externos y sus criterios de aceptación. El alcance detallado está en [fase 1](fase-1/README.md): 28 capacidades con criterios de aceptación y referencias. La inspección es estática y no certifica paridad funcional.
 2. **Base del proyecto.** Crear el entorno, instalar Django y las dependencias fundamentales, configurar secretos y verificar el arranque y las pruebas.
 3. **PostgreSQL.** Preparar una base y credenciales exclusivas; ejecutar migraciones y pruebas sobre PostgreSQL. El servidor existente no concede acceso automáticamente al usuario del sistema. SQLite sirve explícitamente para el prototipo local mientras se prepara esa conexión.
 4. **Identidad y permisos.** Usuarios, organizaciones, proyectos, roles y aislamiento entre clientes, con pruebas de acceso denegado.
@@ -36,7 +36,7 @@
 11. **Datos estructurados.** Extraer JSON-LD y microdatos; separar sintaxis, semántica Schema.org, requisitos de Google y resultados observados en sus herramientas. No inventar información comercial.
 12. **Search Console.** OAuth, propiedades autorizadas, rendimiento e historial. Conservar límites y permisos de cada cuenta.
 13. **Reportes.** HTML Codefy y exportación PDF; comparar ejecuciones y distinguir hallazgos de soluciones verificadas. Elegir el exportador después de medir fidelidad y consumo.
-14. **Datos SEO externos y agentes.** Palabras clave, backlinks, posiciones y MCP según proveedores disponibles. Verificar sus contratos, costes, cuotas y permisos antes de ejecutar operaciones.
+14. **Funciones ampliadas y agentes.** GA4, contexto, palabras clave, backlinks, posiciones, SEO local, visibilidad en IA, asistente, MCP, enlaces compartidos e IndexNow según los contratos del inventario. Verificar sus contratos, costes, cuotas y permisos antes de ejecutar operaciones.
 15. **Rendimiento y publicación.** Medir memoria, tiempos y carga; probar copias de seguridad, recuperación, configuración de producción y despliegue revisable.
 
 ## Dependencias por incorporar
