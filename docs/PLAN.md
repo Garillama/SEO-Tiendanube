@@ -15,6 +15,7 @@
 - [x] Repositorio inicializado y conectado a GitHub.
 - [x] Entorno aislado, dependencias fijadas y primera página Django.
 - [x] Configuración local privada y migraciones SQLite.
+- [x] Fase 2 cerrada: preparación y comprobaciones reutilizables, copia limpia y pruebas verificadas.
 - [x] Pruebas de configuración y comprobaciones HTTP locales.
 - [x] Inventario de fase 1: 28 capacidades, aceptación, proveedores y cobertura estática documentada.
 - [ ] PostgreSQL con credenciales exclusivas y verificación sobre ese proveedor.
@@ -24,7 +25,7 @@
 ## Etapas
 
 1. **Alcance e inventario.** Enumerar las funciones que se trasladarán de OpenSEO, sus proveedores externos y sus criterios de aceptación. El alcance detallado está en [fase 1](fase-1/README.md): 28 capacidades con criterios de aceptación y referencias. La inspección es estática y no certifica paridad funcional.
-2. **Base del proyecto.** Crear el entorno, instalar Django y las dependencias fundamentales, configurar secretos y verificar el arranque y las pruebas.
+2. **Base del proyecto.** Completada para el prototipo SQLite: entorno, dependencias fijadas, secretos y arranque verificados. Incluye comandos reutilizables y prueba desde una copia limpia; ver [fase 2](fase-2/README.md). PostgreSQL corresponde a la fase 3.
 3. **PostgreSQL.** Preparar una base y credenciales exclusivas; ejecutar migraciones y pruebas sobre PostgreSQL. El servidor existente no concede acceso automáticamente al usuario del sistema. SQLite sirve explícitamente para el prototipo local mientras se prepara esa conexión.
 4. **Identidad y permisos.** Usuarios, organizaciones, proyectos, roles y aislamiento entre clientes, con pruebas de acceso denegado.
 5. **Panel Codefy.** Navegación, tablas, formularios, estados vacíos y filtros; revisar teclado, móvil y errores.

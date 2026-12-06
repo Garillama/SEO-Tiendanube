@@ -9,6 +9,7 @@ El [alcance de la fase 1](docs/fase-1/README.md) documenta 28 capacidades, sus c
 ## Estado actual
 
 - Entorno Python exclusivo y dependencias fijadas en `uv.lock`.
+- Preparación y comprobaciones reproducibles con `scripts/setup.sh` y `scripts/check.sh`.
 - Django, Psycopg, HTTPX y Cryptography instalados para la base del proyecto.
 - Página inicial, endpoint de estado y configuración local privada.
 - Migraciones nativas de Django aplicadas sobre SQLite local.
@@ -18,16 +19,13 @@ La primera página es informativa. Todavía no hay conexión con tiendas, usuari
 
 ## Preparar el entorno
 
-Requisitos: Python 3.12 y uv. Desde la carpeta del proyecto:
+Requisitos: Python 3.12 instalado y uv. La versión se selecciona mediante `.python-version`; la preparación no descarga otro Python ni compila dependencias desde fuentes. Desde la carpeta del proyecto:
 
 ```bash
-uv sync --locked --python python3 --no-python-downloads --no-build
-python3 scripts/setup_local.py
-uv run --locked --no-sync --env-file .env python manage.py migrate
-uv run --locked --no-sync --env-file .env python manage.py check
+bash scripts/setup.sh
 ```
 
-El script genera una clave aleatoria de Django y un archivo `.env` privado sin sobrescribir una configuración existente. La base local y los archivos privados se guardan en `var/`.
+El comando sincroniza `.venv` con el lockfile, prepara `.env`, revisa Django y aplica las migraciones sobre la base configurada. Genera una clave aleatoria de Django sin sobrescribir una configuración existente. La base SQLite del prototipo y los archivos privados se guardan en `var/`.
 
 ## Iniciar y comprobar
 
@@ -38,11 +36,12 @@ bash scripts/dev.sh
 Abre [http://127.0.0.1:8000/](http://127.0.0.1:8000/). El servidor usa un proceso, sin recarga automática ni peticiones paralelas. Se detiene con Ctrl+C y no sirve para producción.
 
 ```bash
-uv run --locked --no-sync python -m unittest discover -s tests -v
-uv run --locked --no-sync --env-file .env python manage.py check
+bash scripts/check.sh
 ```
 
-Los detalles de configuración, PostgreSQL y alcance del endpoint de estado están en [desarrollo local](docs/DESARROLLO.md).
+`scripts/check.sh` verifica el entorno, las dependencias, Django, las migraciones pendientes y las pruebas. No instala paquetes, aplica migraciones ni arranca el servidor.
+
+Los resultados de cierre están en [fase 2](docs/fase-2/README.md). Los detalles de configuración, PostgreSQL y alcance del endpoint de estado están en [desarrollo local](docs/DESARROLLO.md).
 
 ## Archivos privados
 
