@@ -27,7 +27,8 @@
 - [x] Fase 9: rastreo acotado, robots, sitemaps, HTTP, redirecciones y protección de destinos.
 - [x] Fase 10: diagnóstico de capturas, hallazgos con evidencia, comparación acotada con catálogo y reanálisis sin red.
 - [x] Fase 11: inventario JSON-LD/microdata, relaciones y comprobaciones locales separadas, con vocabulario identificado.
-- [ ] Search Console, reportes y ampliaciones.
+- [x] Fase 12: conexión OAuth, propiedades, rendimiento, comparación, CSV e inspección de URLs implementados y probados con Google simulado; conexión real requiere configurar credenciales y consentimiento.
+- [ ] Reportes y ampliaciones.
 
 ## Etapas
 
@@ -42,7 +43,7 @@
 9. **Rastreador.** Implementado como segundo tipo de trabajo: Scrapy en subproceso, recorrido HTTPS acotado al hostname del proyecto, robots, sitemaps, HTTP, redirecciones y referencias internas, con validación de destinos y detención ante 403/429. Ver alcance y pruebas en [fase 9](fase-9/README.md).
 10. **Diagnóstico SEO.** Implementado sobre capturas: títulos, descripciones, encabezados, canonicals, directivas robots, imágenes, enlaces, paginación, inventario hreflang y duplicados con contexto. Hallazgos con prioridad y evidencia; comparación acotada de PDP con catálogo y nuevos diagnósticos sin descargar otra vez. Ver límites y pruebas en [fase 10](fase-10/README.md).
 11. **Datos estructurados.** Implementados inventario JSON-LD/microdata y relaciones por identidad, comprobaciones locales de vocabulario/coherencia y perfiles básicos de Google separados de pruebas externas. Sin generación ni publicación de marcado. Ver alcance y límites de la lectura en [fase 11](fase-11/README.md).
-12. **Search Console.** OAuth, propiedades autorizadas, rendimiento e historial. Conservar límites y permisos de cada cuenta.
+12. **Search Console.** Implementados OAuth de solo lectura por proyecto, selección de propiedades, rendimiento e historial, comparación de períodos, CSV e inspección de la versión conocida por Google. Ver [fase 12](fase-12/README.md); las pruebas simuladas no acreditan una cuenta real, que exige configuración OAuth y consentimiento.
 13. **Reportes.** HTML Codefy y exportación PDF; comparar ejecuciones y distinguir hallazgos de soluciones verificadas. Elegir el exportador después de medir fidelidad y consumo.
 14. **Funciones ampliadas y agentes.** GA4, contexto, palabras clave, backlinks, posiciones, SEO local, visibilidad en IA, asistente, MCP, enlaces compartidos e IndexNow según los contratos del inventario. Verificar sus contratos, costes, cuotas y permisos antes de ejecutar operaciones.
 15. **Rendimiento y publicación.** Medir memoria, tiempos y carga; probar copias de seguridad, recuperación, configuración de producción y despliegue revisable.

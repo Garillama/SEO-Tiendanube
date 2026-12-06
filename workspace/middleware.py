@@ -7,8 +7,10 @@ class PrivateWorkspaceMiddleware:
 
     def __call__(self, request):
         response = self.get_response(request)
-        if request.user.is_authenticated:
+        if request.user.is_authenticated or request.path == "/integrations/google/callback/":
             response["Cache-Control"] = "private, no-store"
+        if request.path == "/integrations/google/callback/":
+            response["Referrer-Policy"] = "no-referrer"
         # Expired sessions must navigate to login, not swap login into a fragment.
         if request.headers.get("HX-Request") == "true" and response.status_code == 302:
             location = response.get("Location", "")

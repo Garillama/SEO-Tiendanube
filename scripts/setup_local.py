@@ -15,13 +15,12 @@ def main():
         env_path.chmod(0o600)
         content = env_path.read_text()
         values = dict(line.split("=", 1) for line in content.splitlines() if "=" in line and not line.startswith("#"))
-        if not values.get("TIENDANUBE_ENCRYPTION_KEY"):
-            key = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()
-            with env_path.open("a") as output:
-                output.write(f"\nTIENDANUBE_ENCRYPTION_KEY={key}\n")
-            print("Se añadió la clave de cifrado ausente; se conserva la configuración existente.")
-        else:
-            print("La configuración .env ya existe; se conserva.")
+        for name in ("TIENDANUBE_ENCRYPTION_KEY", "GOOGLE_SEARCH_ENCRYPTION_KEY"):
+            if not values.get(name):
+                key = base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()
+                with env_path.open("a") as output:
+                    output.write(f"\n{name}={key}\n")
+        print("La configuración .env se conserva; se prepararon las claves de cifrado ausentes.")
         return
     with os.fdopen(descriptor, "w") as env_file:
         env_file.write(
@@ -30,6 +29,7 @@ def main():
             "DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,[::1]\n"
             "DB_ENGINE=sqlite\n"
             f"TIENDANUBE_ENCRYPTION_KEY={base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()}\n"
+            f"GOOGLE_SEARCH_ENCRYPTION_KEY={base64.urlsafe_b64encode(secrets.token_bytes(32)).decode()}\n"
         )
     print("Configuración local creada. La clave privada permanece fuera de Git.")
 

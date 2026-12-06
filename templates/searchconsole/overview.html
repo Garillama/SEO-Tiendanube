@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Search Console · {{ project.name }} · Codefy{% endblock %}
+{% block content %}
+<p><a href="{% url 'project' project.pk %}">{{ project.name }}</a></p>
+<h1>Tu presencia en <em>Google.</em></h1>
+<p>Conecta una cuenta con acceso a {{ project.domain }} y guarda sus datos de búsqueda. La conexión permite únicamente lectura.</p>
+<section class="card section"><h2>Conexión y propiedad</h2>
+{% if not configured %}<p>La conexión está pendiente de configuración en el servidor. Se necesita un cliente OAuth de Google con Search Console API habilitada.</p>{% endif %}
+{% if connection %}
+<p>Cuenta autorizada el {{ connection.connected_at }}. Propiedades comprobadas el {{ connection.properties_checked_at }}.</p>
+<p>Propiedad seleccionada: <strong>{{ connection.selected_property|default:'Sin seleccionar' }}</strong>.</p>
+{% if manage %}
+<form method="post" action="{% url 'search_properties' project.pk %}">{% csrf_token %}<button name="action" value="refresh">Actualizar propiedades y permisos</button></form>
+{% if connection.properties %}<form method="post" action="{% url 'search_properties' project.pk %}">{% csrf_token %}
+<label for="search-property">Propiedad autorizada</label><select id="search-property" name="property" required>
+{% for property in connection.properties %}<option value="{{ property.siteUrl }}" {% if connection.selected_property == property.siteUrl %}selected{% endif %}>{{ property.siteUrl }} · {{ property.permissionLevel }}</option>{% endfor %}</select>
+<p>Una propiedad de dominio puede incluir otros protocolos y subdominios. Una propiedad de prefijo conserva exactamente el protocolo y alcance elegidos en Google.</p>
+<button name="action" value="select">Seleccionar propiedad</button></form>
+{% else %}<p>No se encontraron propiedades autorizadas que coincidan con el dominio exacto de este proyecto. Revisa el dominio, la cuenta y sus permisos.</p>{% endif %}
+<form method="post" action="{% url 'search_disconnect' project.pk %}">{% csrf_token %}<button>Desconectar cuenta de este proyecto</button></form>
+<p>La desconexión elimina las credenciales locales y conserva el historial. Puedes <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">retirar el acceso también desde Google</a>; eso puede afectar a otros proyectos conectados con esa cuenta y aplicación.</p>
+{% endif %}
+{% elif not manage %}<p>El administrador de la organización todavía no ha conectado una cuenta para este proyecto.</p>{% endif %}
+{% if manage and configured %}<form method="post" action="{% url 'search_connect' project.pk %}">{% csrf_token %}<button>{% if connection %}Volver a conectar con Google{% else %}Conectar con Google{% endif %}</button></form>{% endif %}
+</section>
+{% if can_run and connection.selected_property %}<section class="card section"><h2>Guardar rendimiento</h2>
+<p>Resultados web, datos finales y fechas de Google en horario del Pacífico. Hasta 90 días por importación; las fechas recientes pueden no tener datos todavía.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Programar importación</button></form>
+<p>Se consulta el resumen y las tablas por fecha, consulta y página. Hasta 1,000 filas por tabla; Google puede omitir filas por privacidad y límites internos. El resumen se consulta por separado y no se calcula sumando las consultas.</p></section>{% elif form.errors %}{{ form.non_field_errors }}{% endif %}
+<p><a href="{% url 'search_compare' project.pk %}">Comparar períodos guardados</a></p>
+{% if can_run and connection.selected_property %}<section class="card section"><h2>Consultar una URL en Google</h2><p>Consulta el estado de la versión conocida por Google. No hace una prueba en vivo ni solicita indexación.</p><form method="post" action="{% url 'search_inspect' project.pk %}">{% csrf_token %}{{ inspection_form.as_p }}<button>Programar inspección de URL</button></form></section>{% endif %}
+<section class="section"><h2>Inspecciones recientes</h2>{% for inspection in inspections %}<p><a href="{% url 'search_inspection_report' project.pk inspection.job_id %}">{{ inspection.inspection_url }}</a> · {{ inspection.job.status_label }} · {{ inspection.job.created_at }}</p>{% empty %}<p>No hay inspecciones guardadas.</p>{% endfor %}</section>
+<section class="section"><h2>Historial de importaciones</h2>
+{% for snapshot in history %}<article class="card section"><h3><a href="{% url 'search_report' project.pk snapshot.job_id %}">{{ snapshot.start_date }} – {{ snapshot.end_date }}</a></h3><p>{{ snapshot.property_url }} · {{ snapshot.job.status_label }} · Solicitada {{ snapshot.job.created_at }}</p><a href="{% url 'audit_job' project.pk snapshot.job_id %}">Consultar estado o cancelar</a></article>{% empty %}<p>No hay importaciones guardadas para este proyecto.</p>{% endfor %}
+<nav class="pagination" aria-label="Historial">{% if history.has_previous %}<a href="?page={{ history.previous_page_number }}">Anterior</a>{% endif %}<span>Página {{ history.number }} de {{ history.paginator.num_pages }}</span>{% if history.has_next %}<a href="?page={{ history.next_page_number }}">Siguiente</a>{% endif %}</nav>
+</section>{% endblock %}

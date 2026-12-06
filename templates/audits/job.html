@@ -2,11 +2,13 @@
 {% block title %}{{ job.get_kind_display }} · {{ project.name }} · Codefy{% endblock %}
 {% block content %}
 <p><a href="{% url 'audit_jobs' project.pk %}">{{ project.name }} / Trabajos</a></p>
-<h1>{% if job.kind == 'crawl' %}Rastreo de <em>tu sitio.</em>{% elif job.kind == 'diagnosis' %}Diagnóstico de <em>tu evidencia.</em>{% else %}Lectura del <em>catálogo.</em>{% endif %}</h1>
+<h1>{% if job.kind == 'inspect' %}Inspección de <em>tu URL.</em>{% elif job.kind == 'search' %}Importación de <em>Search Console.</em>{% elif job.kind == 'crawl' %}Rastreo de <em>tu sitio.</em>{% elif job.kind == 'diagnosis' %}Diagnóstico de <em>tu evidencia.</em>{% else %}Lectura del <em>catálogo.</em>{% endif %}</h1>
 <p>Dominio de referencia: {{ job.domain }} · Creada {{ job.created_at }}.</p>
 {% include 'audits/status.html' %}
 {% if can_run and job.active %}<form class="job-cancel" method="post" action="{% url 'audit_cancel' project.pk job.pk %}">{% csrf_token %}<button>Cancelar trabajo</button></form>{% endif %}
-{% if job.kind != 'catalog' %}<p><a class="button" href="{% url 'audit_diagnostics' project.pk job.pk %}">Ver diagnóstico SEO</a></p>{% endif %}
+{% if job.kind == 'crawl' or job.kind == 'diagnosis' %}<p><a class="button" href="{% url 'audit_diagnostics' project.pk job.pk %}">Ver diagnóstico SEO</a></p>{% endif %}
+{% if job.kind == 'inspect' %}<p><a class="button" href="{% url 'search_inspection_report' project.pk job.pk %}">Ver inspección guardada de Google</a></p>{% endif %}
+{% if job.kind == 'search' %}<p><a class="button" href="{% url 'search_report' project.pk job.pk %}">Ver rendimiento guardado de Search Console</a></p>{% endif %}
 {% if can_run and not job.active and job.kind == 'crawl' %}<form method="post" action="{% url 'audit_diagnose_saved' project.pk job.pk %}">{% csrf_token %}<button>Diagnosticar capturas guardadas</button></form>{% endif %}
 <section class="section"><h2>Resultados guardados</h2>
 {% if job.kind == 'diagnosis' %}<p>Este trabajo analiza capturas existentes, sin consultar la tienda.</p>{% if job.source_job_id %}<p><a href="{% url 'audit_job' project.pk job.source_job_id %}">Consultar rastreo de origen</a></p>{% endif %}

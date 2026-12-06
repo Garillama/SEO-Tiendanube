@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Rendimiento guardado · {{ project.name }} · Codefy{% endblock %}
+{% block content %}
+<p><a href="{% url 'search_console' project.pk %}">{{ project.name }} / Search Console</a></p>
+<p><a href="{% url 'search_export' project.pk job.pk %}">Descargar CSV de esta importación</a> · <a href="{% url 'search_compare' project.pk %}">Comparar períodos guardados</a></p>
+<h1>Rendimiento de <em>tu búsqueda.</em></h1>
+<p>{{ snapshot.property_url }} · {{ snapshot.start_date }} – {{ snapshot.end_date }} · Horario del Pacífico de Google.</p>
+<p>Origen: Google Search Console API · Búsqueda web · Datos finales · {{ job.status_label }}.</p>
+<p><a href="{% url 'audit_job' project.pk job.pk %}">Ver estado y fecha de ejecución</a></p>
+{% if job.status != 'succeeded' %}<p class="notice">Esta importación todavía no terminó correctamente. Se muestran únicamente las respuestas que llegaron a guardarse.</p>{% endif %}
+<section class="card section"><h2>Resumen de la propiedad</h2>
+{% if totals %}{% for row in totals.rows %}<dl><dt>Clics</dt><dd>{{ row.clicks|floatformat:0 }}</dd><dt>Impresiones</dt><dd>{{ row.impressions|floatformat:0 }}</dd><dt>CTR</dt><dd>{{ row.ctr_percent|floatformat:2 }} %</dd><dt>Posición media</dt><dd>{{ row.position|floatformat:2 }}</dd></dl>{% empty %}<p>Google no devolvió filas para este período. Esto no prueba que la propiedad no esté indexada.</p>{% endfor %}{% else %}<p>El resumen todavía no se ha guardado.</p>{% endif %}</section>
+<p>El resumen se consulta por separado. Las filas por consulta pueden omitir búsquedas anónimas y no suman necesariamente los totales. Las páginas se agregan por página; sus cifras pueden diferir de las agregadas por propiedad. No se completan fechas ausentes con ceros.</p>
+{% for table in tables %}<section class="section" id="{{ table.key }}"><h2>{{ table.label }}</h2>
+<p>{{ table.page.paginator.count }} filas guardadas. {% if table.dataset.at_limit %}Se alcanzó el límite local de {{ table.dataset.row_limit }} filas.{% endif %} La API puede omitir otras filas aunque no se alcance ese límite.</p>
+<div class="table-wrap" role="region" aria-label="{{ table.label }}" tabindex="0"><table class="search-results-table"><caption>{{ table.label }} · datos guardados de esta ejecución</caption><thead><tr><th scope="col">{% if table.key == 'daily' %}Fecha{% elif table.key == 'queries' %}Consulta{% else %}Página{% endif %}</th><th scope="col">Clics</th><th scope="col">Impresiones</th><th scope="col">CTR</th><th scope="col">Posición media</th></tr></thead><tbody>
+{% for row in table.page %}<tr><td>{{ row.keys.0 }}</td><td>{{ row.clicks|floatformat:0 }}</td><td>{{ row.impressions|floatformat:0 }}</td><td>{{ row.ctr_percent|floatformat:2 }} %</td><td>{{ row.position|floatformat:2 }}</td></tr>{% empty %}<tr><td colspan="5">Google no devolvió filas para esta dimensión.</td></tr>{% endfor %}</tbody></table></div>
+<nav class="pagination" aria-label="{{ table.label }}">{% if table.page.has_previous %}<a href="?{{ table.key }}_page={{ table.page.previous_page_number }}#{{ table.key }}">Anterior</a>{% endif %}<span>Página {{ table.page.number }} de {{ table.page.paginator.num_pages }}</span>{% if table.page.has_next %}<a href="?{{ table.key }}_page={{ table.page.next_page_number }}#{{ table.key }}">Siguiente</a>{% endif %}</nav></section>{% endfor %}
+{% endblock %}

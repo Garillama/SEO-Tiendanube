@@ -8,3 +8,5 @@
 .crawl-record{overflow-wrap:anywhere}
 
 .diagnostic-finding{overflow-wrap:anywhere}.diagnostic-finding pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:13px}
+
+.search-results-table th:not(:first-child),.search-results-table td:not(:first-child){white-space:nowrap}

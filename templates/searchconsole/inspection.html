@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<p><a href="{% url 'search_console' project.pk %}">{{ project.name }} / Search Console</a></p>
+<h1>Lo que conoce <em>Google.</em></h1><p>{{ snapshot.inspection_url }}</p><p>Propiedad: {{ snapshot.property_url }} · {{ snapshot.job.status_label }}</p>
+<p class="notice">Estado de la versión conocida por el índice de Google. Esta consulta no prueba la URL en vivo, no solicita su indexación y no garantiza su aparición en resultados.</p>
+<p><a href="{% url 'audit_job' project.pk snapshot.job_id %}">Ver estado, fecha de ejecución o cancelar</a></p>
+<section class="card section"><h2>Respuesta guardada</h2><dl>{% for label, value in fields %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% empty %}<dt>Sin respuesta guardada</dt><dd>Consulta el estado del trabajo. Una respuesta ausente no significa que la URL esté fuera de Google.</dd>{% endfor %}</dl></section>
+{% endblock %}

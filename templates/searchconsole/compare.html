@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<p><a href="{% url 'search_console' project.pk %}">{{ project.name }} / Search Console</a></p>
+<h1>Compara tus <em>períodos.</em></h1>
+<p>Usa dos importaciones terminadas de la misma propiedad, de igual duración y sin solapamiento. Se utilizan sus resúmenes guardados; no se consulta otra vez a Google. Se ofrecen las últimas 200 importaciones terminadas.</p>
+<form method="get"><label for="compare-left">Período A (base)</label><select id="compare-left" name="left" required>{% for item in choices %}<option value="{{ item.job_id }}" {% if item.pk == left.pk %}selected{% endif %}>{{ item.property_url }} · {{ item.start_date }} – {{ item.end_date }} · {{ item.job.created_at }}</option>{% endfor %}</select>
+<label for="compare-right">Período B</label><select id="compare-right" name="right" required>{% for item in choices %}<option value="{{ item.job_id }}" {% if item.pk == right.pk %}selected{% endif %}>{{ item.property_url }} · {{ item.start_date }} – {{ item.end_date }} · {{ item.job.created_at }}</option>{% endfor %}</select><button>Comparar períodos</button></form>
+{% if error %}<p class="notice">{{ error }}</p>{% endif %}
+{% if metrics %}<p>A: {{ left.start_date }} – {{ left.end_date }} · B: {{ right.start_date }} – {{ right.end_date }}</p>
+<div class="table-wrap" role="region" aria-label="Comparación de rendimiento" tabindex="0"><table class="search-results-table"><caption>Diferencias de B respecto a A</caption><thead><tr><th>Métrica</th><th>A</th><th>B</th><th>Diferencia B − A</th><th>Cambio relativo</th></tr></thead><tbody>{% for metric in metrics %}<tr><th scope="row">{{ metric.label }}</th><td>{{ metric.a|floatformat:2 }}</td><td>{{ metric.b|floatformat:2 }}</td><td>{{ metric.delta|floatformat:2 }} {{ metric.unit }}</td><td>{% if metric.relative is not None %}{{ metric.relative|floatformat:2 }} %{% else %}No calculado{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<p>CTR se compara en puntos porcentuales. La posición se compara en posiciones; un valor menor suele representar una ubicación más alta. Los cambios no demuestran por sí mismos una causa SEO. Un valor base cero no produce un porcentaje relativo.</p>{% endif %}
+{% endblock %}

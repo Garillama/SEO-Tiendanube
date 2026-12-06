@@ -17,6 +17,8 @@ class AuditJob(models.Model):
         CATALOG = "catalog", "Lectura del catálogo"
         CRAWL = "crawl", "Rastreo del sitio"
         DIAGNOSIS = "diagnosis", "Diagnóstico de evidencia guardada"
+        SEARCH = "search", "Importación de Search Console"
+        INSPECT = "inspect", "Inspección de URL en Google"
 
     class Status(models.TextChoices):
         QUEUED = "queued", "En cola"
@@ -31,6 +33,7 @@ class AuditJob(models.Model):
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
     # No token is copied into a job. Reconnection invalidates the captured identity.
     source_connection = models.ForeignKey("tiendanube.StoreConnection", null=True, on_delete=models.SET_NULL)
+    source_search_connection = models.ForeignKey("searchconsole.SearchConnection", null=True, on_delete=models.SET_NULL)
     source_connected_at = models.DateTimeField()
     domain = models.CharField(max_length=253)
     kind = models.CharField(max_length=10, choices=Kind.choices, default=Kind.CATALOG)
@@ -61,7 +64,15 @@ class AuditJob(models.Model):
         return self.status in ACTIVE
 
     @property
+    def search_snapshot(self):
+        return self.search_inspection if self.kind == self.Kind.INSPECT else self.search_import
+
+    @property
     def status_label(self):
+        if self.kind == self.Kind.INSPECT and self.status == self.Status.SUCCEEDED:
+            return "Inspección guardada"
+        if self.kind == self.Kind.SEARCH and self.status == self.Status.SUCCEEDED:
+            return "Importación guardada"
         if self.kind == self.Kind.DIAGNOSIS and self.status == self.Status.SUCCEEDED:
             return "Diagnóstico completado"
         if self.kind == self.Kind.CRAWL and self.status == self.Status.SUCCEEDED:

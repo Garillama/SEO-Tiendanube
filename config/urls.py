@@ -4,10 +4,21 @@ from django.contrib.auth import views as auth_views
 from workspace import views as workspace
 from tiendanube import views as stores
 from audits import views as audits
+from searchconsole import views as search
 
 from dashboard import views
 
 urlpatterns = [
+    path("integrations/google/callback/", search.callback, name="search_callback"),
+    path("projects/<uuid:project_id>/search-console/inspect/", search.inspect, name="search_inspect"),
+    path("projects/<uuid:project_id>/search-console/inspections/<uuid:job_id>/", search.inspection_report, name="search_inspection_report"),
+    path("projects/<uuid:project_id>/search-console/export/<uuid:job_id>/", search.export, name="search_export"),
+    path("projects/<uuid:project_id>/search-console/compare/", search.compare, name="search_compare"),
+    path("projects/<uuid:project_id>/search-console/", search.overview, name="search_console"),
+    path("projects/<uuid:project_id>/search-console/connect/", search.start, name="search_connect"),
+    path("projects/<uuid:project_id>/search-console/properties/", search.properties, name="search_properties"),
+    path("projects/<uuid:project_id>/search-console/disconnect/", search.disconnect, name="search_disconnect"),
+    path("projects/<uuid:project_id>/search-console/reports/<uuid:job_id>/", search.report, name="search_report"),
     path("", views.home, name="home"),
     path("health/", views.health, name="health"),
     path("admin/", admin.site.urls),

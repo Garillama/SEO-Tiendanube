@@ -36,6 +36,9 @@ class LocalPreparationTests(unittest.TestCase):
             values = dict(line.split("=", 1) for line in config.read_text().splitlines())
             self.assertGreaterEqual(len(values["DJANGO_SECRET_KEY"]), 50)
             self.assertNotIn(values["DJANGO_SECRET_KEY"], result.stdout + result.stderr)
+            self.assertNotEqual(values["TIENDANUBE_ENCRYPTION_KEY"], values["GOOGLE_SEARCH_ENCRYPTION_KEY"])
+            for name in ("TIENDANUBE_ENCRYPTION_KEY", "GOOGLE_SEARCH_ENCRYPTION_KEY"):
+                self.assertNotIn(values[name], result.stdout + result.stderr)
             self.assertEqual(values["DB_ENGINE"], "sqlite")
             self.assertTrue((root / "var").is_dir())
             if os.name == "posix":

@@ -16,6 +16,7 @@ INSTALLED_APPS = [
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
     "dashboard.apps.DashboardConfig", "workspace.apps.WorkspaceConfig", "tiendanube.apps.TiendanubeConfig",
     "audits.apps.AuditsConfig",
+    "searchconsole",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -88,3 +89,16 @@ LOGOUT_REDIRECT_URL = "home"
 CLUSTOK_API_KEY = os.environ.get("CLUSTOK_API_KEY", "")
 CLUSTOK_APP_SLUG = os.environ.get("CLUSTOK_APP_SLUG", "clustok")
 TIENDANUBE_ENCRYPTION_KEY = os.environ.get("TIENDANUBE_ENCRYPTION_KEY", "")
+GOOGLE_SEARCH_CLIENT_ID = os.environ.get("GOOGLE_SEARCH_CLIENT_ID", "")
+GOOGLE_SEARCH_CLIENT_SECRET = os.environ.get("GOOGLE_SEARCH_CLIENT_SECRET", "")
+GOOGLE_SEARCH_REDIRECT_URI = os.environ.get("GOOGLE_SEARCH_REDIRECT_URI", "")
+GOOGLE_SEARCH_ENCRYPTION_KEY = os.environ.get("GOOGLE_SEARCH_ENCRYPTION_KEY", "")
+LOGGING = {
+    "version": 1, "disable_existing_loggers": False,
+    "filters": {"oauth_query": {"()": "searchconsole.security.OAuthQueryFilter"}},
+    "handlers": {"private_console": {"class": "logging.StreamHandler", "filters": ["oauth_query"]}},
+    "loggers": {
+        "django.server": {"handlers": ["private_console"], "level": "INFO", "propagate": False},
+        "django.request": {"handlers": ["private_console"], "level": "WARNING", "propagate": False},
+    },
+}
