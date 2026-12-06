@@ -148,6 +148,7 @@ class Finding(models.Model):
         LINKS = "links", "Enlaces y paginación"
         CONTENT = "content", "Contenido y duplicados"
         INTERNATIONAL = "international", "Versiones localizadas"
+        STRUCTURED = "structured", "Datos estructurados"
 
     diagnostic = models.ForeignKey(PageDiagnostic, on_delete=models.CASCADE, related_name="findings")
     code = models.CharField(max_length=60)
@@ -161,6 +162,8 @@ class Finding(models.Model):
     @property
     def reference_url(self):
         root = "https://developers.google.com/search/docs/"
+        if self.category == "structured":
+            return root + "appearance/structured-data/intro-structured-data?hl=es"
         if self.code == "noindex_observed" or self.code == "robots_excluded":
             return root + "crawling-indexing/robots-meta-tag?hl=es"
         if "canonical" in self.code or self.category == "content":

@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, quote, urljoin, urlsplit, urlunsplit
 
 from lxml import etree
 
-VERSION = "seo-html-1.0"
+VERSION = "seo-html-2.1"
 OBSERVED = "verified_by_tool"
 EXTERNAL = "requires_external_verification"
 MAX_NODES = 200
@@ -116,6 +116,8 @@ def analyze(record):
         return facts, results
     facts["html_analyzed"] = True
     facts["layer"] = "received_html"
+    from .structured_extract import extract
+    structured_inventory = extract(tree, record.url)
     facts["extraction_partial"] = any(error.level_name == "FATAL" or "RESOURCE_LIMIT" in error.type_name for error in parser.error_log)
     ignored = {"script", "style", "template", "noscript"}
     for node in list(tree.iter()):
@@ -237,6 +239,9 @@ def analyze(record):
     # Hash a textual sample, excluding global navigation. It is a clue, not a duplicate penalty.
     main_text = compact(" ".join(main.xpath(".//text()[not(ancestor::nav) and not(ancestor::header) and not(ancestor::footer)]")))
     facts["main_text_hash"] = hashlib.sha256(main_text.encode()).hexdigest() if main_text else ""
+    from .structured import evaluate
+    facts["structured_data"], schema_findings = evaluate(structured_inventory, facts)
+    results.extend(schema_findings)
     return facts, results
 
 

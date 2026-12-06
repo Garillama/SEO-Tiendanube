@@ -23,6 +23,7 @@
 {% if page.facts.headings %}<h3>Encabezados observados</h3><ol>{% for heading in page.facts.headings %}<li>H{{ heading.level }} · {{ heading.text|default:'Sin texto' }}</li>{% endfor %}</ol>{% endif %}
 {% if page.facts.canonicals %}<h3>Destinos canonical declarados</h3><ul>{% for target in page.facts.canonicals %}<li>{{ target|default:'Destino no válido' }}</li>{% endfor %}</ul>{% endif %}
 {% if page.facts.extraction_partial %}<p>La extracción de esta captura alcanzó un límite y es parcial.</p>{% endif %}
+{% include 'audits/structured_data.html' with data=page.facts.structured_data %}
 {% else %}<p>No se analizó como página HTML con respuesta satisfactoria. Se conservaron sus señales HTTP y de rastreo.</p>{% endif %}</details>
 {% empty %}<p>Todavía no hay capturas analizadas.</p>{% endfor %}</section>
 {% if can_run and not job.active and job.kind == 'crawl' %}<form method="post" action="{% url 'audit_diagnose_saved' project.pk job.pk %}">{% csrf_token %}<button>Diagnosticar capturas guardadas</button></form>{% endif %}

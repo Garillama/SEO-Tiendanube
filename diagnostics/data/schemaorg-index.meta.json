@@ -1,0 +1,12 @@
+{
+  "source_url": "https://schema.org/version/latest/schemaorg-current-https.jsonld",
+  "captured_on": "2026-12-06",
+  "source_sha256": "0a4b8c4c910fc831ec8695196510973390906a5ee34dc6b862dfec4d21a12f74",
+  "index_sha256": "3590c1de0b501354ce17feb4946663b6dbc23dd574c5d265c1037ba4811e446d",
+  "official_release": null,
+  "classes": 939,
+  "properties": 1538,
+  "members": 546,
+  "license": "CC-BY-SA-3.0",
+  "attribution": "Schema.org sponsors; derived term and hierarchy index by Codefy."
+}

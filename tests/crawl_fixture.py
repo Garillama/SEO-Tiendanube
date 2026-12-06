@@ -34,8 +34,20 @@ class FixtureHandler:
                 status = 429
             if SCENARIO == "forbidden":
                 status = 403
-            if SCENARIO == "seo":
+            if SCENARIO in {"seo", "schema"}:
                 body = b'<html><head><title>Tienda</title><meta name="description" content="Descripcion de prueba"><link rel="canonical" href="https://shop.example.com/"></head><body><main><h1>Tienda</h1><img src="/producto.webp"><a href="/roto/">Enlace roto</a><a href="/viejo/">Viejo</a></main></body></html>'
+            if SCENARIO == "schema":
+                import json
+                root = "https://shop.example.com/"
+                data = {"@context": "https://schema.org", "@graph": [
+                    {"@type": "Organization", "@id": root + "#organization", "name": "Tienda"},
+                    {"@type": "WebPage", "@id": root + "#webpage", "url": root, "mainEntity": {"@id": root + "#product"}},
+                    {"@type": "Product", "@id": root + "#product", "url": root, "name": "Tienda", "image": root + "producto.webp", "brand": {"@id": root + "#brand"},
+                     "offers": {"@type": "Offer", "@id": root + "#offer", "price": "$99.90", "priceCurrency": "MXN", "seller": {"@id": root + "#organization"}}},
+                    {"@type": "Brand", "@id": root + "#brand", "name": "Marca de prueba"},
+                ]}
+                script = '<script type="application/ld+json">' + json.dumps(data) + '</script>'
+                body = body.replace(b'</head>', script.encode() + b'</head>')
         elif path == "/viejo/":
             status, headers, body = 301, {"Location": "/final/"}, b""
             if SCENARIO == "redirect_private":
@@ -44,7 +56,7 @@ class FixtureHandler:
             body = b"<html><title>Final</title><p>Contenido observado.</p></html>"
         elif path == "/privado/":
             raise AssertionError("robots-disallowed path reached the handler")
-        elif path == "/roto/" and SCENARIO == "seo":
+        elif path == "/roto/" and SCENARIO in {"seo", "schema"}:
             status, body = 404, b"not found"
         else:
             raise AssertionError("unexpected fixture URL")

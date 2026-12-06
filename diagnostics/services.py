@@ -66,6 +66,8 @@ def finalize(job, *, source=None):
         "findings": Finding.objects.filter(diagnostic__job=job).count(),
         "source_job": str(source.pk), "catalog_job": str(catalog.pk) if catalog else None,
         "catalog_products_matched": matched,
+        "structured_pages_checked": sum(bool(row.facts.get("structured_data")) for row in rows),
+        "structured_entities": sum(row.facts.get("structured_data", {}).get("entities_count", 0) for row in rows),
     }
     job.save(update_fields=["summary"])
 
